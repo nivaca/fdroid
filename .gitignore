@@ -1,0 +1,14 @@
+# La clave que firma el índice y sus contraseñas: nunca en git (respáldelas)
+keystore.p12
+secrets.properties
+*.jks
+# Lo que hacen tools/update.py y fdroid update
+repo/
+archive/
+site/
+tmp/
+srclibs/
+metadata/
+stats/
+*~
+__pycache__/

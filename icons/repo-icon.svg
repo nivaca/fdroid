@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- El icono del repositorio: el gris de py-words y el azul de Wiktionary
+     Reader, con un libro abierto sobre los dos. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="r"><rect width="512" height="512" rx="104"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="512" height="512" fill="#1F4E79"/>
+    <path d="M0 0H512L0 512Z" fill="#292929"/>
+  </g>
+  <g fill="none" stroke="#F7B72A" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 170C214 146 162 142 112 156V366C162 352 214 356 256 380C298 356 350 352 400 366V156C350 142 298 146 256 170Z" fill="#F8F6F0" fill-opacity="0.08"/>
+    <path d="M256 170V380"/>
+  </g>
+</svg>

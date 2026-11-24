@@ -1,0 +1,450 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
+"""Pone al día el repositorio de F-Droid de las apps de Nicolas Vaughan
+(py-words y Wiktionary Reader) con los APK de sus versiones publicadas, y
+lo publica en Codeberg Pages.
+
+    python3 tools/update.py [--serve [PUERTO]] [--publish] [--yes]
+
+Sin opciones, en orden:
+
+1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
+   carpetas hermanas ../py-words-android y ../wiktionary);
+2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
+   del APK y la de SHA256SUMS, en un GNUPGHOME temporal que solo tiene la
+   clave pública que publica el proyecto; que SHA256SUMS liste el APK con
+   su SHA-256; que el SHA256SUMS de esa versión en GitHub diga lo mismo
+   (el APK es el publicado), y que el certificado con que Android firma el
+   APK sea el de siempre.  Si algo no se comprueba, se detiene;
+3. copia el APK a repo/ como APPID_VERSIONCODE.apk y deja solo los dos más
+   nuevos de cada app (el sitio de Codeberg Pages no pasa de 512 MB);
+4. escribe metadata/APPID.yml con los datos de la receta de F-Droid del
+   proyecto (fdroid/APPID.yml, sin lo de la compilación) y copia sus
+   textos, iconos y capturas de fastlane/metadata/android/;
+5. corre `fdroid update`, que hace el índice y lo firma con keystore.p12
+   (las contraseñas están en secrets.properties, fuera de git), y comprueba
+   que el índice tenga cada app en su versión y que su firma valga.
+
+Con --serve, al final sirve el sitio en este computador (por omisión en
+el puerto 8888), para probarlo con un teléfono de la misma red antes de
+publicarlo.  Con --publish sube el sitio (index.html y repo/) a la rama
+pages de Codeberg, como una sola confirmación que reemplaza la anterior,
+para que la historia no acumule los APK viejos; pregunta antes, salvo con
+--yes.  Publicar es aparte y explícito: primero se prueba.
+
+Hace falta fdroidserver en ~/.local/share/fdroidserver-venv (o en
+$FDROID), y el SDK de Android en $ANDROID_HOME o en ~/Android/Sdk.
+"""
+
+import argparse
+import functools
+import glob
+import hashlib
+import html
+import http.server
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+
+if sys.version_info < (3, 14):
+    sys.exit('tools/update.py needs Python 3.14 or later')
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECTS = os.path.dirname(ROOT)
+REPO = os.path.join(ROOT, 'repo')
+METADATA = os.path.join(ROOT, 'metadata')
+SITE = os.path.join(ROOT, 'site')
+SECRETS = os.path.join(ROOT, 'secrets.properties')
+KEYSTORE = os.path.join(ROOT, 'keystore.p12')
+KEEP = 2                        # versiones de cada app en el repositorio
+REMOTE = 'origin'
+PAGES = 'pages'
+URL = 'https://nivaca.codeberg.page/fdroid/repo'
+
+# Cada app: su proyecto, el nombre de sus APK, la clave pública que publica,
+# su repositorio de GitHub y el SHA-256 del certificado de su firma de
+# Android (el de todas sus versiones: si cambia, algo anda mal).
+APPS = [
+    dict(id='io.github.nivaca.pywords', project='py-words-android',
+         apk='py-words-android-*.apk', key='py-words-signing-key.asc',
+         github='nivaca/py-words-android',
+         cert='34699ffead332bf21051d0304463c719bc739215e799724ff4d4accaf6829476'),
+    dict(id='io.github.nivaca.wk', project='wiktionary',
+         apk='wiktionary-reader-*.apk', key='GPG-KEY-wiktionary-reader.asc',
+         github='nivaca/wk-android',
+         cert='4f4bd72456f162f72aeec33a29d7a8487b8622eb81490dc54629ac3588661c51'),
+]
+
+# Lo que se copia de la receta de F-Droid: los datos de la app, no los de
+# su compilación (este repositorio no compila nada).
+METADATA_KEYS = ['Categories', 'License', 'AuthorName', 'AuthorEmail',
+                 'WebSite', 'SourceCode', 'IssueTracker', 'Translation',
+                 'Changelog', 'Donate', 'Liberapay', 'AntiFeatures']
+
+
+def fail(message: str):
+    sys.exit(f'tools/update.py: {message}')
+
+
+def run(*args, capture=False, env=None, cwd=ROOT) -> str:
+    """Runs ARGS; stops with its output if it fails."""
+    p = subprocess.run(args, cwd=cwd, env=env, text=True,
+                       capture_output=capture)
+    if p.returncode != 0:
+        detail = (p.stderr or p.stdout or '').strip() if capture else ''
+        fail(f'{args[0]} failed' + (f':\n{detail}' if detail else ''))
+    return p.stdout if capture else ''
+
+
+def sdk() -> str:
+    path = os.environ.get('ANDROID_HOME') or os.path.expanduser('~/Android/Sdk')
+    if not os.path.isdir(path):
+        fail(f'no Android SDK at {path} (set ANDROID_HOME)')
+    return path
+
+
+def build_tool(name: str) -> str:
+    """El programa NAME de las build-tools más nuevas del SDK."""
+    tools = sorted(glob.glob(os.path.join(sdk(), 'build-tools', '*', name)),
+                   key=lambda p: [int(x) for x in re.findall(r'\d+', p.split(os.sep)[-2])])
+    if not tools:
+        fail(f'no {name} in the build-tools of {sdk()}')
+    return tools[-1]
+
+
+def fdroid() -> str:
+    path = os.environ.get('FDROID') or os.path.expanduser(
+        '~/.local/share/fdroidserver-venv/bin/fdroid')
+    if not os.access(path, os.X_OK):
+        fail(f'no fdroid at {path} (install fdroidserver, or set FDROID)')
+    return path
+
+
+def secrets() -> dict:
+    """Las contraseñas de keystore.p12, de secrets.properties."""
+    if not os.path.isfile(SECRETS) or not os.path.isfile(KEYSTORE):
+        fail('secrets.properties and keystore.p12 are needed to sign the index')
+    out = {}
+    with open(SECRETS, encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith('#'):
+                k, _, v = line.partition('=')
+                out[k.strip()] = v.strip()
+    return out
+
+
+def sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def gpg_verify(public_key: str, pairs: list[tuple[str, str]]) -> None:
+    """Checks each (signature, file) with only PUBLIC_KEY, in a temporary
+    GNUPGHOME, as somebody who downloads them would."""
+    with tempfile.TemporaryDirectory() as home:
+        os.chmod(home, 0o700)
+        env = dict(os.environ, GNUPGHOME=home)
+        run('gpg', '--batch', '--quiet', '--import', public_key,
+            capture=True, env=env)
+        for sig, path in pairs:
+            p = subprocess.run(['gpg', '--batch', '--status-fd', '1',
+                                '--verify', sig, path],
+                               env=env, text=True, capture_output=True)
+            if p.returncode != 0 or '[GNUPG:] GOODSIG' not in p.stdout:
+                fail(f'the signature {os.path.basename(sig)} does not verify')
+
+
+def apk_version(apk: str) -> tuple[str, int, str]:
+    """(applicationId, versionCode, versionName) of APK."""
+    out = run(build_tool('aapt2'), 'dump', 'badging', apk, capture=True)
+    m = re.search(r"package: name='([^']+)' versionCode='(\d+)' "
+                  r"versionName='([^']*)'", out)
+    if not m:
+        fail(f'cannot read the version of {apk}')
+    return m.group(1), int(m.group(2)), m.group(3)
+
+
+def apk_cert(apk: str) -> str:
+    """El SHA-256 del certificado con que Android firma APK."""
+    out = run(build_tool('apksigner'), 'verify', '--print-certs', apk,
+              capture=True)
+    m = re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]{64})', out)
+    if not m:
+        fail(f'{apk} is not signed')
+    return m.group(1)
+
+
+def published_sum(github: str, version: str, name: str) -> str | None:
+    """The SHA-256 that the release vVERSION on GitHub gives for NAME."""
+    p = subprocess.run(['gh', 'release', 'download', f'v{version}', '--repo',
+                        github, '--pattern', 'SHA256SUMS', '--output', '-'],
+                       text=True, capture_output=True)
+    if p.returncode != 0:
+        return None
+    for line in p.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1].lstrip('*') == name:
+            return parts[0]
+    return None
+
+
+# ---- 1 a 3: los APK -------------------------------------------------------- #
+
+def take_apk(app: dict) -> tuple[int, str]:
+    """Checks the newest APK of APP and copies it to repo/; returns its
+    versionCode and versionName."""
+    project = os.path.join(PROJECTS, app['project'])
+    dist = os.path.join(project, 'dist')
+    apks = glob.glob(os.path.join(dist, app['apk']))
+    if len(apks) != 1:
+        fail(f'expected one {app["apk"]} in {dist}, found {len(apks)}')
+    apk = apks[0]
+    name = os.path.basename(apk)
+    key = os.path.join(project, app['key'])
+    sums = os.path.join(dist, 'SHA256SUMS')
+    for path in (apk + '.asc', sums, sums + '.asc', key):
+        if not os.path.isfile(path):
+            fail(f'{path} is missing')
+    gpg_verify(key, [(apk + '.asc', apk), (sums + '.asc', sums)])
+
+    digest = sha256(apk)
+    with open(sums, encoding='utf-8') as f:
+        listed = dict(reversed(line.split()) for line in f if line.strip())
+    if listed.get(name) != digest:
+        fail(f'SHA256SUMS does not list {name} with its SHA-256')
+    appid, code, version = apk_version(apk)
+    if appid != app['id']:
+        fail(f'{name} is {appid}, not {app["id"]}')
+    # El APK debe ser el mismo que el de la versión publicada.
+    if published_sum(app['github'], version, name) != digest:
+        fail(f'{name} is not the APK published as v{version} on GitHub')
+    if apk_cert(apk) != app['cert']:
+        fail(f'{name} is signed with another Android certificate')
+
+    os.makedirs(REPO, exist_ok=True)
+    target = os.path.join(REPO, f'{appid}_{code}.apk')
+    if not os.path.isfile(target) or sha256(target) != digest:
+        shutil.copyfile(apk, target)
+    print(f'{appid} {version} ({code}): {name}, signatures good')
+
+    # Solo las KEEP versiones más nuevas de cada app.
+    old = sorted(glob.glob(os.path.join(REPO, f'{appid}_*.apk')),
+                 key=lambda p: int(re.search(r'_(\d+)\.apk$', p).group(1)))
+    for path in old[:-KEEP]:
+        os.remove(path)
+        print(f'  removed {os.path.basename(path)}')
+    return code, version
+
+
+# ---- 4: los datos de cada app ---------------------------------------------- #
+
+def write_metadata(app: dict) -> None:
+    project = os.path.join(PROJECTS, app['project'])
+    recipe = os.path.join(project, 'fdroid', app['id'] + '.yml')
+    if not os.path.isfile(recipe):
+        fail(f'{recipe} is missing')
+    # La receta es YAML de bloques simples (claves de primer nivel); se
+    # copian tal cual las que interesan, con sus líneas de continuación.
+    blocks, current = {}, None
+    with open(recipe, encoding='utf-8') as f:
+        for line in f:
+            m = re.match(r'^([A-Za-z]+):', line)
+            if m:
+                current = m.group(1)
+                blocks[current] = [line]
+            elif current and (line.startswith((' ', '-')) or not line.strip()):
+                blocks[current].append(line)
+    os.makedirs(METADATA, exist_ok=True)
+    with open(os.path.join(METADATA, app['id'] + '.yml'), 'w',
+              encoding='utf-8') as out:
+        out.write(f'# Made by tools/update.py from {app["project"]}/fdroid/'
+                  f'{app["id"]}.yml; do not edit.\n')
+        for key in METADATA_KEYS:
+            if key in blocks:
+                out.write(''.join(blocks[key]).rstrip('\n') + '\n')
+    # Los textos, el icono y las capturas, como los lee fdroid update.
+    fastlane = os.path.join(project, 'fastlane', 'metadata', 'android')
+    target = os.path.join(METADATA, app['id'])
+    if os.path.isdir(target):
+        shutil.rmtree(target)
+    if os.path.isdir(fastlane):
+        shutil.copytree(fastlane, target)
+
+
+# ---- 5: el índice ---------------------------------------------------------- #
+
+def update_index(expected: dict) -> str:
+    """Runs fdroid update and checks the index; returns the fingerprint of
+    the repository key."""
+    env = dict(os.environ, ANDROID_HOME=sdk(), **secrets())
+    run(fdroid(), 'update', '--pretty', '--delete-unknown', env=env)
+    with open(os.path.join(REPO, 'index-v2.json'), encoding='utf-8') as f:
+        index = json.load(f)
+    for appid, code in expected.items():
+        versions = index.get('packages', {}).get(appid, {}).get('versions', {})
+        codes = {v['manifest']['versionCode'] for v in versions.values()}
+        if code not in codes:
+            fail(f'the index does not have {appid} {code}')
+    # The index as a client checks it: entry.jar (signed with current
+    # algorithms) must verify, and both jars must carry the repository's key.
+    # index-v1.jar, for old clients, is signed with SHA-1 on purpose, which
+    # current JDKs no longer verify, so only its signer is compared.
+    finger = fingerprint(env)
+    out = run('jarsigner', '-verify', os.path.join(REPO, 'entry.jar'),
+              capture=True)
+    if 'jar verified' not in out:
+        fail('entry.jar does not verify')
+    for jar in ('entry.jar', 'index-v1.jar'):
+        out = run('keytool', '-printcert', '-jarfile', os.path.join(REPO, jar),
+                  capture=True)
+        m = re.search(r'SHA256:\s*([0-9A-F:]{95})', out)
+        if not m or m.group(1).replace(':', '') != finger:
+            fail(f'{jar} is not signed with the key of the repository')
+    # entry.json (dentro de entry.jar) da el SHA-256 de index-v2.json.
+    with open(os.path.join(REPO, 'entry.json'), encoding='utf-8') as f:
+        entry = json.load(f)
+    if entry['index']['sha256'] != sha256(os.path.join(REPO, 'index-v2.json')):
+        fail('entry.json does not match index-v2.json')
+    return finger
+
+
+def fingerprint(env: dict) -> str:
+    """El SHA-256 del certificado de keystore.p12, como lo muestra F-Droid."""
+    der = subprocess.run(['keytool', '-exportcert', '-keystore', KEYSTORE,
+                          '-storetype', 'PKCS12', '-alias', 'nivaca-repo',
+                          '-storepass:env', 'FDROID_KEYSTORE_PASS'],
+                         env=env, capture_output=True)
+    if der.returncode != 0:
+        fail('keytool cannot read keystore.p12')
+    return hashlib.sha256(der.stdout).hexdigest().upper()
+
+
+# ---- el sitio -------------------------------------------------------------- #
+
+PAGE = '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{name}</title>
+<style>
+  body {{ font: 17px/1.5 system-ui, sans-serif; max-width: 40em; margin: 2em auto;
+         padding: 0 16px; color: #222; background: #fafaf7; }}
+  code {{ word-break: break-all; }}
+  @media (prefers-color-scheme: dark) {{ body {{ color: #ddd; background: #1e1e1e; }}
+                                         a {{ color: #8cb4ff; }} }}
+</style>
+</head>
+<body>
+<h1>{name}</h1>
+<p>{description}</p>
+<p>On the phone, with F-Droid (or Droid-ify, Neo Store) installed:
+<a href="{add}">add this repository</a>. Or add it by hand, with the address</p>
+<p><code>{url}</code></p>
+<p>and check that the fingerprint of its key is</p>
+<p><code>{fingerprint}</code></p>
+<p>The apps: <a href="https://github.com/nivaca/py-words-android">py-words</a>,
+<a href="https://github.com/nivaca/wk-android">Wiktionary Reader</a>. Free software, under the
+GNU General Public License, version 3 or later.</p>
+</body>
+</html>
+'''
+
+
+def make_site(finger: str) -> None:
+    if os.path.isdir(SITE):
+        shutil.rmtree(SITE)
+    shutil.copytree(REPO, os.path.join(SITE, 'repo'))
+    desc = ('The Android apps of Nicolas Vaughan: py-words, a Latin dictionary '
+            'with inflectional morphology that works without the Internet, and '
+            'Wiktionary Reader, for reading the English Wiktionary.')
+    add = URL.replace('https://', 'fdroidrepos://') + f'?fingerprint={finger}'
+    with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(PAGE.format(name='py-words and Wiktionary Reader',
+                            description=html.escape(desc), add=html.escape(add),
+                            url=URL, fingerprint=finger))
+
+
+def serve(port: int, finger: str) -> None:
+    """Sirve el sitio aquí, para probarlo desde un teléfono de la red."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(('192.0.2.1', 9))         # (no envía nada: elige la interfaz)
+        ip = s.getsockname()[0]
+    except OSError:
+        ip = '127.0.0.1'
+    finally:
+        s.close()
+    print(f'\nServing the site at http://{ip}:{port}/ (Ctrl-C stops it).')
+    print(f'In F-Droid, add the repository http://{ip}:{port}/repo')
+    print(f'with the fingerprint {finger}')
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler,
+                                directory=SITE)
+    with http.server.ThreadingHTTPServer(('0.0.0.0', port), handler) as httpd:
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print()
+
+
+def publish(yes: bool) -> None:
+    """Pushes site/ to the pages branch as one commit that replaces the
+    last, so old APKs do not pile up in the history."""
+    remote = run('git', 'remote', 'get-url', REMOTE, capture=True).strip()
+    if not yes:
+        answer = input(f'Replace the branch {PAGES} of {remote} with site/? [y/N] ')
+        if answer.strip().lower() not in ('y', 'yes'):
+            fail('nothing published')
+    with tempfile.TemporaryDirectory() as tmp:
+        git = ['git', '-C', tmp]
+        run('git', 'init', '-q', '-b', PAGES, tmp)
+        shutil.copytree(SITE, tmp, dirs_exist_ok=True)
+        run(*git, 'add', '-A')
+        run(*git, 'commit', '-q', '-m', 'The F-Droid repository')
+        run(*git, 'push', '-q', '--force', remote, f'{PAGES}:{PAGES}')
+    print(f'Published to the branch {PAGES} of {remote}')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog='tools/update.py',
+        description='Update the F-Droid repository with the newest signed APKs '
+                    'of each app, and check them.')
+    parser.add_argument('--serve', nargs='?', type=int, const=8888,
+                        metavar='PORT', help='then serve the site here, for a '
+                        'phone on the same network (default port 8888)')
+    parser.add_argument('--publish', action='store_true',
+                        help='then push the site to the pages branch on Codeberg')
+    parser.add_argument('--yes', action='store_true',
+                        help='do not ask before publishing')
+    args = parser.parse_args(argv)
+    if args.serve and args.publish:
+        parser.error('--serve and --publish go in separate runs')
+
+    expected = {}
+    for app in APPS:
+        code, _ = take_apk(app)
+        expected[app['id']] = code
+        write_metadata(app)
+    finger = update_index(expected)
+    make_site(finger)
+    print(f'\nThe repository is ready in repo/ and site/.\n'
+          f'Address: {URL}\nFingerprint: {finger}')
+    if args.serve:
+        serve(args.serve, finger)
+    elif args.publish:
+        publish(args.yes)
+
+
+if __name__ == '__main__':
+    main()

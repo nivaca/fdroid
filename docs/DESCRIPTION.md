@@ -1,0 +1,87 @@
+How the F-Droid repository of py-words and Wiktionary Reader was made
+====================================================================
+
+*[Leer en español](DESCRIPCIÓN_es.md)*
+
+This project is an F-Droid repository for my two Android apps, py-words (a Latin dictionary
+with inflectional morphology, which runs without the Internet) and Wiktionary Reader (for
+reading the English Wiktionary). Nicolas Vaughan made it in November 2026, after asking
+where else, besides F-Droid itself, the apps could be published. Here I explain how it was
+made, in four stages.
+
+The project is free software, under the GNU General Public License, version 3 or later. It
+uses fdroidserver (GNU Affero General Public License, version 3 or later) to make and sign
+the index, the Android build-tools (Apache License 2.0) for `aapt2` and `apksigner`, and gpg
+(GNU GPL, version 3 or later) to check the signatures of the releases.
+
+Nicolas Vaughan is Associate Professor of Literature at the School of Arts and Humanities
+of the Universidad de los Andes, Bogotá, Colombia.
+
+1. Why a repository of my own
+-----------------------------
+
+F-Droid's main repository builds each app from its source, and it suits Wiktionary Reader,
+whose build is reproducible. py-words is harder: its APK carries a Python from Chaquopy and
+the dictionary, about 28 MB, and IzzyOnDroid, the other F-Droid-style repository, usually
+stops at 30 MB. A repository of my own has no limit of size, needs nobody's review, and
+offers the APKs I already sign and publish, so that it, the releases and Obtainium can
+update one another. Codeberg Pages hosts it for free; my quota there is 30 GiB, and a Pages
+site can have up to about 512 MB, so the repository keeps the two newest versions of each
+app.
+
+2. The repository and its key
+-----------------------------
+
+`fdroid init` made the configuration and the key that signs the index, `keystore.p12`. It
+wrote their passwords into `config.yml`; I moved them to `secrets.properties`, out of git,
+and `config.yml` now takes them from the environment with fdroidserver's `{env: …}`, so
+that it can be in git. This machine first had no Android SDK, and fdroidserver signs the
+index with `apksigner`, which Fedora does not package, so the SDK's build-tools had to be
+installed.
+
+The icon of the repository joins the two apps: the dark grey of py-words and the blue of
+Wiktionary Reader, split on the diagonal, with an open book. fdroidserver reads
+`repo_icon` in two inconsistent ways (it copies the file from the project folder, then
+looks for it under the same name in `repo/icons/`), so the PNG had to sit at the root with
+a bare name; with a path, `fdroid update` failed.
+
+3. tools/update.py
+------------------
+
+The script does each update in one command. For each app it takes the newest APK in the
+`dist/` of its project and checks it as somebody who downloads it would: the OpenPGP
+signatures of the APK and of `SHA256SUMS`, in a temporary GNUPGHOME with only the public key
+that the app publishes; that `SHA256SUMS` lists the APK with its hash; that the release on
+GitHub gives the same hash, so the APK is the one published; and that Android's certificate
+is the usual one. Then it writes the data of each app from its F-Droid recipe (without the
+build part) and copies its texts, icon and screenshots from `fastlane/`.
+
+`fdroid update` makes the index. Checking it brought a surprise: `index-v1.jar`, for old
+clients, is signed with SHA-1 on purpose, and current JDKs refuse to verify it. So the
+script verifies `entry.jar`, which is what current clients read, compares the signer of
+both jars with the fingerprint of the key, and checks that `entry.json` gives the hash of
+`index-v2.json`.
+
+4. Trying it and publishing it
+------------------------------
+
+`--serve` serves the site on this computer, so that a phone on the same network can add the
+repository and install from it before anything is published. `--publish` pushes the site to
+the `pages` branch on Codeberg, as one commit that replaces the last: otherwise each old APK
+of py-words would stay in the history and count against the quota.
+
+Testing
+-------
+
+There are no automatic tests. I checked the repository in several ways. fdroidserver's own
+client code downloaded the served index, with the fingerprint, and accepted it, and it
+refused it with a wrong fingerprint. Publishing was tried twice against a local bare
+repository standing in for Codeberg: the `pages` branch kept one commit, with the site and
+the APKs, and the APK of py-words had the hash of the release. The trimming to two versions
+was tried with the APKs of Wiktionary Reader 1.2 and 1.3 from its releases: 1.2 was removed,
+and the index had 1.3 and 1.4. The index lists both apps with their names, texts in English
+and Spanish, icons and four screenshots each.
+
+The project has one Python script of 450 lines, the configuration (17 settings among the
+comments of fdroidserver's template), the icon as SVG and PNG, and its READMEs and
+documents.

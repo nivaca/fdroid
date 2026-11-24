@@ -1,0 +1,74 @@
+# Un repositorio de F-Droid para py-words y Wiktionary Reader
+
+*[Read in English](README.md)*
+
+Este es el repositorio de F-Droid de mis dos apps de Android:
+[py-words](https://github.com/nivaca/py-words-android), un diccionario latino con
+morfología flexiva que funciona sin internet, y
+[Wiktionary Reader](https://github.com/nivaca/wk-android), para leer el Wiktionary en inglés.
+Ofrece los mismos APK firmados de las versiones publicadas de cada app en GitHub y en
+Codeberg, así que el repositorio, esas versiones y Obtainium pueden actualizarse unos a
+otros.
+
+Soy Nicolás Vaughan (<nicolasvaughan@proton.me>) y lo hice en 2026.
+
+## Añadirlo al teléfono
+
+En F-Droid (o Droid-ify, Neo Store) se añade un repositorio con la dirección
+
+    https://nivaca.codeberg.page/fdroid/repo
+
+y se comprueba que la huella de su clave sea
+
+    E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46
+
+La página <https://nivaca.codeberg.page/fdroid/> tiene un enlace que lo añade de un toque.
+
+## Ponerlo al día
+
+Todo lo hace `tools/update.py`, desde la carpeta de este proyecto, que debe estar junto a las
+de las dos apps (`../py-words-android` y `../wiktionary`):
+
+```sh
+python3 tools/update.py                # pone al día repo/ y site/, y los comprueba
+python3 tools/update.py --serve        # lo mismo, y sirve el sitio aquí para probarlo
+python3 tools/update.py --publish      # lo mismo, y lo publica en Codeberg Pages
+```
+
+De cada app toma el APK más nuevo de `dist/` y lo comprueba como lo haría quien lo baja: su
+firma OpenPGP y la de `SHA256SUMS`, con solo la clave pública que publica la app; que el APK
+sea el publicado en la versión de GitHub, y que el certificado de Android sea el de
+siempre. Luego escribe los datos de cada app (de su receta de F-Droid y de los textos, el
+icono y las capturas de `fastlane/`), deja las dos versiones más nuevas de cada una y corre
+`fdroid update`, que hace el índice y lo firma. Al final comprueba el índice como F-Droid:
+la firma de `entry.jar` con la clave del repositorio y el hash de `index-v2.json`.
+
+`--serve` sirve el sitio en este computador (puerto 8888), para que un teléfono de la misma
+red añada `http://DIRECCIÓN:8888/repo` y lo pruebe antes de publicar nada. `--publish` sube
+el sitio a la rama `pages` del repositorio de Codeberg, como una sola confirmación que
+reemplaza la anterior, para que los APK viejos no queden en la historia; antes pregunta,
+salvo con `--yes`.
+
+Necesita Python 3.14 o posterior, gpg, gh (para leer las versiones de GitHub), el SDK de
+Android (las build-tools, por `aapt2` y `apksigner`) en `ANDROID_HOME` o en
+`~/Android/Sdk`, y [fdroidserver](https://f-droid.org/docs/Setup_an_F-Droid_App_Repo/) en
+`~/.local/share/fdroidserver-venv` (o en `FDROID`):
+
+```sh
+uv venv --python 3.13 ~/.local/share/fdroidserver-venv
+VIRTUAL_ENV=~/.local/share/fdroidserver-venv uv pip install fdroidserver
+```
+
+## La clave del repositorio
+
+`keystore.p12` tiene la clave que firma el índice, y `secrets.properties`, sus contraseñas;
+ninguno de los dos está en git. Guarde una copia de ambos en un lugar seguro: sin esa clave,
+una nueva tendría otra huella, y cada teléfono tendría que quitar el repositorio y añadirlo
+de nuevo. `config.yml` toma las contraseñas del entorno (`{env: …}`), donde las pone
+`tools/update.py`.
+
+## Licencia
+
+Los programas y los archivos de este proyecto son software libre, bajo la Licencia Pública
+General de GNU, versión 3 o posterior (`GPL-3.0-or-later`); véase [LICENSE](LICENSE). Las
+apps tienen la misma licencia.
