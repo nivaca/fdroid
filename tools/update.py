@@ -246,9 +246,19 @@ def take_apk(app: dict) -> tuple[int, str]:
     return code, version
 
 
+def versions_in_repo(appid: str) -> list[tuple[int, str]]:
+    """(versionCode, versionName) of each APK of APPID in repo/, oldest
+    first."""
+    out = []
+    for path in glob.glob(os.path.join(REPO, f'{appid}_*.apk')):
+        _, code, name = apk_version(path)
+        out.append((code, name))
+    return sorted(out)
+
+
 # ---- 4: los datos de cada app ---------------------------------------------- #
 
-def write_metadata(app: dict) -> None:
+def write_metadata(app: dict, code: int, version: str) -> None:
     project = os.path.join(PROJECTS, app['project'])
     recipe = os.path.join(project, 'fdroid', app['id'] + '.yml')
     if not os.path.isfile(recipe):
@@ -272,6 +282,16 @@ def write_metadata(app: dict) -> None:
         for key in METADATA_KEYS:
             if key in blocks:
                 out.write(''.join(blocks[key]).rstrip('\n') + '\n')
+        # Without the current version, fdroid update looks for the notes of
+        # changelogs/None.txt; and the index (v2) gives the notes only to
+        # versions listed under Builds.  So each version in repo/ is listed,
+        # with its tag (nothing is built here), and F-Droid shows "What's new".
+        out.write('Builds:\n')
+        for b_code, b_name in versions_in_repo(app['id']):
+            out.write(f"  - versionName: '{b_name}'\n"
+                      f"    versionCode: {b_code}\n"
+                      f"    commit: v{b_name}\n")
+        out.write(f"CurrentVersion: '{version}'\nCurrentVersionCode: {code}\n")
     # Los textos, el icono y las capturas, como los lee fdroid update.
     fastlane = os.path.join(project, 'fastlane', 'metadata', 'android')
     target = os.path.join(METADATA, app['id'])
@@ -433,9 +453,9 @@ def main(argv=None):
 
     expected = {}
     for app in APPS:
-        code, _ = take_apk(app)
+        code, version = take_apk(app)
         expected[app['id']] = code
-        write_metadata(app)
+        write_metadata(app, code, version)
     finger = update_index(expected)
     make_site(finger)
     print(f'\nThe repository is ready in repo/ and site/.\n'
