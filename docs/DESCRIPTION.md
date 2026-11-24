@@ -66,7 +66,10 @@ both jars with the fingerprint of the key, and checks that `entry.json` gives th
 ------------------------------
 
 `--serve` serves the site on this computer, so that a phone on the same network can add the
-repository and install from it before anything is published. `--publish` pushes the site to
+repository and install from it before anything is published. Its page, <https://nivaca.codeberg.page/fdroid/>, tells people how
+to add the repository, in English and Spanish: a button that adds it on the phone, the QR
+code that fdroidserver makes (with the fingerprint) for those reading on a computer, and
+the address and fingerprint to add by hand. `--publish` pushes the site to
 the `pages` branch on Codeberg, as one commit that replaces the last: otherwise each old APK
 of py-words would stay in the history and count against the quota.
 

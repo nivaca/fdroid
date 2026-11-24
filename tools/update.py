@@ -357,25 +357,72 @@ PAGE = '''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{name}</title>
+<link rel="icon" href="repo/icons/repo-icon.png">
 <style>
-  body {{ font: 17px/1.5 system-ui, sans-serif; max-width: 40em; margin: 2em auto;
-         padding: 0 16px; color: #222; background: #fafaf7; }}
-  code {{ word-break: break-all; }}
-  @media (prefers-color-scheme: dark) {{ body {{ color: #ddd; background: #1e1e1e; }}
-                                         a {{ color: #8cb4ff; }} }}
+  :root {{ --text: #222; --bg: #fafaf7; --muted: #666; --link: #1f4e79; --box: #eeece6; }}
+  @media (prefers-color-scheme: dark) {{
+    :root {{ --text: #ddd; --bg: #1e1e1e; --muted: #aaa; --link: #8cb4ff; --box: #2a2a2a; }}
+  }}
+  body {{ font: 17px/1.5 system-ui, sans-serif; max-width: 42em; margin: 2em auto;
+         padding: 0 16px; color: var(--text); background: var(--bg); }}
+  a {{ color: var(--link); }}
+  h1 {{ display: flex; align-items: center; gap: .5em; font-size: 1.6em; }}
+  h1 img {{ width: 2em; height: 2em; }}
+  code {{ word-break: break-all; background: var(--box); padding: .1em .3em; border-radius: 4px; }}
+  .add {{ display: inline-block; margin: .5em 0; padding: .5em 1em; border-radius: 6px;
+          background: var(--link); color: var(--bg); text-decoration: none; font-weight: 600; }}
+  .qr {{ float: right; margin: 0 0 1em 1em; width: 160px; height: 160px; background: #fff; padding: 6px; }}
+  .lang {{ color: var(--muted); }}
+  hr {{ border: 0; border-top: 1px solid var(--box); margin: 2em 0; clear: both; }}
+  @media (max-width: 600px) {{ .qr {{ display: none; }} }}   /* (on the phone, the button) */
 </style>
 </head>
 <body>
-<h1>{name}</h1>
+<h1><img src="repo/icons/repo-icon.png" alt="">{name}</h1>
 <p>{description}</p>
-<p>On the phone, with F-Droid (or Droid-ify, Neo Store) installed:
-<a href="{add}">add this repository</a>. Or add it by hand, with the address</p>
+
+<img class="qr" src="repo/index.png" alt="QR code of the repository, with its fingerprint">
+<h2>Adding the repository</h2>
+<p>On the phone, with <a href="https://f-droid.org">F-Droid</a> (or Droid-ify, Neo Store)
+installed, touch this button:</p>
+<p><a class="add" href="{add}">Add to F-Droid</a></p>
+<p>Or, on a computer, scan the code with the phone. Or add it by hand: in F-Droid, open
+<em>Settings</em> → <em>Repositories</em>, touch <em>+</em>, and give the address</p>
 <p><code>{url}</code></p>
-<p>and check that the fingerprint of its key is</p>
+<p>F-Droid then shows the fingerprint of the repository's key; check that it is</p>
 <p><code>{fingerprint}</code></p>
-<p>The apps: <a href="https://github.com/nivaca/py-words-android">py-words</a>,
-<a href="https://github.com/nivaca/wk-android">Wiktionary Reader</a>. Free software, under the
-GNU General Public License, version 3 or later.</p>
+<p>Both apps then appear in F-Droid, and each new version arrives as an update. The APKs are
+the same signed ones as in the releases of each app on GitHub and Codeberg, so an app
+installed from there, or with Obtainium, is updated from here too, and the other way round.</p>
+
+<h2>The apps</h2>
+<ul>
+<li><a href="https://github.com/nivaca/py-words-android">py-words</a>: a Latin dictionary
+with inflectional morphology (Latin–English–Latin and Latin–Spanish–Latin), which works
+without the Internet. Android 10 or newer, on a 64-bit ARM device.</li>
+<li><a href="https://github.com/nivaca/wk-android">Wiktionary Reader</a>: the English
+Wiktionary, adapted to the phone. Android 10 or newer. Not an official app of Wiktionary
+or the Wikimedia Foundation.</li>
+</ul>
+
+<hr>
+<div lang="es">
+<h2>Añadir el repositorio <span class="lang">(en español)</span></h2>
+<p>En el teléfono, con F-Droid (o Droid-ify, Neo Store) instalado, toque el botón
+<a href="{add}">Add to F-Droid</a>; en un computador, escanee el código con el teléfono. O
+añádalo a mano: en F-Droid, abra <em>Ajustes</em> → <em>Repositorios</em>, toque <em>+</em> y
+dé la dirección <code>{url}</code>; luego compruebe que la huella de la clave sea
+<code>{fingerprint}</code>. Las dos apps aparecen entonces en F-Droid, y cada versión nueva
+llega como actualización. Los APK son los mismos firmados de las versiones publicadas de
+cada app en GitHub y Codeberg, así que una app instalada desde allí, o con Obtainium, se
+actualiza también desde aquí, y al revés.</p>
+</div>
+
+<hr>
+<p class="lang">By Nicolas Vaughan (<a href="mailto:nicolasvaughan@proton.me">nicolasvaughan@proton.me</a>).
+The apps and this repository are free software, under the GNU General Public License,
+version 3 or later; the source of the repository is
+<a href="https://codeberg.org/nivaca/fdroid">nivaca/fdroid</a> on Codeberg.</p>
 </body>
 </html>
 '''
