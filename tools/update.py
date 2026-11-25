@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 """Pone al día el repositorio de F-Droid de las apps de Nicolas Vaughan
-(py-words y Wiktionary Reader) con los APK de sus versiones publicadas, y
+(py-words, Wiktionary Reader y Slowdown) con los APK de sus versiones
+publicadas, y
 lo publica en Codeberg Pages.
 
     python3 tools/update.py [--serve [PUERTO]] [--publish] [--yes]
@@ -10,7 +11,9 @@ lo publica en Codeberg Pages.
 Sin opciones, en orden:
 
 1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
-   carpetas hermanas ../py-words-android y ../wiktionary);
+   carpetas hermanas ../py-words-android, ../wiktionary y ../slowdown);
+   una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
+   se salta, con un aviso;
 2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
    del APK y la de SHA256SUMS, en un GNUPGHOME temporal que solo tiene la
    clave pública que publica el proyecto; que SHA256SUMS liste el APK con
@@ -79,6 +82,10 @@ APPS = [
          apk='wiktionary-reader-*.apk', key='GPG-KEY-wiktionary-reader.asc',
          github='nivaca/wk-android',
          cert='4f4bd72456f162f72aeec33a29d7a8487b8622eb81490dc54629ac3588661c51'),
+    dict(id='io.github.nivaca.slowdown', project='slowdown',
+         apk='slowdown-*.apk', key='GPG-KEY-slowdown.asc',
+         github='nivaca/slowdown-android',
+         cert='59f28011299559e2bc46ed38931327db41bad0b8c75a948689193c704e4e25c1'),
 ]
 
 # Lo que se copia de la receta de F-Droid: los datos de la app, no los de
@@ -246,6 +253,15 @@ def take_apk(app: dict) -> tuple[int, str]:
     return code, version
 
 
+def released(app: dict) -> bool:
+    """Whether APP has a version to offer: an APK in its dist/, or one
+    already in repo/.  A new app has neither until its first release, and
+    is skipped; once it has one, a missing APK is an error again."""
+    dist = os.path.join(PROJECTS, app['project'], 'dist')
+    return bool(glob.glob(os.path.join(dist, app['apk']))
+                or glob.glob(os.path.join(REPO, f'{app["id"]}_*.apk')))
+
+
 def versions_in_repo(appid: str) -> list[tuple[int, str]]:
     """(versionCode, versionName) of each APK of APPID in repo/, oldest
     first."""
@@ -391,7 +407,7 @@ installed, touch this button:</p>
 <p><code>{url}</code></p>
 <p>F-Droid then shows the fingerprint of the repository's key; check that it is</p>
 <p><code>{fingerprint}</code></p>
-<p>Both apps then appear in F-Droid, and each new version arrives as an update. The APKs are
+<p>The apps then appear in F-Droid, and each new version arrives as an update. The APKs are
 the same signed ones as in the releases of each app on GitHub and Codeberg, so an app
 installed from there, or with Obtainium, is updated from here too, and the other way round.</p>
 
@@ -403,6 +419,9 @@ without the Internet. Android 10 or newer, on a 64-bit ARM device.</li>
 <li><a href="https://github.com/nivaca/wk-android">Wiktionary Reader</a>: the English
 Wiktionary, adapted to the phone. Android 10 or newer. Not an official app of Wiktionary
 or the Wikimedia Foundation.</li>
+<li><a href="https://github.com/nivaca/slowdown-android">Slowdown</a>: plays music slower
+or faster without changing its pitch, for learning it by ear; the Android version of
+py-slowdown. Android 12 or newer, on a 64-bit ARM device.</li>
 </ul>
 
 <hr>
@@ -412,7 +431,7 @@ or the Wikimedia Foundation.</li>
 <a href="{add}">Add to F-Droid</a>; en un computador, escanee el código con el teléfono. O
 añádalo a mano: en F-Droid, abra <em>Ajustes</em> → <em>Repositorios</em>, toque <em>+</em> y
 dé la dirección <code>{url}</code>; luego compruebe que la huella de la clave sea
-<code>{fingerprint}</code>. Las dos apps aparecen entonces en F-Droid, y cada versión nueva
+<code>{fingerprint}</code>. Las apps aparecen entonces en F-Droid, y cada versión nueva
 llega como actualización. Los APK son los mismos firmados de las versiones publicadas de
 cada app en GitHub y Codeberg, así que una app instalada desde allí, o con Obtainium, se
 actualiza también desde aquí, y al revés.</p>
@@ -433,11 +452,13 @@ def make_site(finger: str) -> None:
         shutil.rmtree(SITE)
     shutil.copytree(REPO, os.path.join(SITE, 'repo'))
     desc = ('The Android apps of Nicolas Vaughan: py-words, a Latin dictionary '
-            'with inflectional morphology that works without the Internet, and '
-            'Wiktionary Reader, for reading the English Wiktionary.')
+            'with inflectional morphology that works without the Internet; '
+            'Wiktionary Reader, for reading the English Wiktionary; and '
+            'Slowdown, which plays music slower or faster without changing its '
+            'pitch.')
     add = URL.replace('https://', 'fdroidrepos://') + f'?fingerprint={finger}'
     with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.format(name='py-words and Wiktionary Reader',
+        f.write(PAGE.format(name='py-words, Wiktionary Reader and Slowdown',
                             description=html.escape(desc), add=html.escape(add),
                             url=URL, fingerprint=finger))
 
@@ -500,6 +521,10 @@ def main(argv=None):
 
     expected = {}
     for app in APPS:
+        if not released(app):
+            print(f'{app["id"]}: no version yet (no {app["apk"]} in '
+                  f'{app["project"]}/dist/, none in repo/): skipped')
+            continue
         code, version = take_apk(app)
         expected[app['id']] = code
         write_metadata(app, code, version)

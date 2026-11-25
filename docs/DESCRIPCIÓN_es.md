@@ -1,16 +1,16 @@
-# Repositorio de F-Droid de py-words y Wiktionary Reader 1.0: descripción
+# Repositorio de F-Droid de py-words, Wiktionary Reader y Slowdown 1.1: descripción
 
 *[Read in English](DESCRIPTION.md)*
 
 ## Análisis
 
-Este proyecto es un repositorio de F-Droid para las dos apps de Android de Nicolás Vaughan: py-words, un diccionario latino con morfología flexiva que funciona sin internet, y Wiktionary Reader, para leer el Wiktionary en inglés. Fue desarrollado en noviembre de 2026 y es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.
+Este proyecto es un repositorio de F-Droid para las apps de Android de Nicolás Vaughan: py-words, un diccionario latino con morfología flexiva que funciona sin internet; Wiktionary Reader, para leer el Wiktionary en inglés, y, desde su primera versión, Slowdown, que toca música más lenta o más rápida sin cambiar su altura. Fue desarrollado en noviembre de 2026 y es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.
 
 Nació de una pregunta: dónde más, fuera de F-Droid, podían publicarse las apps. El repositorio principal de F-Droid compila cada app desde su código; le sirve a Wiktionary Reader, cuya compilación es reproducible, pero py-words lleva un Python de Chaquopy y el diccionario, unos 28 MB, y IzzyOnDroid suele detenerse en 30. Los requisitos fueron estos: ofrecer los mismos APK firmados de las versiones publicadas, para que el repositorio, esas versiones y Obtainium se actualicen unos a otros; comprobarlos antes de ofrecerlos; no depender de la revisión de nadie, y alojarse gratis.
 
 ## Diseño
 
-Todo lo hace un programa, `tools/update.py`, sobre fdroidserver. Toma los APK de las carpetas `dist/` de las dos apps, que deben estar junto a la de este proyecto, los comprueba, escribe los datos de cada app a partir de su receta de F-Droid y de su carpeta `fastlane/`, y deja que `fdroid update` haga y firme el índice. El sitio (una página `index.html`, que explica en inglés y en español cómo añadir el repositorio, con un botón para el teléfono, el código QR que hace fdroidserver y la dirección y la huella para añadirlo a mano, y la carpeta `repo/`) se publica en la rama `pages` de un repositorio de Codeberg, que Codeberg Pages sirve en `https://nivaca.codeberg.page/fdroid/`.
+Todo lo hace un programa, `tools/update.py`, sobre fdroidserver. Toma los APK de las carpetas `dist/` de las apps, que deben estar junto a la de este proyecto (una app que todavía no tiene ninguna versión, sin nada en `dist/` ni en `repo/`, se salta con un aviso), los comprueba, escribe los datos de cada app a partir de su receta de F-Droid y de su carpeta `fastlane/`, y deja que `fdroid update` haga y firme el índice. El sitio (una página `index.html`, que explica en inglés y en español cómo añadir el repositorio, con un botón para el teléfono, el código QR que hace fdroidserver y la dirección y la huella para añadirlo a mano, y la carpeta `repo/`) se publica en la rama `pages` de un repositorio de Codeberg, que Codeberg Pages sirve en `https://nivaca.codeberg.page/fdroid/`.
 
 Tres decisiones lo definen. La clave que firma el índice (`keystore.p12`) y sus contraseñas (`secrets.properties`) quedan fuera de git; `config.yml`, que sí está, las toma del entorno. El repositorio guarda solo las dos versiones más nuevas de cada app, porque un sitio de Codeberg Pages no pasa de unos 512 MB. Y cada publicación reemplaza la anterior con una sola confirmación, para que los APK viejos no se acumulen en la historia.
 

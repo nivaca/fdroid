@@ -1,13 +1,14 @@
-How the F-Droid repository of py-words and Wiktionary Reader was made
-====================================================================
+How the F-Droid repository of my Android apps was made
+======================================================
 
 *[Leer en español](DESCRIPCIÓN_es.md)*
 
-This project is an F-Droid repository for my two Android apps, py-words (a Latin dictionary
-with inflectional morphology, which runs without the Internet) and Wiktionary Reader (for
-reading the English Wiktionary). Nicolas Vaughan made it in November 2026, after asking
+This project is an F-Droid repository for my Android apps: py-words (a Latin dictionary
+with inflectional morphology, which runs without the Internet), Wiktionary Reader (for
+reading the English Wiktionary) and, since its first release, Slowdown (which plays music
+slower or faster without changing its pitch). Nicolas Vaughan made it in November 2026, after asking
 where else, besides F-Droid itself, the apps could be published. Here I explain how it was
-made, in four stages.
+made, in five stages.
 
 The project is free software, under the GNU General Public License, version 3 or later. It
 uses fdroidserver (GNU Affero General Public License, version 3 or later) to make and sign
@@ -72,6 +73,17 @@ code that fdroidserver makes (with the fingerprint) for those reading on a compu
 the address and fingerprint to add by hand. `--publish` pushes the site to
 the `pages` branch on Codeberg, as one commit that replaces the last: otherwise each old APK
 of py-words would stay in the history and count against the quota.
+
+5. A third app
+--------------
+
+Slowdown, the Android version of py-slowdown, joined the repository in November 2026, before
+its first release. `tools/update.py` lists it with its public key and the SHA-256 of its
+Android certificate, as the other two. Since it had no APK yet, and the script stopped when
+an app had none, a new rule came with it: an app with nothing in its `dist/` and nothing in
+`repo/` has never been released, and is skipped with a note; once it has a version, a
+missing APK is an error again. The name and the description of the repository, its page and
+the READMEs name the three apps. The icon still joins the first two.
 
 Testing
 -------

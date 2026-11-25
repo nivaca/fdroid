@@ -1,4 +1,4 @@
-# An F-Droid repository for py-words and Wiktionary Reader
+# An F-Droid repository for py-words, Wiktionary Reader and Slowdown
 
 *[Leer en español](README.es.md)*
 
@@ -6,7 +6,8 @@ This is the F-Droid repository of my two Android apps,
 [py-words](https://github.com/nivaca/py-words-android), a Latin dictionary with inflectional
 morphology that works without the Internet, and
 [Wiktionary Reader](https://github.com/nivaca/wk-android), for reading the English
-Wiktionary. It offers the same signed APKs as the releases of each app on GitHub and
+Wiktionary, and [Slowdown](https://github.com/nivaca/slowdown-android), which plays music
+slower or faster without changing its pitch. It offers the same signed APKs as the releases of each app on GitHub and
 Codeberg, so the repository, the releases and Obtainium can update one another.
 
 I am Nicolas Vaughan (<nicolasvaughan@proton.me>), and I made it in 2026.
@@ -26,7 +27,8 @@ The page <https://nivaca.codeberg.page/fdroid/> has a link that adds it in one t
 ## Updating it
 
 `tools/update.py` does all the work, from the folder of this project, which must sit next to
-the folders of the two apps (`../py-words-android` and `../wiktionary`):
+the folders of the apps (`../py-words-android`, `../wiktionary` and `../slowdown`). An app
+that has no release yet (nothing in its `dist/`, nothing in `repo/`) is skipped, with a note:
 
 ```sh
 python3 tools/update.py                # update repo/ and site/, and check them
