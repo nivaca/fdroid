@@ -319,13 +319,46 @@ def write_metadata(app: dict, code: int, version: str) -> None:
 
 # ---- 5: el índice ---------------------------------------------------------- #
 
+# fdroid update copia de nuevo cada icon.png y lo enlaza como
+# icon_SHA256.png, el nombre que pone en el índice; pero si ese enlace ya
+# existe (de la vez anterior), no lo rehace, y luego lo borra por no ser ya
+# el mismo archivo que la copia nueva: el índice nombra un icono que no
+# está, y F-Droid no muestra ninguno.  Así que se quitan antes, y fdroid
+# los hace de nuevo.
+HASHED = re.compile(r'(icon|featureGraphic|promoGraphic|tvBanner)'
+                    r'_[A-Za-z0-9_-]{43}=\.(png|jpe?g)')
+
+
+def remove_hashed_graphics() -> None:
+    for path in glob.glob(os.path.join(REPO, '*', '*', '*')):
+        if HASHED.fullmatch(os.path.basename(path)):
+            os.unlink(path)
+
+
+def index_files(node) -> list[str]:
+    """Every file that index-v2.json names (icons, graphics, screenshots,
+    APKs), as /path in repo/."""
+    if isinstance(node, dict):
+        if isinstance(node.get('name'), str) and 'sha256' in node:
+            return [node['name']]
+        return [f for v in node.values() for f in index_files(v)]
+    if isinstance(node, list):
+        return [f for v in node for f in index_files(v)]
+    return []
+
+
 def update_index(expected: dict) -> str:
     """Runs fdroid update and checks the index; returns the fingerprint of
     the repository key."""
     env = dict(os.environ, ANDROID_HOME=sdk(), **secrets())
+    remove_hashed_graphics()
     run(fdroid(), 'update', '--pretty', '--delete-unknown', env=env)
     with open(os.path.join(REPO, 'index-v2.json'), encoding='utf-8') as f:
         index = json.load(f)
+    missing = sorted(set(m for m in index_files(index)
+                         if not os.path.isfile(os.path.join(REPO, m.lstrip('/')))))
+    if missing:
+        fail('the index names files that are not in repo/: ' + ', '.join(missing))
     for appid, code in expected.items():
         versions = index.get('packages', {}).get(appid, {}).get('versions', {})
         codes = {v['manifest']['versionCode'] for v in versions.values()}
