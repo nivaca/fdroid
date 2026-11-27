@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 """Pone al día el repositorio de F-Droid de las apps de Nicolas Vaughan
-(py-words, Wiktionary Reader y Slowdown) con los APK de sus versiones
+(py-words, Wiktionary Reader, Slowdown y py-tuner) con los APK de sus versiones
 publicadas, y
 lo publica en Codeberg Pages.
 
@@ -11,7 +11,8 @@ lo publica en Codeberg Pages.
 Sin opciones, en orden:
 
 1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
-   carpetas hermanas ../py-words-android, ../wiktionary y ../slowdown);
+   carpetas hermanas ../py-words-android, ../wiktionary, ../slowdown y
+   ../py-tuner-android);
    una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
    se salta, con un aviso;
 2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
@@ -86,6 +87,10 @@ APPS = [
          apk='slowdown-*.apk', key='GPG-KEY-slowdown.asc',
          github='nivaca/slowdown-android',
          cert='59f28011299559e2bc46ed38931327db41bad0b8c75a948689193c704e4e25c1'),
+    dict(id='io.github.nivaca.pytuner', project='py-tuner-android',
+         apk='py-tuner-android-*.apk', key='GPG-KEY-py-tuner-android.asc',
+         github='nivaca/py-tuner-android',
+         cert='b47f1f0ba9b3ce683542e176a417b2819d94270f39c71f2f2c5938e713144120'),
 ]
 
 # Lo que se copia de la receta de F-Droid: los datos de la app, no los de
@@ -455,6 +460,9 @@ or the Wikimedia Foundation.</li>
 <li><a href="https://github.com/nivaca/slowdown-android">Slowdown</a>: plays music slower
 or faster without changing its pitch, for learning it by ear; the Android version of
 py-slowdown. Android 12 or newer, on a 64-bit ARM device.</li>
+<li><a href="https://github.com/nivaca/py-tuner-android">py-tuner</a>: an accurate tuner for
+guitar, bass, double bass and violin, with a real strobe; the Android version of py-tuner.
+Android 10 or newer.</li>
 </ul>
 
 <hr>
@@ -486,12 +494,13 @@ def make_site(finger: str) -> None:
     shutil.copytree(REPO, os.path.join(SITE, 'repo'))
     desc = ('The Android apps of Nicolas Vaughan: py-words, a Latin dictionary '
             'with inflectional morphology that works without the Internet; '
-            'Wiktionary Reader, for reading the English Wiktionary; and '
+            'Wiktionary Reader, for reading the English Wiktionary; '
             'Slowdown, which plays music slower or faster without changing its '
-            'pitch.')
+            'pitch; and py-tuner, an accurate tuner for guitar, bass, double '
+            'bass and violin.')
     add = URL.replace('https://', 'fdroidrepos://') + f'?fingerprint={finger}'
     with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.format(name='py-words, Wiktionary Reader and Slowdown',
+        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown and py-tuner',
                             description=html.escape(desc), add=html.escape(add),
                             url=URL, fingerprint=finger))
 

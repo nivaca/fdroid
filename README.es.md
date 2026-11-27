@@ -1,4 +1,4 @@
-# Un repositorio de F-Droid para py-words, Wiktionary Reader y Slowdown
+# Un repositorio de F-Droid para py-words, Wiktionary Reader, Slowdown y py-tuner
 
 *[Read in English](README.md)*
 
@@ -6,8 +6,9 @@ Este es el repositorio de F-Droid de mis apps de Android:
 [py-words](https://github.com/nivaca/py-words-android), un diccionario latino con
 morfología flexiva que funciona sin internet, y
 [Wiktionary Reader](https://github.com/nivaca/wk-android), para leer el Wiktionary en inglés,
-y [Slowdown](https://github.com/nivaca/slowdown-android), que toca música más lenta o más
-rápida sin cambiar su altura.
+[Slowdown](https://github.com/nivaca/slowdown-android), que toca música más lenta o más
+rápida sin cambiar su altura, y [py-tuner](https://github.com/nivaca/py-tuner-android), un
+afinador preciso para guitarra, bajo, contrabajo y violín.
 Ofrece los mismos APK firmados de las versiones publicadas de cada app en GitHub y en
 Codeberg, así que el repositorio, esas versiones y Obtainium pueden actualizarse unos a
 otros.
@@ -29,7 +30,8 @@ La página <https://nivaca.codeberg.page/fdroid/> tiene un enlace que lo añade 
 ## Ponerlo al día
 
 Todo lo hace `tools/update.py`, desde la carpeta de este proyecto, que debe estar junto a las
-de las apps (`../py-words-android`, `../wiktionary` y `../slowdown`). Una app que todavía no
+de las apps (`../py-words-android`, `../wiktionary`, `../slowdown` y
+`../py-tuner-android`). Una app que todavía no
 tiene ninguna versión (nada en su `dist/`, nada en `repo/`) se salta, con un aviso:
 
 ```sh

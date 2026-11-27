@@ -5,10 +5,11 @@ How the F-Droid repository of my Android apps was made
 
 This project is an F-Droid repository for my Android apps: py-words (a Latin dictionary
 with inflectional morphology, which runs without the Internet), Wiktionary Reader (for
-reading the English Wiktionary) and, since its first release, Slowdown (which plays music
-slower or faster without changing its pitch). Nicolas Vaughan made it in November 2026, after asking
+reading the English Wiktionary), Slowdown (which plays music slower or faster without
+changing its pitch) and py-tuner (an accurate tuner for guitar, bass, double bass and
+violin). Nicolas Vaughan made it in November 2026, after asking
 where else, besides F-Droid itself, the apps could be published. Here I explain how it was
-made, in five stages.
+made, in six stages.
 
 The project is free software, under the GNU General Public License, version 3 or later. It
 uses fdroidserver (GNU Affero General Public License, version 3 or later) to make and sign
@@ -84,6 +85,15 @@ an app had none, a new rule came with it: an app with nothing in its `dist/` and
 `repo/` has never been released, and is skipped with a note; once it has a version, a
 missing APK is an error again. The name and the description of the repository, its page and
 the READMEs name the three apps. The icon still joins the first two.
+
+6. A fourth app
+---------------
+
+py-tuner for Android, the Android version of py-tuner, joined in November 2026, also before
+its first release, in the same way: its public key (that of py-tuner) and the SHA-256 of its
+Android certificate in `tools/update.py`, its name on the page, in the description of the
+repository and in the READMEs. Its APK, with no native code, is the smallest of the four,
+under 200 KB.
 
 Testing
 -------
