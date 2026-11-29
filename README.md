@@ -1,4 +1,4 @@
-# An F-Droid repository for py-words, Wiktionary Reader, Slowdown and py-tuner
+# An F-Droid repository for py-words, Wiktionary Reader, Slowdown, py-tuner and py-metronome
 
 *[Leer en español](README.es.md)*
 
@@ -7,9 +7,10 @@ This is the F-Droid repository of my two Android apps,
 morphology that works without the Internet, and
 [Wiktionary Reader](https://github.com/nivaca/wk-android), for reading the English
 Wiktionary, [Slowdown](https://github.com/nivaca/slowdown-android), which plays music
-slower or faster without changing its pitch, and
+slower or faster without changing its pitch,
 [py-tuner](https://github.com/nivaca/py-tuner-android), an accurate tuner for guitar, bass,
-double bass and violin. It offers the same signed APKs as the releases of each app on GitHub and
+double bass and violin, and [py-metronome](https://github.com/nivaca/py-metronome-android),
+a metronome with accents, subdivisions and tap tempo. It offers the same signed APKs as the releases of each app on GitHub and
 Codeberg, so the repository, the releases and Obtainium can update one another.
 
 I am Nicolas Vaughan (<nicolasvaughan@proton.me>), and I made it in 2026.
@@ -29,8 +30,8 @@ The page <https://nivaca.codeberg.page/fdroid/> has a link that adds it in one t
 ## Updating it
 
 `tools/update.py` does all the work, from the folder of this project, which must sit next to
-the folders of the apps (`../py-words-android`, `../wiktionary`, `../slowdown` and
-`../py-tuner-android`). An app
+the folders of the apps (`../py-words-android`, `../wiktionary`, `../slowdown`,
+`../py-tuner-android` and `../py-metronome`). An app
 that has no release yet (nothing in its `dist/`, nothing in `repo/`) is skipped, with a note:
 
 ```sh

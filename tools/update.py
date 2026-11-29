@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 """Pone al día el repositorio de F-Droid de las apps de Nicolas Vaughan
-(py-words, Wiktionary Reader, Slowdown y py-tuner) con los APK de sus versiones
+(py-words, Wiktionary Reader, Slowdown, py-tuner y py-metronome) con los APK
+de sus versiones
 publicadas, y
 lo publica en Codeberg Pages.
 
@@ -12,7 +13,7 @@ Sin opciones, en orden:
 
 1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
    carpetas hermanas ../py-words-android, ../wiktionary, ../slowdown y
-   ../py-tuner-android);
+   ../py-tuner-android y ../py-metronome);
    una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
    se salta, con un aviso;
 2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
@@ -91,6 +92,10 @@ APPS = [
          apk='py-tuner-android-*.apk', key='GPG-KEY-py-tuner-android.asc',
          github='nivaca/py-tuner-android',
          cert='b47f1f0ba9b3ce683542e176a417b2819d94270f39c71f2f2c5938e713144120'),
+    dict(id='io.github.nivaca.pymetronome', project='py-metronome',
+         apk='py-metronome-android-*.apk', key='GPG-KEY-py-metronome-android.asc',
+         github='nivaca/py-metronome-android',
+         cert='9e81a007acfa401e009a6e220327aab17e0e9ba3a3718b7d2e17939d852a5cd7'),
 ]
 
 # Lo que se copia de la receta de F-Droid: los datos de la app, no los de
@@ -463,6 +468,9 @@ py-slowdown. Android 12 or newer, on a 64-bit ARM device.</li>
 <li><a href="https://github.com/nivaca/py-tuner-android">py-tuner</a>: an accurate tuner for
 guitar, bass, double bass and violin, with a real strobe; the Android version of py-tuner.
 Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/py-metronome-android">py-metronome</a>: a metronome
+with accents, subdivisions, tap tempo and an animated pendulum; the Android version of
+py-metronome. Android 10 or newer.</li>
 </ul>
 
 <hr>
@@ -496,11 +504,12 @@ def make_site(finger: str) -> None:
             'with inflectional morphology that works without the Internet; '
             'Wiktionary Reader, for reading the English Wiktionary; '
             'Slowdown, which plays music slower or faster without changing its '
-            'pitch; and py-tuner, an accurate tuner for guitar, bass, double '
-            'bass and violin.')
+            'pitch; py-tuner, an accurate tuner for guitar, bass, double '
+            'bass and violin; and py-metronome, a metronome with accents, '
+            'subdivisions and tap tempo.')
     add = URL.replace('https://', 'fdroidrepos://') + f'?fingerprint={finger}'
     with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown and py-tuner',
+        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner and py-metronome',
                             description=html.escape(desc), add=html.escape(add),
                             url=URL, fingerprint=finger))
 

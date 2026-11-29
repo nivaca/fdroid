@@ -6,10 +6,10 @@ How the F-Droid repository of my Android apps was made
 This project is an F-Droid repository for my Android apps: py-words (a Latin dictionary
 with inflectional morphology, which runs without the Internet), Wiktionary Reader (for
 reading the English Wiktionary), Slowdown (which plays music slower or faster without
-changing its pitch) and py-tuner (an accurate tuner for guitar, bass, double bass and
-violin). Nicolas Vaughan made it in November 2026, after asking
+changing its pitch), py-tuner (an accurate tuner for guitar, bass, double bass and
+violin) and py-metronome (a metronome with accents, subdivisions and tap tempo). Nicolas Vaughan made it in November 2026, after asking
 where else, besides F-Droid itself, the apps could be published. Here I explain how it was
-made, in six stages.
+made, in seven stages.
 
 The project is free software, under the GNU General Public License, version 3 or later. It
 uses fdroidserver (GNU Affero General Public License, version 3 or later) to make and sign
@@ -94,6 +94,16 @@ its first release, in the same way: its public key (that of py-tuner) and the SH
 Android certificate in `tools/update.py`, its name on the page, in the description of the
 repository and in the READMEs. Its APK, with no native code, is the smallest of the four,
 under 200 KB.
+
+7. A fifth app
+--------------
+
+py-metronome for Android, the Android version of py-metronome, joined with its first
+release, 1.0, in November 2026, in the same way as py-tuner: its public key (that of
+py-metronome) and the SHA-256 of its Android certificate in `tools/update.py`, and its name
+on the page, in the description of the repository and in the READMEs. Its project folder is
+`../py-metronome`, not `../py-metronome-android`, and `tools/update.py` names it so. Its APK
+is smaller still, some 130 KB.
 
 Testing
 -------
