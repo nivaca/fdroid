@@ -1,4 +1,4 @@
-# Un repositorio de F-Droid para py-words, Wiktionary Reader, Slowdown, py-tuner y py-metronome
+# Un repositorio de F-Droid para py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome y quietcalc
 
 *[Read in English](README.md)*
 
@@ -8,9 +8,10 @@ morfología flexiva que funciona sin internet, y
 [Wiktionary Reader](https://github.com/nivaca/wk-android), para leer el Wiktionary en inglés,
 [Slowdown](https://github.com/nivaca/slowdown-android), que toca música más lenta o más
 rápida sin cambiar su altura, [py-tuner](https://github.com/nivaca/py-tuner-android), un
-afinador preciso para guitarra, bajo, contrabajo y violín, y
+afinador preciso para guitarra, bajo, contrabajo y violín,
 [py-metronome](https://github.com/nivaca/py-metronome-android), un metrónomo con acentos,
-subdivisiones y tempo marcado a golpes.
+subdivisiones y tempo marcado a golpes, y [quietcalc](https://github.com/nivaca/quietcalc-android),
+una calculadora que mantiene ocultas las apps que se elijan mientras no se escriba su PIN.
 Ofrece los mismos APK firmados de las versiones publicadas de cada app en GitHub y en
 Codeberg, así que el repositorio, esas versiones y Obtainium pueden actualizarse unos a
 otros.
@@ -33,7 +34,7 @@ La página <https://nivaca.codeberg.page/fdroid/> tiene un enlace que lo añade 
 
 Todo lo hace `tools/update.py`, desde la carpeta de este proyecto, que debe estar junto a las
 de las apps (`../py-words-android`, `../wiktionary`, `../slowdown`,
-`../py-tuner-android` y `../py-metronome`). Una app que todavía no
+`../py-tuner-android`, `../py-metronome` y `../calculator-hide-apps`). Una app que todavía no
 tiene ninguna versión (nada en su `dist/`, nada en `repo/`) se salta, con un aviso:
 
 ```sh

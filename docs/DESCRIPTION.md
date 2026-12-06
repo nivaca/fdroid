@@ -7,9 +7,11 @@ This project is an F-Droid repository for my Android apps: py-words (a Latin dic
 with inflectional morphology, which runs without the Internet), Wiktionary Reader (for
 reading the English Wiktionary), Slowdown (which plays music slower or faster without
 changing its pitch), py-tuner (an accurate tuner for guitar, bass, double bass and
-violin) and py-metronome (a metronome with accents, subdivisions and tap tempo). Nicolas Vaughan made it in November 2026, after asking
+violin), py-metronome (a metronome with accents, subdivisions and tap tempo) and quietcalc
+(a calculator that keeps chosen apps hidden until its PIN is typed). Nicolas Vaughan made it
+in November 2026, after asking
 where else, besides F-Droid itself, the apps could be published. Here I explain how it was
-made, in seven stages.
+made, in eight stages.
 
 The project is free software, under the GNU General Public License, version 3 or later. It
 uses fdroidserver (GNU Affero General Public License, version 3 or later) to make and sign
@@ -104,6 +106,18 @@ py-metronome) and the SHA-256 of its Android certificate in `tools/update.py`, a
 on the page, in the description of the repository and in the READMEs. Its project folder is
 `../py-metronome`, not `../py-metronome-android`, and `tools/update.py` names it so. Its APK
 is smaller still, some 130 KB.
+
+
+8. A sixth app
+--------------
+
+quietcalc, a calculator that keeps a vault of hidden apps, joined with its first release,
+1.0, in December 2026, in the same way: its public key and the SHA-256 of its Android
+certificate in `tools/update.py`, and its name on the page, in the description of the
+repository and in the READMEs. Its project folder is `../calculator-hide-apps`, from the time
+before it had a name. It is the first app of the repository that needs Android
+12, and a step from a computer (making it device owner with adb) before it does anything;
+the page says so.
 
 Testing
 -------

@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 """Pone al día el repositorio de F-Droid de las apps de Nicolas Vaughan
-(py-words, Wiktionary Reader, Slowdown, py-tuner y py-metronome) con los APK
+(py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome y quietcalc)
+con los APK
 de sus versiones
 publicadas, y
 lo publica en Codeberg Pages.
@@ -13,7 +14,7 @@ Sin opciones, en orden:
 
 1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
    carpetas hermanas ../py-words-android, ../wiktionary, ../slowdown y
-   ../py-tuner-android y ../py-metronome);
+   ../py-tuner-android, ../py-metronome y ../calculator-hide-apps);
    una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
    se salta, con un aviso;
 2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
@@ -96,6 +97,10 @@ APPS = [
          apk='py-metronome-android-*.apk', key='GPG-KEY-py-metronome-android.asc',
          github='nivaca/py-metronome-android',
          cert='9e81a007acfa401e009a6e220327aab17e0e9ba3a3718b7d2e17939d852a5cd7'),
+    dict(id='io.github.nivaca.quietcalc', project='calculator-hide-apps',
+         apk='quietcalc-*.apk', key='GPG-KEY-quietcalc.asc',
+         github='nivaca/quietcalc-android',
+         cert='776deb7c39fd1592a8c857c03e5a286dc8a3295f9022164f5a6d0669321936f7'),
 ]
 
 # Lo que se copia de la receta de F-Droid: los datos de la app, no los de
@@ -471,6 +476,9 @@ Android 10 or newer.</li>
 <li><a href="https://github.com/nivaca/py-metronome-android">py-metronome</a>: a metronome
 with accents, subdivisions, tap tempo and an animated pendulum; the Android version of
 py-metronome. Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/quietcalc-android">quietcalc</a>: a working
+calculator that keeps chosen apps hidden in their place, with their data, until its PIN is
+typed. Android 12 or newer; it must be made device owner once, with adb (see its README).</li>
 </ul>
 
 <hr>
@@ -505,11 +513,12 @@ def make_site(finger: str) -> None:
             'Wiktionary Reader, for reading the English Wiktionary; '
             'Slowdown, which plays music slower or faster without changing its '
             'pitch; py-tuner, an accurate tuner for guitar, bass, double '
-            'bass and violin; and py-metronome, a metronome with accents, '
-            'subdivisions and tap tempo.')
+            'bass and violin; py-metronome, a metronome with accents, '
+            'subdivisions and tap tempo; and quietcalc, a calculator that '
+            'keeps chosen apps hidden until its PIN is typed.')
     add = URL.replace('https://', 'fdroidrepos://') + f'?fingerprint={finger}'
     with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner and py-metronome',
+        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome and quietcalc',
                             description=html.escape(desc), add=html.escape(add),
                             url=URL, fingerprint=finger))
 
