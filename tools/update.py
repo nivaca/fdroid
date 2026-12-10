@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 """Pone al día el repositorio de F-Droid de las apps de Nicolas Vaughan
-(py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc y
-py-record)
+(py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc,
+py-record y py-tagger)
 con los APK
 de sus versiones
 publicadas, y
@@ -15,8 +15,8 @@ Sin opciones, en orden:
 
 1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
    carpetas hermanas ../py-words-android, ../wiktionary, ../slowdown y
-   ../py-tuner-android, ../py-metronome, ../calculator-hide-apps y
-   ../py-record);
+   ../py-tuner-android, ../py-metronome, ../calculator-hide-apps,
+   ../py-record y ../py-tagger);
    una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
    se salta, con un aviso;
 2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
@@ -107,6 +107,10 @@ APPS = [
          apk='py-record-*.apk', key='GPG-KEY-py-record.asc',
          github='nivaca/py-record',
          cert='8353c5958eba9224c4fb9658bc0e5a646336edd3fc2036156f68b726da3f428e'),
+    dict(id='io.github.nivaca.pytagger', project='py-tagger',
+         apk='py-tagger-*.apk', key='GPG-KEY-py-tagger.asc',
+         github='nivaca/py-tagger',
+         cert='daf3c45e8849902e80e7fb5b0257391e8d1d7fd6ff0b7a2e4a0bec1bb8f75f9d'),
 ]
 
 # Lo que se copia de la receta de F-Droid: los datos de la app, no los de
@@ -488,6 +492,9 @@ typed. Android 12 or newer; it must be made device owner once, with adb (see its
 <li><a href="https://github.com/nivaca/py-record">py-record</a>: records music from the
 phone's microphone, or from one plugged in, in WAV or lossless FLAC, with no effects, no
 automatic gain and no compression. Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/py-tagger">py-tagger</a>: edits the tags of MP3, M4A,
+FLAC, Ogg Vorbis and Opus files, one or many at once, covers too, and checks after each save
+that the sound was not touched. Android 10 or newer.</li>
 </ul>
 
 <hr>
@@ -524,11 +531,13 @@ def make_site(finger: str) -> None:
             'pitch; py-tuner, an accurate tuner for guitar, bass, double '
             'bass and violin; py-metronome, a metronome with accents, '
             'subdivisions and tap tempo; quietcalc, a calculator that '
-            'keeps chosen apps hidden until its PIN is typed; and py-record, '
-            'which records music from the microphone with no effects.')
+            'keeps chosen apps hidden until its PIN is typed; py-record, '
+            'which records music from the microphone with no effects; and '
+            'py-tagger, which edits the tags of music files without touching '
+            'their sound.')
     add = URL.replace('https://', 'fdroidrepos://') + f'?fingerprint={finger}'
     with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc and py-record',
+        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record and py-tagger',
                             description=html.escape(desc), add=html.escape(add),
                             url=URL, fingerprint=finger))
 
