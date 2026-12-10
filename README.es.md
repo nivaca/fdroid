@@ -47,7 +47,8 @@ python3 tools/update.py --publish      # lo mismo, y lo publica en Codeberg Page
 ```
 
 De cada app toma el APK más nuevo de `dist/` y lo comprueba como lo haría quien lo baja: su
-firma OpenPGP y la de `SHA256SUMS`, con solo la clave pública que publica la app; que el APK
+firma OpenPGP y la de `SHA256SUMS` (si el proyecto aún lo guarda, en `dist/` o en
+`build/release/`), con solo la clave pública que publica la app; que el APK
 sea el publicado en la versión de GitHub, y que el certificado de Android sea el de
 siempre. Luego escribe los datos de cada app (de su receta de F-Droid y de los textos, el
 icono y las capturas de `fastlane/`), deja las dos versiones más nuevas de cada una y corre

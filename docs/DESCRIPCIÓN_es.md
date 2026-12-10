@@ -20,7 +20,7 @@ Está escrito en Python (un archivo de 450 líneas) y usa fdroidserver 2.4.5, la
 
 ### Las comprobaciones
 
-Antes de ofrecer un APK, el programa comprueba su firma OpenPGP y la de `SHA256SUMS` en un GNUPGHOME temporal que solo tiene la clave pública que publica la app; que `SHA256SUMS` lo liste con su SHA-256; que la versión publicada en GitHub dé el mismo hash, y que el certificado de Android sea el de siempre. Si algo falla, se detiene.
+Antes de ofrecer un APK, el programa comprueba su firma OpenPGP y la de `SHA256SUMS` (si el proyecto lo guarda, en `dist/` o en `build/release/`; si no, basta el de GitHub) en un GNUPGHOME temporal que solo tiene la clave pública que publica la app; que `SHA256SUMS` lo liste con su SHA-256; que la versión publicada en GitHub dé el mismo hash, y que el certificado de Android sea el de siempre. Si algo falla, se detiene.
 
 ### El índice
 

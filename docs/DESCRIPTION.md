@@ -56,8 +56,9 @@ a bare name; with a path, `fdroid update` failed.
 
 The script does each update in one command. For each app it takes the newest APK in the
 `dist/` of its project and checks it as somebody who downloads it would: the OpenPGP
-signatures of the APK and of `SHA256SUMS`, in a temporary GNUPGHOME with only the public key
-that the app publishes; that `SHA256SUMS` lists the APK with its hash; that the release on
+signatures of the APK and of `SHA256SUMS` (where the project still keeps one, in `dist/` or
+`build/release/`; otherwise the one on GitHub is enough), in a temporary GNUPGHOME with only the
+public key that the app publishes; that `SHA256SUMS` lists the APK with its hash; that the release on
 GitHub gives the same hash, so the APK is the one published; and that Android's certificate
 is the usual one. Then it writes the data of each app from its F-Droid recipe (without the
 build part) and copies its texts, icon and screenshots from `fastlane/`.

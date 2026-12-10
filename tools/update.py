@@ -20,7 +20,8 @@ Sin opciones, en orden:
    una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
    se salta, con un aviso;
 2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
-   del APK y la de SHA256SUMS, en un GNUPGHOME temporal que solo tiene la
+   del APK y, si el proyecto aún lo guarda (en dist/ o en build/release/),
+   la de SHA256SUMS, en un GNUPGHOME temporal que solo tiene la
    clave pública que publica el proyecto; que SHA256SUMS liste el APK con
    su SHA-256; que el SHA256SUMS de esa versión en GitHub diga lo mismo
    (el APK es el publicado), y que el certificado con que Android firma el
@@ -243,17 +244,27 @@ def take_apk(app: dict) -> tuple[int, str]:
     apk = apks[0]
     name = os.path.basename(apk)
     key = os.path.join(project, app['key'])
-    sums = os.path.join(dist, 'SHA256SUMS')
-    for path in (apk + '.asc', sums, sums + '.asc', key):
+    for path in (apk + '.asc', key):
         if not os.path.isfile(path):
             fail(f'{path} is missing')
-    gpg_verify(key, [(apk + '.asc', apk), (sums + '.asc', sums)])
+    # SHA256SUMS ya no se guarda siempre en dist/: puede estar en
+    # build/release/, o no estar (GitHub tiene el suyo, que se mira abajo)
+    sums = next((s for s in (os.path.join(dist, 'SHA256SUMS'),
+                             os.path.join(project, 'build', 'release', 'SHA256SUMS'))
+                 if os.path.isfile(s)), None)
+    pairs = [(apk + '.asc', apk)]
+    if sums is not None:
+        if not os.path.isfile(sums + '.asc'):
+            fail(f'{sums}.asc is missing')
+        pairs.append((sums + '.asc', sums))
+    gpg_verify(key, pairs)
 
     digest = sha256(apk)
-    with open(sums, encoding='utf-8') as f:
-        listed = dict(reversed(line.split()) for line in f if line.strip())
-    if listed.get(name) != digest:
-        fail(f'SHA256SUMS does not list {name} with its SHA-256')
+    if sums is not None:
+        with open(sums, encoding='utf-8') as f:
+            listed = dict(reversed(line.split()) for line in f if line.strip())
+        if listed.get(name) != digest:
+            fail(f'SHA256SUMS does not list {name} with its SHA-256')
     appid, code, version = apk_version(apk)
     if appid != app['id']:
         fail(f'{name} is {appid}, not {app["id"]}')

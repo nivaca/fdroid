@@ -46,7 +46,8 @@ python3 tools/update.py --publish      # the same, then publish it on Codeberg P
 ```
 
 For each app it takes the newest APK in `dist/` and checks it as a user would: its OpenPGP
-signature and that of `SHA256SUMS`, with only the public key the app publishes; that the
+signature and that of `SHA256SUMS` (if the project still keeps it, in `dist/` or in
+`build/release/`), with only the public key the app publishes; that the
 APK is the one published in the release on GitHub; and that Android's certificate is the
 usual one. Then it writes the data of each app (from its F-Droid recipe and its `fastlane/`
 texts, icon and screenshots), keeps the two newest versions of each, and runs
