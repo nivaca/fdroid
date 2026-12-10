@@ -1,10 +1,10 @@
-# Repositorio de F-Droid de py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome y quietcalc 1.2: descripción
+# Repositorio de F-Droid de py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc y py-record 1.2: descripción
 
 *[Read in English](DESCRIPTION.md)*
 
 ## Análisis
 
-Este proyecto es un repositorio de F-Droid para las apps de Android de Nicolás Vaughan: py-words, un diccionario latino con morfología flexiva que funciona sin internet; Wiktionary Reader, para leer el Wiktionary en inglés; Slowdown, que toca música más lenta o más rápida sin cambiar su altura; py-tuner, un afinador preciso para guitarra, bajo, contrabajo y violín; py-metronome, un metrónomo con acentos, subdivisiones y tempo marcado a golpes, y quietcalc, una calculadora que mantiene ocultas las apps elegidas mientras no se escriba su PIN. Slowdown y py-tuner entraron antes de su primera versión; py-metronome y quietcalc, con ella. Fue desarrollado en noviembre de 2026 y es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.
+Este proyecto es un repositorio de F-Droid para las apps de Android de Nicolás Vaughan: py-words, un diccionario latino con morfología flexiva que funciona sin internet; Wiktionary Reader, para leer el Wiktionary en inglés; Slowdown, que toca música más lenta o más rápida sin cambiar su altura; py-tuner, un afinador preciso para guitarra, bajo, contrabajo y violín; py-metronome, un metrónomo con acentos, subdivisiones y tempo marcado a golpes; quietcalc, una calculadora que mantiene ocultas las apps elegidas mientras no se escriba su PIN, y py-record, que graba música del micrófono sin efectos. Slowdown y py-tuner entraron antes de su primera versión; py-metronome, quietcalc y py-record, con ella. Fue desarrollado en noviembre de 2026 y es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.
 
 Nació de una pregunta: dónde más, fuera de F-Droid, podían publicarse las apps. El repositorio principal de F-Droid compila cada app desde su código; le sirve a Wiktionary Reader, cuya compilación es reproducible, pero py-words lleva un Python de Chaquopy y el diccionario, unos 28 MB, y IzzyOnDroid suele detenerse en 30. Los requisitos fueron estos: ofrecer los mismos APK firmados de las versiones publicadas, para que el repositorio, esas versiones y Obtainium se actualicen unos a otros; comprobarlos antes de ofrecerlos; no depender de la revisión de nadie, y alojarse gratis.
 
