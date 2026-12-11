@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 """Pone al día el repositorio de F-Droid de las apps de Nicolas Vaughan
 (py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc,
-py-record y py-tagger)
+py-record, py-tagger y py-scanner)
 con los APK
 de sus versiones
 publicadas, y
@@ -16,7 +16,7 @@ Sin opciones, en orden:
 1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
    carpetas hermanas ../py-words-android, ../wiktionary, ../slowdown y
    ../py-tuner-android, ../py-metronome, ../calculator-hide-apps,
-   ../py-record y ../py-tagger);
+   ../py-record, ../py-tagger y ../py-scanner);
    una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
    se salta, con un aviso;
 2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
@@ -112,6 +112,10 @@ APPS = [
          apk='py-tagger-*.apk', key='GPG-KEY-py-tagger.asc',
          github='nivaca/py-tagger',
          cert='daf3c45e8849902e80e7fb5b0257391e8d1d7fd6ff0b7a2e4a0bec1bb8f75f9d'),
+    dict(id='io.github.nivaca.pyscanner', project='py-scanner',
+         apk='py-scanner-*.apk', key='GPG-KEY-py-scanner.asc',
+         github='nivaca/py-scanner',
+         cert='58cb9fd8d6a9b846278db3eab2bdd79c445e3e0d9657c907da498074fbc82b48'),
 ]
 
 # Lo que se copia de la receta de F-Droid: los datos de la app, no los de
@@ -506,6 +510,10 @@ automatic gain and no compression. Android 10 or newer.</li>
 <li><a href="https://github.com/nivaca/py-tagger">py-tagger</a>: edits the tags of MP3, M4A,
 FLAC, Ogg Vorbis and Opus files, one or many at once, covers too, and checks after each save
 that the sound was not touched. Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/py-scanner">py-scanner</a>: scans documents with the
+camera: finds the page, straightens and cleans it, recognises its text in English, Spanish or
+any of 124 other languages, and makes a PDF; it uses the Internet only to download those
+languages. Android 10 or newer.</li>
 </ul>
 
 <hr>
@@ -543,12 +551,13 @@ def make_site(finger: str) -> None:
             'bass and violin; py-metronome, a metronome with accents, '
             'subdivisions and tap tempo; quietcalc, a calculator that '
             'keeps chosen apps hidden until its PIN is typed; py-record, '
-            'which records music from the microphone with no effects; and '
+            'which records music from the microphone with no effects; '
             'py-tagger, which edits the tags of music files without touching '
-            'their sound.')
+            'their sound; and py-scanner, which scans documents into PDFs '
+            'with their text recognised.')
     add = URL.replace('https://', 'fdroidrepos://') + f'?fingerprint={finger}'
     with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record and py-tagger',
+        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger and py-scanner',
                             description=html.escape(desc), add=html.escape(add),
                             url=URL, fingerprint=finger))
 

@@ -9,11 +9,12 @@ reading the English Wiktionary), Slowdown (which plays music slower or faster wi
 changing its pitch), py-tuner (an accurate tuner for guitar, bass, double bass and
 violin), py-metronome (a metronome with accents, subdivisions and tap tempo), quietcalc
 (a calculator that keeps chosen apps hidden until its PIN is typed), py-record (which
-records music from the microphone with no effects) and py-tagger (which edits the tags of
-music files without touching their sound). Nicolas Vaughan made it
+records music from the microphone with no effects), py-tagger (which edits the tags of
+music files without touching their sound) and py-scanner (which scans documents into PDFs
+with their text recognised). Nicolas Vaughan made it
 in November 2026, after asking
 where else, besides F-Droid itself, the apps could be published. Here I explain how it was
-made, in ten stages.
+made, in eleven stages.
 
 The project is free software, under the GNU General Public License, version 3 or later. It
 uses fdroidserver (GNU Affero General Public License, version 3 or later) to make and sign
@@ -140,6 +141,15 @@ SHA-256 of its Android certificate in `tools/update.py`, and its name on the pag
 description of the repository and in the READMEs. Until its first release there is nothing in
 its `dist/`, and `tools/update.py` skips it with a note; its release script then runs
 `tools/update.py --publish`, as those of the other apps do.
+
+11. A ninth app
+---------------
+
+py-scanner, a scanner of documents that finds the page in the camera, straightens and cleans
+it, recognises its text and makes a PDF, joined in December 2026 with its first release (1.0),
+as py-metronome and py-record did: its public key and the SHA-256 of its Android certificate
+in `tools/update.py`, and its name on the page, in the description of the repository and in
+the READMEs. Its release script runs `tools/update.py --publish` at the end.
 
 
 Testing
