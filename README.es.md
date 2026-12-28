@@ -1,4 +1,4 @@
-# Un repositorio de F-Droid para py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger y py-scanner
+# Un repositorio de F-Droid para py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger, py-scanner y soundsource
 
 *[Read in English](README.md)*
 
@@ -14,8 +14,10 @@ subdivisiones y tempo marcado a golpes, [quietcalc](https://github.com/nivaca/qu
 una calculadora que mantiene ocultas las apps que se elijan mientras no se escriba su PIN,
 [py-record](https://github.com/nivaca/py-record), que graba música del micrófono sin efectos,
 [py-tagger](https://github.com/nivaca/py-tagger), que edita las etiquetas de los archivos de
-música sin tocar su sonido, y [py-scanner](https://github.com/nivaca/py-scanner), que escanea
-documentos a PDF con su texto reconocido.
+música sin tocar su sonido, [py-scanner](https://github.com/nivaca/py-scanner), que escanea
+documentos a PDF con su texto reconocido, y
+[soundsource](https://github.com/nivaca/soundsource), que pasa las llamadas de WhatsApp a los
+audífonos Bluetooth con el micrófono del teléfono.
 Ofrece los mismos APK firmados de las versiones publicadas de cada app en GitHub,
 así que el repositorio, esas versiones y Obtainium pueden actualizarse unos a
 otros.
@@ -38,7 +40,7 @@ La página <https://nicolasvaughan.org/fdroid/> tiene un enlace que lo añade de
 
 Todo lo hace `tools/update.py`, desde la carpeta de este proyecto, que debe estar junto a las
 de las apps (`../py-words-android`, `../wiktionary`, `../slowdown`,
-`../py-tuner-android`, `../py-metronome`, `../quietcalc`, `../py-record`, `../py-tagger` y `../py-scanner`). Una app que todavía no
+`../py-tuner-android`, `../py-metronome`, `../quietcalc`, `../py-record`, `../py-tagger`, `../py-scanner` y `../soundsource`). Una app que todavía no
 tiene ninguna versión (nada en su `dist/`, nada en `repo/`) se salta, con un aviso:
 
 ```sh

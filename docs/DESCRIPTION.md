@@ -10,11 +10,11 @@ changing its pitch), py-tuner (an accurate tuner for guitar, bass, double bass a
 violin), py-metronome (a metronome with accents, subdivisions and tap tempo), quietcalc
 (a calculator that keeps chosen apps hidden until its PIN is typed), py-record (which
 records music from the microphone with no effects), py-tagger (which edits the tags of
-music files without touching their sound) and py-scanner (which scans documents into PDFs
-with their text recognised). Nicolas Vaughan made it
-in November 2026, after asking
+music files without touching their sound), py-scanner (which scans documents into PDFs
+with their text recognised) and soundsource (which plays WhatsApp calls in Bluetooth
+earbuds with the phone's own microphone). Nicolas Vaughan made it in November 2026, after asking
 where else, besides F-Droid itself, the apps could be published. Here I explain how it was
-made, in twelve stages.
+made, in thirteen stages.
 
 The project is free software, under the GNU General Public License, version 3 or later. It
 uses fdroidserver (GNU Affero General Public License, version 3 or later) to make and sign
@@ -160,6 +160,15 @@ December 2026, on a day when Codeberg Pages did not answer, it moved too: the so
 <https://nicolasvaughan.org/fdroid/>. The key of the index is the same, and so is its
 fingerprint, but the address is new, and each phone has to add it once. A site there can have
 up to 1 GB; the two newest versions of each app take less than a fifth of that.
+
+
+13. A tenth app
+---------------
+
+soundsource, which plays WhatsApp calls in Bluetooth earbuds while the phone's own microphone
+takes the voice, was added in December 2026, before its first release (0.2): its public key
+and the SHA-256 of its Android certificate in `tools/update.py`, and its name wherever the
+other nine are named. Until it has a release, `tools/update.py` skips it with a note.
 
 
 Testing

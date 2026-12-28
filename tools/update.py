@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 """Pone al día el repositorio de F-Droid de las apps de Nicolas Vaughan
 (py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc,
-py-record, py-tagger y py-scanner)
+py-record, py-tagger, py-scanner y soundsource)
 con los APK
 de sus versiones
 publicadas, y
@@ -16,7 +16,8 @@ Sin opciones, en orden:
 1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
    carpetas hermanas ../py-words-android, ../wiktionary, ../slowdown y
    ../py-tuner-android, ../py-metronome, ../quietcalc,
-   ../py-record, ../py-tagger y ../py-scanner);
+   ../py-record, ../py-tagger, ../py-scanner y
+   ../soundsource);
    una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
    se salta, con un aviso;
 2. comprueba sus firmas como lo haría quien lo descargue: la firma OpenPGP
@@ -116,6 +117,10 @@ APPS = [
          apk='py-scanner-*.apk', key='GPG-KEY-py-scanner.asc',
          github='nivaca/py-scanner',
          cert='58cb9fd8d6a9b846278db3eab2bdd79c445e3e0d9657c907da498074fbc82b48'),
+    dict(id='io.github.nivaca.soundsource', project='soundsource',
+         apk='soundsource-*.apk', key='GPG-KEY-soundsource.asc',
+         github='nivaca/soundsource',
+         cert='cd0968e55ac68d164f61c5e26605e42d1ef9984fd1f7102cca6a318c978a0c2f'),
 ]
 
 # Lo que se copia de la receta de F-Droid: los datos de la app, no los de
@@ -514,6 +519,9 @@ that the sound was not touched. Android 10 or newer.</li>
 camera: finds the page, straightens and cleans it, recognises its text in English, Spanish or
 any of 124 other languages, and makes a PDF; it uses the Internet only to download those
 languages. Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/soundsource">soundsource</a>: plays WhatsApp calls in
+Bluetooth earbuds while the phone's own microphone takes the voice. Android 16 or newer; it
+needs Shizuku, and was tried on a Pixel 7a only.</li>
 </ul>
 
 <hr>
@@ -553,11 +561,13 @@ def make_site(finger: str) -> None:
             'keeps chosen apps hidden until its PIN is typed; py-record, '
             'which records music from the microphone with no effects; '
             'py-tagger, which edits the tags of music files without touching '
-            'their sound; and py-scanner, which scans documents into PDFs '
-            'with their text recognised.')
+            'their sound; py-scanner, which scans documents into PDFs '
+            'with their text recognised; and soundsource, which plays '
+            'WhatsApp calls in Bluetooth earbuds with the phone\'s own '
+            'microphone.')
     add = URL.replace('https://', 'fdroidrepos://') + f'?fingerprint={finger}'
     with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger and py-scanner',
+        f.write(PAGE.format(name='py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger, py-scanner and soundsource',
                             description=html.escape(desc), add=html.escape(add),
                             url=URL, fingerprint=finger))
 
