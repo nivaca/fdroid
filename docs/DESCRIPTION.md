@@ -118,8 +118,8 @@ is smaller still, some 130 KB.
 quietcalc, a calculator that keeps a vault of hidden apps, joined with its first release,
 1.0, in December 2026, in the same way: its public key and the SHA-256 of its Android
 certificate in `tools/update.py`, and its name on the page, in the description of the
-repository and in the READMEs. Its project folder is `../calculator-hide-apps`, from the time
-before it had a name. It is the first app of the repository that needs Android
+repository and in the READMEs. Its project folder was `../calculator-hide-apps`, from the time
+before it had a name, until 1.6; then it became `../quietcalc`, as the app. It is the first app of the repository that needs Android
 12, and a step from a computer (making it device owner with adb) before it does anything;
 the page says so.
 

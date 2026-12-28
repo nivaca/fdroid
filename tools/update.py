@@ -15,7 +15,7 @@ Sin opciones, en orden:
 
 1. para cada app toma el APK más nuevo de dist/ en su proyecto (las
    carpetas hermanas ../py-words-android, ../wiktionary, ../slowdown y
-   ../py-tuner-android, ../py-metronome, ../calculator-hide-apps,
+   ../py-tuner-android, ../py-metronome, ../quietcalc,
    ../py-record, ../py-tagger y ../py-scanner);
    una app que aún no tiene ninguna versión (nada en dist/ ni en repo/)
    se salta, con un aviso;
@@ -100,7 +100,7 @@ APPS = [
          apk='py-metronome-android-*.apk', key='GPG-KEY-py-metronome-android.asc',
          github='nivaca/py-metronome-android',
          cert='9e81a007acfa401e009a6e220327aab17e0e9ba3a3718b7d2e17939d852a5cd7'),
-    dict(id='io.github.nivaca.quietcalc', project='calculator-hide-apps',
+    dict(id='io.github.nivaca.quietcalc', project='quietcalc',
          apk='quietcalc-*.apk', key='GPG-KEY-quietcalc.asc',
          github='nivaca/quietcalc-android',
          cert='776deb7c39fd1592a8c857c03e5a286dc8a3295f9022164f5a6d0669321936f7'),

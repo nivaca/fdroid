@@ -37,7 +37,7 @@ The page <https://nivaca.codeberg.page/fdroid/> has a link that adds it in one t
 
 `tools/update.py` does all the work, from the folder of this project, which must sit next to
 the folders of the apps (`../py-words-android`, `../wiktionary`, `../slowdown`,
-`../py-tuner-android`, `../py-metronome`, `../calculator-hide-apps`, `../py-record`, `../py-tagger` and `../py-scanner`). An app
+`../py-tuner-android`, `../py-metronome`, `../quietcalc`, `../py-record`, `../py-tagger` and `../py-scanner`). An app
 that has no release yet (nothing in its `dist/`, nothing in `repo/`) is skipped, with a note:
 
 ```sh
