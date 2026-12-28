@@ -469,8 +469,8 @@ keydname: CN=nivaca-repo, OU=F-Droid
 
 # ---- Este repositorio ----------------------------------------------------- #
 # Las apps de Nicolas Vaughan, con los APK firmados de sus versiones
-# publicadas; el sitio es la rama pages del repositorio de Codeberg.
-repo_url: https://nivaca.codeberg.page/fdroid/repo
+# publicadas; el sitio es la rama pages del repositorio de GitHub.
+repo_url: https://nicolasvaughan.org/fdroid/repo
 repo_name: py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger and py-scanner
 repo_description: >-
   The Android apps of Nicolas Vaughan: py-words, a Latin dictionary with
@@ -483,7 +483,7 @@ repo_description: >-
   which records music from the microphone with no effects; py-tagger,
   which edits the tags of music files without touching their sound; and
   py-scanner, which scans documents into PDFs with their text recognised. The APKs are the signed
-  ones of each release on GitHub and Codeberg.
+  ones of each release on GitHub.
 # No archive: tools/update.py keeps the two newest versions of each app.
 archive_older: 0
 make_current_version_link: false

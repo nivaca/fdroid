@@ -16,8 +16,8 @@ apps hidden until its PIN is typed, [py-record](https://github.com/nivaca/py-rec
 which records music from the microphone with no effects,
 [py-tagger](https://github.com/nivaca/py-tagger), which edits the tags of music files without
 touching their sound, and [py-scanner](https://github.com/nivaca/py-scanner), which scans
-documents into PDFs with their text recognised. It offers the same signed APKs as the releases of each app on GitHub and
-Codeberg, so the repository, the releases and Obtainium can update one another.
+documents into PDFs with their text recognised. It offers the same signed APKs as the releases of each app on
+GitHub, so the repository, the releases and Obtainium can update one another.
 
 I am Nicolas Vaughan (<nicolasvaughan@proton.me>), and I made it in 2026.
 
@@ -25,13 +25,13 @@ I am Nicolas Vaughan (<nicolasvaughan@proton.me>), and I made it in 2026.
 
 In F-Droid (or Droid-ify, Neo Store), add a repository with the address
 
-    https://nivaca.codeberg.page/fdroid/repo
+    https://nicolasvaughan.org/fdroid/repo
 
 and check that the fingerprint of its key is
 
     E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46
 
-The page <https://nivaca.codeberg.page/fdroid/> has a link that adds it in one touch.
+The page <https://nicolasvaughan.org/fdroid/> has a link that adds it in one touch.
 
 ## Updating it
 
@@ -43,7 +43,7 @@ that has no release yet (nothing in its `dist/`, nothing in `repo/`) is skipped,
 ```sh
 python3 tools/update.py                # update repo/ and site/, and check them
 python3 tools/update.py --serve        # the same, then serve the site here for a test
-python3 tools/update.py --publish      # the same, then publish it on Codeberg Pages
+python3 tools/update.py --publish      # the same, then publish it on GitHub Pages
 ```
 
 For each app it takes the newest APK in `dist/` and checks it as a user would: its OpenPGP
@@ -58,7 +58,7 @@ does: the signature of `entry.jar` with the key of the repository, and the hash 
 
 `--serve` serves the site on this computer (port 8888), so that a phone on the same network
 can add `http://ADDRESS:8888/repo` and try it before anything is published. `--publish`
-pushes the site to the `pages` branch of the repository on Codeberg, as one commit that
+pushes the site to the `pages` branch of the repository on GitHub, as one commit that
 replaces the last, so that old APKs do not stay in the history; it asks first, unless
 `--yes`.
 

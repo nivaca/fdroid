@@ -14,7 +14,7 @@ music files without touching their sound) and py-scanner (which scans documents 
 with their text recognised). Nicolas Vaughan made it
 in November 2026, after asking
 where else, besides F-Droid itself, the apps could be published. Here I explain how it was
-made, in eleven stages.
+made, in twelve stages.
 
 The project is free software, under the GNU General Public License, version 3 or later. It
 uses fdroidserver (GNU Affero General Public License, version 3 or later) to make and sign
@@ -74,7 +74,7 @@ both jars with the fingerprint of the key, and checks that `entry.json` gives th
 ------------------------------
 
 `--serve` serves the site on this computer, so that a phone on the same network can add the
-repository and install from it before anything is published. Its page, <https://nivaca.codeberg.page/fdroid/>, tells people how
+repository and install from it before anything is published. Its page, <https://nicolasvaughan.org/fdroid/>, tells people how
 to add the repository, in English and Spanish: a button that adds it on the phone, the QR
 code that fdroidserver makes (with the fingerprint) for those reading on a computer, and
 the address and fingerprint to add by hand. `--publish` pushes the site to
@@ -150,6 +150,16 @@ it, recognises its text and makes a PDF, joined in December 2026 with its first 
 as py-metronome and py-record did: its public key and the SHA-256 of its Android certificate
 in `tools/update.py`, and its name on the page, in the description of the repository and in
 the READMEs. Its release script runs `tools/update.py --publish` at the end.
+
+12. From Codeberg to GitHub
+---------------------------
+
+My projects are now on GitHub only, and this repository was the last one left on Codeberg. In
+December 2026, on a day when Codeberg Pages did not answer, it moved too: the source to
+`nivaca/fdroid` on GitHub, and the site to GitHub Pages, at
+<https://nicolasvaughan.org/fdroid/>. The key of the index is the same, and so is its
+fingerprint, but the address is new, and each phone has to add it once. A site there can have
+up to 1 GB; the two newest versions of each app take less than a fifth of that.
 
 
 Testing

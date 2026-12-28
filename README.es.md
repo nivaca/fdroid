@@ -16,8 +16,8 @@ una calculadora que mantiene ocultas las apps que se elijan mientras no se escri
 [py-tagger](https://github.com/nivaca/py-tagger), que edita las etiquetas de los archivos de
 música sin tocar su sonido, y [py-scanner](https://github.com/nivaca/py-scanner), que escanea
 documentos a PDF con su texto reconocido.
-Ofrece los mismos APK firmados de las versiones publicadas de cada app en GitHub y en
-Codeberg, así que el repositorio, esas versiones y Obtainium pueden actualizarse unos a
+Ofrece los mismos APK firmados de las versiones publicadas de cada app en GitHub,
+así que el repositorio, esas versiones y Obtainium pueden actualizarse unos a
 otros.
 
 Soy Nicolás Vaughan (<nicolasvaughan@proton.me>) y lo hice en 2026.
@@ -26,13 +26,13 @@ Soy Nicolás Vaughan (<nicolasvaughan@proton.me>) y lo hice en 2026.
 
 En F-Droid (o Droid-ify, Neo Store) se añade un repositorio con la dirección
 
-    https://nivaca.codeberg.page/fdroid/repo
+    https://nicolasvaughan.org/fdroid/repo
 
 y se comprueba que la huella de su clave sea
 
     E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46
 
-La página <https://nivaca.codeberg.page/fdroid/> tiene un enlace que lo añade de un toque.
+La página <https://nicolasvaughan.org/fdroid/> tiene un enlace que lo añade de un toque.
 
 ## Ponerlo al día
 
@@ -44,7 +44,7 @@ tiene ninguna versión (nada en su `dist/`, nada en `repo/`) se salta, con un av
 ```sh
 python3 tools/update.py                # pone al día repo/ y site/, y los comprueba
 python3 tools/update.py --serve        # lo mismo, y sirve el sitio aquí para probarlo
-python3 tools/update.py --publish      # lo mismo, y lo publica en Codeberg Pages
+python3 tools/update.py --publish      # lo mismo, y lo publica en GitHub Pages
 ```
 
 De cada app toma el APK más nuevo de `dist/` y lo comprueba como lo haría quien lo baja: su
@@ -58,7 +58,7 @@ la firma de `entry.jar` con la clave del repositorio y el hash de `index-v2.json
 
 `--serve` sirve el sitio en este computador (puerto 8888), para que un teléfono de la misma
 red añada `http://DIRECCIÓN:8888/repo` y lo pruebe antes de publicar nada. `--publish` sube
-el sitio a la rama `pages` del repositorio de Codeberg, como una sola confirmación que
+el sitio a la rama `pages` del repositorio de GitHub, como una sola confirmación que
 reemplaza la anterior, para que los APK viejos no queden en la historia; antes pregunta,
 salvo con `--yes`.
 

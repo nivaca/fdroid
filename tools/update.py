@@ -7,7 +7,7 @@ py-record, py-tagger y py-scanner)
 con los APK
 de sus versiones
 publicadas, y
-lo publica en Codeberg Pages.
+lo publica en GitHub Pages.
 
     python3 tools/update.py [--serve [PUERTO]] [--publish] [--yes]
 
@@ -27,7 +27,7 @@ Sin opciones, en orden:
    (el APK es el publicado), y que el certificado con que Android firma el
    APK sea el de siempre.  Si algo no se comprueba, se detiene;
 3. copia el APK a repo/ como APPID_VERSIONCODE.apk y deja solo los dos más
-   nuevos de cada app (el sitio de Codeberg Pages no pasa de 512 MB);
+   nuevos de cada app (un sitio de GitHub Pages no pasa de 1 GB);
 4. escribe metadata/APPID.yml con los datos de la receta de F-Droid del
    proyecto (fdroid/APPID.yml, sin lo de la compilación) y copia sus
    textos, iconos y capturas de fastlane/metadata/android/;
@@ -38,7 +38,7 @@ Sin opciones, en orden:
 Con --serve, al final sirve el sitio en este computador (por omisión en
 el puerto 8888), para probarlo con un teléfono de la misma red antes de
 publicarlo.  Con --publish sube el sitio (index.html y repo/) a la rama
-pages de Codeberg, como una sola confirmación que reemplaza la anterior,
+pages de GitHub, como una sola confirmación que reemplaza la anterior,
 para que la historia no acumule los APK viejos; pregunta antes, salvo con
 --yes.  Publicar es aparte y explícito: primero se prueba.
 
@@ -74,7 +74,7 @@ KEYSTORE = os.path.join(ROOT, 'keystore.p12')
 KEEP = 2                        # versiones de cada app en el repositorio
 REMOTE = 'origin'
 PAGES = 'pages'
-URL = 'https://nivaca.codeberg.page/fdroid/repo'
+URL = 'https://nicolasvaughan.org/fdroid/repo'
 
 # Cada app: su proyecto, el nombre de sus APK, la clave pública que publica,
 # su repositorio de GitHub y el SHA-256 del certificado de su firma de
@@ -481,7 +481,7 @@ installed, touch this button:</p>
 <p>F-Droid then shows the fingerprint of the repository's key; check that it is</p>
 <p><code>{fingerprint}</code></p>
 <p>The apps then appear in F-Droid, and each new version arrives as an update. The APKs are
-the same signed ones as in the releases of each app on GitHub and Codeberg, so an app
+the same signed ones as in the releases of each app on GitHub, so an app
 installed from there, or with Obtainium, is updated from here too, and the other way round.</p>
 
 <h2>The apps</h2>
@@ -525,7 +525,7 @@ añádalo a mano: en F-Droid, abra <em>Ajustes</em> → <em>Repositorios</em>, t
 dé la dirección <code>{url}</code>; luego compruebe que la huella de la clave sea
 <code>{fingerprint}</code>. Las apps aparecen entonces en F-Droid, y cada versión nueva
 llega como actualización. Los APK son los mismos firmados de las versiones publicadas de
-cada app en GitHub y Codeberg, así que una app instalada desde allí, o con Obtainium, se
+cada app en GitHub, así que una app instalada desde allí, o con Obtainium, se
 actualiza también desde aquí, y al revés.</p>
 </div>
 
@@ -533,7 +533,7 @@ actualiza también desde aquí, y al revés.</p>
 <p class="lang">By Nicolas Vaughan (<a href="mailto:nicolasvaughan@proton.me">nicolasvaughan@proton.me</a>).
 The apps and this repository are free software, under the GNU General Public License,
 version 3 or later; the source of the repository is
-<a href="https://codeberg.org/nivaca/fdroid">nivaca/fdroid</a> on Codeberg.</p>
+<a href="https://github.com/nivaca/fdroid">nivaca/fdroid</a> on GitHub.</p>
 </body>
 </html>
 '''
@@ -596,6 +596,8 @@ def publish(yes: bool) -> None:
         git = ['git', '-C', tmp]
         run('git', 'init', '-q', '-b', PAGES, tmp)
         shutil.copytree(SITE, tmp, dirs_exist_ok=True)
+        # Sin Jekyll: GitHub Pages sirve los archivos tal cual
+        open(os.path.join(tmp, '.nojekyll'), 'w').close()
         run(*git, 'add', '-A')
         run(*git, 'commit', '-q', '-m', 'The F-Droid repository')
         run(*git, 'push', '-q', '--force', remote, f'{PAGES}:{PAGES}')
@@ -611,7 +613,7 @@ def main(argv=None):
                         metavar='PORT', help='then serve the site here, for a '
                         'phone on the same network (default port 8888)')
     parser.add_argument('--publish', action='store_true',
-                        help='then push the site to the pages branch on Codeberg')
+                        help='then push the site to the pages branch on GitHub')
     parser.add_argument('--yes', action='store_true',
                         help='do not ask before publishing')
     args = parser.parse_args(argv)
