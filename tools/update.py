@@ -81,7 +81,7 @@ URL = 'https://nivaca.codeberg.page/fdroid/repo'
 # Android (el de todas sus versiones: si cambia, algo anda mal).
 APPS = [
     dict(id='io.github.nivaca.pywords', project='py-words-android',
-         apk='py-words-android-*.apk', key='py-words-signing-key.asc',
+         apk='py-words-android-*.apk', key='GPG-KEY-py-words-android.asc',
          github='nivaca/py-words-android',
          cert='34699ffead332bf21051d0304463c719bc739215e799724ff4d4accaf6829476'),
     dict(id='io.github.nivaca.wk', project='wiktionary',
