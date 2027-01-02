@@ -1,0 +1,458 @@
+{
+  "repo": {
+    "timestamp": 1798853161000
+  },
+  "packages": {
+    "io.github.nivaca.pymetronome": {
+      "metadata": {
+        "added": 1796184971000,
+        "lastUpdated": 1798851099000
+      },
+      "versions": {
+        "75ed561432a0d12a0605310367f66a41a22ebf183a0cb6c9efb777f8e8e604b2": null,
+        "b15634a8d3488f80db8c83f861f5a7f7163ef1db6ea3f308457fb77e3a544cb2": {
+          "added": 1798851099000,
+          "file": {
+            "name": "/io.github.nivaca.pymetronome_5.apk",
+            "sha256": "b15634a8d3488f80db8c83f861f5a7f7163ef1db6ea3f308457fb77e3a544cb2",
+            "size": 139322
+          },
+          "manifest": {
+            "versionName": "1.4",
+            "versionCode": 5,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "9e81a007acfa401e009a6e220327aab17e0e9ba3a3718b7d2e17939d852a5cd7"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• tools/zenodo.py collects the deposit in build/zenodo/, no longer in dist/, which keeps only the release; upload --resume finishes a draft whose upload was cut, and sends only the files that are missing.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• tools/zenodo.py reúne el depósito en build/zenodo/ y ya no en dist/, donde queda solo la versión; upload --resume termina un borrador cuya subida se cortó y sube solo los archivos que faltan.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pyrecord": {
+      "metadata": {
+        "added": 1797207551000,
+        "lastUpdated": 1798851295000
+      },
+      "versions": {
+        "150db9b357dcd40dda6359ffcab0016df47fcc4d711ec1ee35fbed6fef8776f5": null,
+        "b36f0a46ab4fd23301d619251db2011cacec0d2a37365256af1707b73d085580": {
+          "added": 1798851295000,
+          "file": {
+            "name": "/io.github.nivaca.pyrecord_3.apk",
+            "sha256": "b36f0a46ab4fd23301d619251db2011cacec0d2a37365256af1707b73d085580",
+            "size": 198670
+          },
+          "manifest": {
+            "versionName": "1.2",
+            "versionCode": 3,
+            "features": [
+              {
+                "name": "android.hardware.microphone"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "8353c5958eba9224c4fb9658bc0e5a646336edd3fc2036156f68b726da3f428e"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.READ_MEDIA_AUDIO"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 32
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• tools/zenodo.py collects the deposit in build/zenodo/, no longer in dist/, which keeps only the release; upload --resume finishes a draft whose upload was cut, and sends only the files that are missing.\n• The documents in docs/ give the present address of the F-Droid repository.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• tools/zenodo.py reúne el depósito en build/zenodo/ y ya no en dist/, donde queda solo la versión; upload --resume termina un borrador cuya subida se cortó y sube solo los archivos que faltan.\n• Los documentos de docs/ dan la dirección actual del repositorio de F-Droid.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pyscanner": {
+      "metadata": {
+        "added": 1797041775000,
+        "lastUpdated": 1798851554000
+      },
+      "versions": {
+        "6cec6272b34862c7067fbc08d376adf33d8fb1b9d0027469ee5852101f58be92": null,
+        "6d551f96c15cab0129585030a80dac0fb97976ab2bce3d85d8e5c050b3919159": {
+          "added": 1798851554000,
+          "file": {
+            "name": "/io.github.nivaca.pyscanner_6.apk",
+            "sha256": "6d551f96c15cab0129585030a80dac0fb97976ab2bce3d85d8e5c050b3919159",
+            "size": 43076511
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a"
+            ],
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "58cb9fd8d6a9b846278db3eab2bdd79c445e3e0d9657c907da498074fbc82b48"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "io.github.nivaca.pyscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• The Zenodo deposit holds the source of the tag as a .zip (py-scanner-VERSION-source.zip, made by git archive), with its signature, a signed SHA256SUMS and the public key; before, it was a .tar.gz. tools/zenodo.py still takes a deposit with a .tar.gz, as older drafts have.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n"
+          }
+        },
+        "7817d642e9e49e3518f7143e003155f65450de7612431be7c11fb37cb3ff0c91": {
+          "whatsNew": {
+            "es-ES": "• Una ventana “Acerca de”, desde los ajustes: la versión, qué hace la app, su autor, su licencia y la dirección de su código; y las licencias de lo que el APK lleva de otros, con el texto entero de cada una.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pytagger": {
+      "metadata": {
+        "added": 1796922895000,
+        "lastUpdated": 1798851718000,
+        "description": {
+          "es-ES": "<p>py-tagger edita las etiquetas de los archivos de música: MP3, M4A (AAC y ALAC), FLAC, Ogg Vorbis y Opus. Las lee y las escribe con código propio y nunca reescribe el sonido: tras cada guardado vuelve a leer el archivo y comprueba que el audio sea el mismo, bit a bit, o deja el archivo como estaba.</p>\n\n<ul>\n<li>Un explorador de una carpeta elegida una vez, que se puede filtrar y ordenar, y “Abrir con” o “Compartir” desde otras apps.</li>\n<li>Título, artista, álbum, artista del álbum, fecha, pista y disco con sus totales, género y comentario; diez campos más a pedido; varios valores en un campo.</li>\n<li>Portadas: añadir una desde un JPEG o PNG, incrustada tal cual; guardarla como imagen; quitarla.</li>\n<li>Una vista avanzada de todas las etiquetas en bruto de un archivo, con la clave de su formato, para editar, borrar o añadir cualquiera; las desconocidas se conservan.</li>\n<li>Varios archivos a la vez, o carpetas enteras con sus subcarpetas: editar sus campos comunes, numerar sus pistas (desde 1 en cada carpeta), llenar sus etiquetas a partir de los nombres y las carpetas, renombrarlos a partir de las etiquetas, buscar y reemplazar texto en sus campos, llenar campos con otros, tomar los títulos de una lista de pistas pegada, o pegar las etiquetas copiadas de otro archivo, siempre con una vista previa.</li>\n<li>Carpetas nombradas según las etiquetas de sus archivos, y listas de reproducción .m3u.</li>\n<li>Un filtro de los archivos con etiquetas incompletas o sin portada.</li>\n<li>De un archivo al siguiente de la lista sin salir del editor.</li>\n<li>Una lista de los cambios para confirmar antes de guardar, y deshacer el último guardado o cambio de nombre.</li>\n<li>ID3v2.3 o 2.4 para MP3, según el ajuste; ID3v1 actualizado donde el archivo lo tiene, nunca añadido.</li>\n<li>En inglés y en español; claro y oscuro.</li>\n</ul>\n\n<p>No usa internet. Pide “Acceso a todos los archivos” solo si se quieren conservar las fechas de los archivos, porque Android solo deja que una app las cambie con ese permiso. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>\n"
+        }
+      },
+      "versions": {
+        "05515bbce239edfdd3e47c4e027e613623abf5de05b0e3d8754a4965303c9bc8": null,
+        "3023ab3ff8ca588bc34a0df1e52e02503a80713414f41d8700ac89d4e1a6aaf6": {
+          "added": 1798851718000,
+          "file": {
+            "name": "/io.github.nivaca.pytagger_3.apk",
+            "sha256": "3023ab3ff8ca588bc34a0df1e52e02503a80713414f41d8700ac89d4e1a6aaf6",
+            "size": 306378
+          },
+          "manifest": {
+            "versionName": "1.2",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "daf3c45e8849902e80e7fb5b0257391e8d1d7fd6ff0b7a2e4a0bec1bb8f75f9d"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• The Zenodo deposit holds the source of the tag as a .zip (py-tagger-VERSION-source.zip, made by git archive), with its signature, a signed SHA256SUMS and the public key; before, it was a .tar.gz. tools/zenodo.py still takes a deposit with a .tar.gz, as older drafts have.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n"
+          }
+        },
+        "04c004f6068dfca15b17cb3b4c3bdd1985200cfe7e2c6e41abb1a49a3b5c7553": {
+          "whatsNew": {
+            "es-ES": "• Las carpetas se pueden seleccionar como los archivos: una carpeta elegida vale por todos los archivos de audio que tiene, también en sus subcarpetas (hasta 1000 archivos de una vez).\n• La numeración empieza en 1 en cada carpeta, con el total de esa carpeta.\n• En Nombre → etiquetas, cada “/” del patrón es una carpeta de las que hay encima del archivo, como en %artist%/%album%/%track% - %title%.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pytuner": {
+      "metadata": {
+        "added": 1796748424000,
+        "lastUpdated": 1798851867000
+      },
+      "versions": {
+        "dd516c48a3f223de3246bb8569e31f12627a719e942ffaf374a81b6d147a43cf": null,
+        "e7b7693cb15275c74671189e53a96ccf0e4ff170c8ce03f0db2a240379c4ee43": {
+          "added": 1798851867000,
+          "file": {
+            "name": "/io.github.nivaca.pytuner_7.apk",
+            "sha256": "e7b7693cb15275c74671189e53a96ccf0e4ff170c8ce03f0db2a240379c4ee43",
+            "size": 192794
+          },
+          "manifest": {
+            "versionName": "1.6",
+            "versionCode": 7,
+            "features": [
+              {
+                "name": "android.hardware.microphone"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "b47f1f0ba9b3ce683542e176a417b2819d94270f39c71f2f2c5938e713144120"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• tools/zenodo.py collects the deposit in build/zenodo/, no longer in dist/, which keeps only the release; upload --resume finishes a draft whose upload was cut, and sends only the files that are missing.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• tools/zenodo.py reúne el depósito en build/zenodo/ y ya no en dist/, donde queda solo la versión; upload --resume termina un borrador cuya subida se cortó y sube solo los archivos que faltan.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pywords": {
+      "metadata": {
+        "added": 1798848488000,
+        "lastUpdated": 1798853155000
+      },
+      "versions": {
+        "40846d3b719c5c0d86b07e5dcfd8aa5e33f2db7bdf5da0bf7bf02ad7cd6aee77": null,
+        "770662e86163b61459a87b218ff1c8762add65413134afc3d7210c575a5fed5d": {
+          "added": 1798853155000,
+          "file": {
+            "name": "/io.github.nivaca.pywords_32.apk",
+            "sha256": "770662e86163b61459a87b218ff1c8762add65413134afc3d7210c575a5fed5d",
+            "size": 29168533
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "2.30",
+            "versionCode": 32,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "34699ffead332bf21051d0304463c719bc739215e799724ff4d4accaf6829476"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• py-words 3.52, in place of 3.51 (its changes).\n",
+            "es-ES": "• py-words 3.52, en lugar de la 3.51 (sus cambios).\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.quietcalc": {
+      "metadata": {
+        "added": 1798675080000,
+        "lastUpdated": 1798852007000,
+        "description": {
+          "es-ES": "<p>quietcalc parece una calculadora corriente, y lo es. Detrás tiene una bóveda de apps: se escribe el PIN, se pulsa = y se abre una lista de apps instaladas que se mantienen ocultas. Una app oculta desaparece del lanzador y de la lista de apps de Ajustes, y no puede ejecutarse; pero sigue instalada en su sitio, con sus datos, sus permisos y su acceso a la SIM, de modo que un banco que comprueba el número de teléfono por SMS la sigue reconociendo.</p>\n\n<ul>\n<li>Una calculadora que funciona y se parece a la del teléfono: + − × ÷ %, paréntesis, teclas científicas, historial, copiar y pegar, y el resultado a la vista mientras se escribe. Un PIN equivocado se calcula como cualquier otro número.</li>\n<li>Un PIN de 4 a 16 caracteres, cifras y puntos, del que solo se guarda su resumen PBKDF2 con sal, y un código de recuperación por si se olvida. Tras cinco PIN equivocados, nada se comprueba durante cinco minutos.</li>\n<li>La huella (o el bloqueo de pantalla) después del PIN, si se quiere, y un PIN señuelo que abre la bóveda vacía.</li>\n<li>Se toca una app de la bóveda para abrirla; vuelve a ocultarse cuando se apaga la pantalla, cuando pasa el tiempo elegido, cuando arranca el teléfono y cuando se toca la notificación.</li>\n<li>Las apps se añaden a la bóveda, se sacan de ella o se desinstalan desde ella.</li>\n<li>La bóveda no sale en las capturas de pantalla ni en las apps recientes.</li>\n<li>Las teclas con los colores del teléfono (Material You), o con colores fijos al estilo de Material (Android 5 a 11) o de Holo (Android 4), en claro o en oscuro.</li>\n<li>En inglés y en español, según el idioma del teléfono o el que se elija en el menú.</li>\n</ul>\n\n<p><b>Instalación:</b> hay que nombrar la app, una vez, propietaria del dispositivo desde un computador, con <tt>adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver</tt>, mientras el teléfono no tenga cuentas ni otros usuarios o perfiles (las cuentas pueden añadirse de nuevo después). El README lo explica paso por paso. Para desinstalarla, use antes “Dejar de ser propietaria del dispositivo” en el menú de la bóveda.</p>\n\n<p><b>Riesgos:</b> léalos en el README antes de instalarla. Sin el PIN ni el código de recuperación, solo restablecer el teléfono abre la bóveda, y eso lo borra. Una app oculta no recibe notificaciones y sus alarmas no suenan. El teléfono muestra que está administrado, y alguien con un computador y la depuración por USB activa puede ver la lista de apps ocultas.</p>\n\n<p>Necesita Android 12 o posterior y no usa internet. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>\n"
+        }
+      },
+      "versions": {
+        "265812763e7f6603df1e0407c72ae7f6410ac77db638f3213c8c2ef055fddd29": null,
+        "af1a1d8dfc72c81cb2b3309dd216a0e06f4e0fe88e31085228bd35783154871c": {
+          "added": 1798852007000,
+          "file": {
+            "name": "/io.github.nivaca.quietcalc_12.apk",
+            "sha256": "af1a1d8dfc72c81cb2b3309dd216a0e06f4e0fe88e31085228bd35783154871c",
+            "size": 244976
+          },
+          "manifest": {
+            "versionName": "1.11",
+            "versionCode": 12,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "776deb7c39fd1592a8c857c03e5a286dc8a3295f9022164f5a6d0669321936f7"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.USE_BIOMETRIC"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The documentation was revised, in English and in Spanish: plainer wording, no contractions, and curly quotes in the Spanish.\n",
+            "es-ES": "• La documentación, revisada en español y en inglés, con comillas “ ” en español.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.slowdown": {
+      "metadata": {
+        "added": 1797207408000,
+        "lastUpdated": 1798852193000
+      },
+      "versions": {
+        "a521e19874d55cc4947403611c81246b96ed3d2761935140b2b763677298266a": null,
+        "cd3565e722c3c90b3b18d528677caa8d180d5e54fc72af36fc194f5af8950e07": {
+          "added": 1798852193000,
+          "file": {
+            "name": "/io.github.nivaca.slowdown_16.apk",
+            "sha256": "cd3565e722c3c90b3b18d528677caa8d180d5e54fc72af36fc194f5af8950e07",
+            "size": 18734537
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "2.4",
+            "versionCode": 16,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "59f28011299559e2bc46ed38931327db41bad0b8c75a948689193c704e4e25c1"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• tools/zenodo.py collects the deposit in build/zenodo/, no longer in dist/, which keeps only the release; upload --resume finishes a draft whose upload was cut, and sends only the files that are missing.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• tools/zenodo.py reúne el depósito en build/zenodo/ y ya no en dist/, donde queda solo la versión; upload --resume termina un borrador cuya subida se cortó y sube solo los archivos que faltan.\n• La documentación, revisada en español y en inglés, con comillas “ ” en español.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.wk": {
+      "metadata": {
+        "added": 1798423855000,
+        "lastUpdated": 1798852345000
+      },
+      "versions": {
+        "198c46d43cd64222981bd1116373d4697e33a2e241918ef85106e45c4b0d4529": null,
+        "f84c3421d5dc95e8b32156460affea74dfde75aef1493026e07aa7856bb1396b": {
+          "added": 1798852345000,
+          "file": {
+            "name": "/io.github.nivaca.wk_8.apk",
+            "sha256": "f84c3421d5dc95e8b32156460affea74dfde75aef1493026e07aa7856bb1396b",
+            "size": 113063
+          },
+          "manifest": {
+            "versionName": "1.7",
+            "versionCode": 8,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "4f4bd72456f162f72aeec33a29d7a8487b8622eb81490dc54629ac3588661c51"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• The READMEs give the DOI of the app on Zenodo, 10.5281/zenodo.24737757, which always leads to the newest version.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• Los README dan el DOI de la app en Zenodo, 10.5281/zenodo.24737757, que lleva siempre a la versión más nueva.\n"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1449 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger, py-scanner and soundsource"
+    },
+    "description": {
+      "en-US": "The Android apps of Nicolas Vaughan: py-words, a Latin dictionary with inflectional morphology that works without the Internet; Wiktionary Reader, for reading the English Wiktionary; Slowdown, which plays music slower or faster without changing its pitch; py-tuner, an accurate tuner for guitar, bass, double bass and violin; py-metronome, a metronome with accents, subdivisions and tap tempo; quietcalc, a calculator that keeps chosen apps hidden until its PIN is typed; py-record, which records music from the microphone with no effects; py-tagger, which edits the tags of music files without touching their sound; py-scanner, which scans documents into PDFs with their text recognised; and soundsource, which plays WhatsApp calls in Bluetooth earbuds with the phone's own microphone. The APKs are the signed ones of each release on GitHub."
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/repo-icon.png",
+        "sha256": "3e27e532811578f0f0658b8a0ec0195c54182987abea2cab9e0f13b713d98a30",
+        "size": 14156
+      }
+    },
+    "address": "https://nicolasvaughan.org/fdroid/repo",
+    "timestamp": 1798853161000,
+    "categories": {
+      "Multimedia": {
+        "name": {
+          "en-US": "Multimedia"
+        }
+      },
+      "Office": {
+        "name": {
+          "en-US": "Office"
+        }
+      },
+      "Reading": {
+        "name": {
+          "en-US": "Reading"
+        }
+      },
+      "Science & Education": {
+        "name": {
+          "en-US": "Science & Education"
+        }
+      },
+      "Security": {
+        "name": {
+          "en-US": "Security"
+        }
+      },
+      "System": {
+        "name": {
+          "en-US": "System"
+        }
+      },
+      "Translation & Dictionary": {
+        "name": {
+          "en-US": "Translation & Dictionary"
+        }
+      }
+    }
+  },
+  "packages": {
+    "io.github.nivaca.pymetronome": {
+      "metadata": {
+        "added": 1796184971000,
+        "categories": [
+          "Multimedia",
+          "Science & Education"
+        ],
+        "changelog": "https://github.com/nivaca/py-metronome-android/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/py-metronome-android/issues",
+        "lastUpdated": 1798851099000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/py-metronome-android",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.pymetronome/en-US/phoneScreenshots/1.png",
+                "sha256": "4c8b14fbfb50b2ae02f921f253b261920482d5a662dd06b2be2fcb3c6490ca80",
+                "size": 115230
+              },
+              {
+                "name": "/io.github.nivaca.pymetronome/en-US/phoneScreenshots/2.png",
+                "sha256": "f05091fab51d497e9c6cbf7fc9b10b1e72e9ae2e6fc70d1d8085111f255f9916",
+                "size": 115568
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "py-metronome",
+          "es-ES": "py-metronome"
+        },
+        "summary": {
+          "en-US": "A metronome with accents, subdivisions, tap tempo and an animated pendulum",
+          "es-ES": "Un metrónomo con acentos, subdivisiones, tempo marcado y un péndulo animado"
+        },
+        "description": {
+          "en-US": "<p>py-metronome is a metronome with accents, subdivisions and tap tempo. It is the Android version of py-metronome for the desktop, with the same clicks: each one is placed at its exact sample in the sound that goes to the speaker, so the tempo does not drift at any speed, and the drawings show the beat that is heard at that moment, also through Bluetooth headphones.</p>\n\n<ul>\n<li>The tempo from 20 to 300 BPM, with its Italian marking; − and + by 1 (held, by 10), a bar, or the number typed in.</li>\n<li>Tap tempo: the median of the last taps, so that one uneven tap does not move it.</li>\n<li>From 1 to 16 beats in a bar, the first one accented or not, and the beat in eighths, triplets or sixteenths.</li>\n<li>Seven sounds: wood, woodblock, cowbell, claves, hi-hat, beep and click.</li>\n<li>The volume, and a boost of ×1.2 to ×3 for a noisy room.</li>\n<li>The beats of the bar lit in turn, and an animation: the pendulum of a mechanical metronome, a bouncing ball, a sweep, the bar's progress, a flash, or a conductor's pattern.</li>\n<li>It plays on with the screen off or the app left, with a notification to stop it.</li>\n<li>A faint noise that keeps Bluetooth headphones awake between the clicks.</li>\n<li>The keys of the desktop with a keyboard: Space, the arrows, Page Up and Page Down, T, P, V and D.</li>\n<li>The settings of py-metronome, copied to it and imported from it.</li>\n<li>In English and Spanish; portrait and landscape, light and dark.</li>\n</ul>\n\n<p>The only permission it asks for is to show that notification, and it does not use the internet. It is free software, under the GNU General Public License, version 3 or later.</p>\n",
+          "es-ES": "<p>py-metronome es un metrónomo con acentos, subdivisiones y tempo marcado a golpes. Es la versión para Android de py-metronome para el escritorio, con los mismos golpes: cada uno se pone en su muestra exacta dentro del sonido que va al altavoz, así que el tempo no se desvía a ninguna velocidad, y los dibujos muestran el pulso que se oye en ese momento, también con auriculares Bluetooth.</p>\n\n<ul>\n<li>El tempo de 20 a 300 BPM, con su nombre italiano; − y + de uno en uno (mantenidos, de diez en diez), una barra, o el número escrito.</li>\n<li>El tempo marcado a golpes: la mediana de los últimos golpes, para que uno desparejo no lo mueva.</li>\n<li>De 1 a 16 pulsos por compás, el primero acentuado o no, y el pulso en corcheas, tresillos o semicorcheas.</li>\n<li>Siete sonidos: madera, caja china, cencerro, claves, hi-hat, pitido y clic.</li>\n<li>El volumen, y un refuerzo de ×1,2 a ×3 para un cuarto ruidoso.</li>\n<li>Los pulsos del compás encendidos por turno, y una animación: el péndulo de un metrónomo mecánico, una pelota que rebota, un barrido, el progreso del compás, un destello o el gesto del director.</li>\n<li>Sigue sonando con la pantalla apagada o fuera de la app, con una notificación para pararlo.</li>\n<li>Un ruido débil que mantiene despiertos los auriculares Bluetooth entre los golpes.</li>\n<li>Las teclas del escritorio con un teclado: el espacio, las flechas, Re Pág y Av Pág, T, P, V y D.</li>\n<li>La configuración de py-metronome, copiada a él e importada de él.</li>\n<li>En inglés y en español; en vertical y en horizontal, claro y oscuro.</li>\n</ul>\n\n<p>El único permiso que pide es el de mostrar esa notificación, y no usa internet. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.pymetronome/en-US/icon_6bNJ3PH5Nx4tR9Ubb6e8DyI1yA8XOJGTGD9NdzJcr88=.png",
+            "sha256": "e9b349dcf1f9371e2d47d51b6fa7bc0f2235c80f17389193183f4d77325cafcf",
+            "size": 18471
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.pymetronome/es-ES/icon_WlGTSOMUyFCgmbn0KbGiJpBeuCNZFQKrI5EbUGrIv50=.png",
+            "sha256": "5a519348e314c850a099b9f429b1a226905eb823591502ab23911b506ac8bf9d",
+            "size": 15770
+          }
+        },
+        "preferredSigner": "9e81a007acfa401e009a6e220327aab17e0e9ba3a3718b7d2e17939d852a5cd7"
+      },
+      "versions": {
+        "b15634a8d3488f80db8c83f861f5a7f7163ef1db6ea3f308457fb77e3a544cb2": {
+          "added": 1798851099000,
+          "file": {
+            "name": "/io.github.nivaca.pymetronome_5.apk",
+            "sha256": "b15634a8d3488f80db8c83f861f5a7f7163ef1db6ea3f308457fb77e3a544cb2",
+            "size": 139322
+          },
+          "manifest": {
+            "versionName": "1.4",
+            "versionCode": 5,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "9e81a007acfa401e009a6e220327aab17e0e9ba3a3718b7d2e17939d852a5cd7"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• tools/zenodo.py collects the deposit in build/zenodo/, no longer in dist/, which keeps only the release; upload --resume finishes a draft whose upload was cut, and sends only the files that are missing.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• tools/zenodo.py reúne el depósito en build/zenodo/ y ya no en dist/, donde queda solo la versión; upload --resume termina un borrador cuya subida se cortó y sube solo los archivos que faltan.\n"
+          }
+        },
+        "a2a2fab65f12c39f6d91d1574567a1e165bc47d7c74a5e3718f9f062bdcb5b99": {
+          "added": 1796184971000,
+          "file": {
+            "name": "/io.github.nivaca.pymetronome_4.apk",
+            "sha256": "a2a2fab65f12c39f6d91d1574567a1e165bc47d7c74a5e3718f9f062bdcb5b99",
+            "size": 139322
+          },
+          "manifest": {
+            "versionName": "1.3",
+            "versionCode": 4,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "9e81a007acfa401e009a6e220327aab17e0e9ba3a3718b7d2e17939d852a5cd7"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The source and the releases are on GitHub only; the Codeberg repository is no longer kept up to date (the F-Droid repository stays where it is).\n",
+            "es-ES": "• El código y las versiones están solo en GitHub; el repositorio de Codeberg ya no se mantiene al día (el repositorio de F-Droid sigue donde está).\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pyrecord": {
+      "metadata": {
+        "added": 1797207551000,
+        "categories": [
+          "Multimedia"
+        ],
+        "changelog": "https://github.com/nivaca/py-record/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/py-record/issues",
+        "lastUpdated": 1798851295000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/py-record",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.pyrecord/en-US/phoneScreenshots/1.png",
+                "sha256": "7317fd3ff18d3a888cc37e5ae2b0d21b38249a9765ce9bc63f3179d9b9fff63d",
+                "size": 128909
+              },
+              {
+                "name": "/io.github.nivaca.pyrecord/en-US/phoneScreenshots/2.png",
+                "sha256": "59b6c23395e329a9f5fbfef0f35a73d2bca3e4fdb495d35ec80597c98004f827",
+                "size": 105157
+              },
+              {
+                "name": "/io.github.nivaca.pyrecord/en-US/phoneScreenshots/3.png",
+                "sha256": "4c0d33d9044be14ef499c8186518b9f070792ed862f56f855fecfa17425ecd6c",
+                "size": 170695
+              },
+              {
+                "name": "/io.github.nivaca.pyrecord/en-US/phoneScreenshots/4.png",
+                "sha256": "baee99267d3056ed12b8eb6a0c341db3a853ec51a4e3db06a22bcb407a73a006",
+                "size": 169907
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "py-record",
+          "es-ES": "py-record"
+        },
+        "summary": {
+          "en-US": "Records music from the microphone as it comes: no effects, gain or compression",
+          "es-ES": "Graba música del micrófono tal como llega: sin efectos, ganancia ni compresión"
+        },
+        "description": {
+          "en-US": "<p>py-record records music from the phone's microphone, or from one plugged in, as it comes. Phones are made for calls, and most recording apps take what a call gets: a gain that rides the level, noise suppression, a limiter. py-record asks Android for the unprocessed input, turns off whatever effect the phone may still have put on, and writes the samples to the file without touching them.</p>\n\n<ul>\n<li>WAV (16-bit, 24-bit or 32-bit float; RF64 past 4 GB) or lossless FLAC (16 or 24 bits), from its own encoder.</li>\n<li>The phone's microphone, a USB microphone or audio interface, a headset microphone or a line input; only the sample rates and channels the input takes are offered.</li>\n<li>Five presets, from HQ music to LQ voice, all lossless.</li>\n<li>No digital gain, no normalising, no limiter, no compression.</li>\n<li>Level meters in dBFS, with peak hold and a clip warning that stays until it is seen.</li>\n<li>What Android really does: the input's own format, a sample rate converted, an effect still on, an input silenced by a call.</li>\n<li>A clear mark while recording or paused; if chosen, stopping asks to hold the button, so a stray touch does not end a take.</li>\n<li>Pause and resume in the same file; recording with the screen off, with a notification.</li>\n<li>Files in Music/py-record, named by date and time, mended after a crash.</li>\n<li>A list of the recordings to play, rename, share and delete them, one or several at a time.</li>\n<li>In English and Spanish; portrait and landscape, light and dark.</li>\n</ul>\n\n<p>It asks for the microphone, to show its notification, and to read audio (only to list recordings made before it was installed again). It does not use the internet. It is free software, under the GNU General Public License, version 3 or later.</p>\n",
+          "es-ES": "<p>py-record graba música del micrófono del teléfono, o de uno conectado, tal como llega. Los teléfonos están hechos para llamar, y casi todas las apps de grabación toman lo que recibe una llamada: una ganancia que mueve el nivel, supresión de ruido, un limitador. py-record le pide a Android la entrada sin procesar, apaga el efecto que el teléfono haya puesto de todos modos y escribe las muestras en el archivo sin tocarlas.</p>\n\n<ul>\n<li>WAV (16 bits, 24 bits o 32 bits de coma flotante; RF64 al pasar de 4 GB) o FLAC sin pérdida (16 o 24 bits), con su propio codificador.</li>\n<li>El micrófono del teléfono, un micrófono o una interfaz de audio USB, el micrófono de unos auriculares o una entrada de línea; solo se ofrecen las frecuencias y los canales que admite la entrada.</li>\n<li>Cinco preajustes, de música HQ a voz LQ, todos sin pérdida.</li>\n<li>Sin ganancia digital, sin normalización, sin limitador, sin compresión.</li>\n<li>Medidores de nivel en dBFS, con marca del pico y un aviso de saturación que se queda hasta que se ve.</li>\n<li>Lo que Android hace de verdad: el formato propio de la entrada, una frecuencia convertida, un efecto que sigue activo, una entrada silenciada por una llamada.</li>\n<li>Una marca clara mientras graba o en pausa; si se elige, para parar hay que mantener pulsado el botón, y un toque perdido no acaba una toma.</li>\n<li>Pausa y reanudación en el mismo archivo; grabación con la pantalla apagada, con una notificación.</li>\n<li>Archivos en Música/py-record, con su fecha y hora por nombre, arreglados después de una caída.</li>\n<li>Una lista de las grabaciones para reproducirlas, cambiarles el nombre, compartirlas y borrarlas, una o varias a la vez.</li>\n<li>En inglés y en español; en vertical y en horizontal, clara y oscura.</li>\n</ul>\n\n<p>Pide el micrófono, mostrar su notificación y leer audio (solo para listar las grabaciones hechas antes de reinstalarla). No usa internet. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.pyrecord/en-US/icon_5keJJaPw61N7jVwQGbkhp3Jez4UenDSipbjMU0-IlOU=.png",
+            "sha256": "e6478925a3f0eb537b8d5c1019b921a7725ecf851e9c34a2a5b8cc534f8894e5",
+            "size": 10106
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.pyrecord/es-ES/icon_5keJJaPw61N7jVwQGbkhp3Jez4UenDSipbjMU0-IlOU=.png",
+            "sha256": "e6478925a3f0eb537b8d5c1019b921a7725ecf851e9c34a2a5b8cc534f8894e5",
+            "size": 10106
+          }
+        },
+        "preferredSigner": "8353c5958eba9224c4fb9658bc0e5a646336edd3fc2036156f68b726da3f428e"
+      },
+      "versions": {
+        "b36f0a46ab4fd23301d619251db2011cacec0d2a37365256af1707b73d085580": {
+          "added": 1798851295000,
+          "file": {
+            "name": "/io.github.nivaca.pyrecord_3.apk",
+            "sha256": "b36f0a46ab4fd23301d619251db2011cacec0d2a37365256af1707b73d085580",
+            "size": 198670
+          },
+          "manifest": {
+            "versionName": "1.2",
+            "versionCode": 3,
+            "features": [
+              {
+                "name": "android.hardware.microphone"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "8353c5958eba9224c4fb9658bc0e5a646336edd3fc2036156f68b726da3f428e"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.READ_MEDIA_AUDIO"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 32
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• tools/zenodo.py collects the deposit in build/zenodo/, no longer in dist/, which keeps only the release; upload --resume finishes a draft whose upload was cut, and sends only the files that are missing.\n• The documents in docs/ give the present address of the F-Droid repository.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• tools/zenodo.py reúne el depósito en build/zenodo/ y ya no en dist/, donde queda solo la versión; upload --resume termina un borrador cuya subida se cortó y sube solo los archivos que faltan.\n• Los documentos de docs/ dan la dirección actual del repositorio de F-Droid.\n"
+          }
+        },
+        "1140a438666093c16a3aebdb6b766a116b9ab6d168f37d7d815b91709142f8c7": {
+          "added": 1797207551000,
+          "file": {
+            "name": "/io.github.nivaca.pyrecord_2.apk",
+            "sha256": "1140a438666093c16a3aebdb6b766a116b9ab6d168f37d7d815b91709142f8c7",
+            "size": 198666
+          },
+          "manifest": {
+            "versionName": "1.1",
+            "versionCode": 2,
+            "features": [
+              {
+                "name": "android.hardware.microphone"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "8353c5958eba9224c4fb9658bc0e5a646336edd3fc2036156f68b726da3f428e"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.READ_MEDIA_AUDIO"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 32
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Stopping with a long press is now a setting, off at first: by default a touch on the stop button stops again.\n",
+            "es-ES": "• Parar con una pulsación larga es ahora un ajuste, apagado de fábrica: de entrada, un toque en el botón de parar vuelve a parar.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pyscanner": {
+      "metadata": {
+        "added": 1797041775000,
+        "categories": [
+          "Office"
+        ],
+        "changelog": "https://github.com/nivaca/py-scanner/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/py-scanner/issues",
+        "lastUpdated": 1798851554000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/py-scanner",
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "py-scanner",
+          "es-ES": "py-scanner"
+        },
+        "summary": {
+          "en-US": "Turns pages into PDF files with the camera, on the phone, without an account",
+          "es-ES": "Convierte páginas en archivos PDF con la cámara, en el teléfono, sin cuentas"
+        },
+        "description": {
+          "en-US": "<p>py-scanner turns paper into PDF files with the phone's camera. It goes the whole way, from the photo to a PDF with searchable text, without an account and without sending anything anywhere.</p>\n\n<p>What it does:</p>\n<ul>\n<li>The outline of the page, live over the camera image; the picture taken by itself when the page is still; several pages in one document; pictures from the gallery.</li>\n<li>The page found by a small neural network, with OpenCV's classic method when the network is not sure; the corners can be moved by hand.</li>\n<li>The page straightened with its real proportions, without shadows, in colour, grey, soft grey or black and white, and a mode for whiteboards; or only straightened, in colour or in grey.</li>\n<li>The text recognised on the phone with Tesseract (English and Spanish included, other languages downloaded when wanted) and put into the PDF, to search and copy it.</li>\n<li>Pages dragged into their order, selected to delete or move several, sorted by date, or with fronts and backs put together; a deletion can be undone.</li>\n<li>PDF (A4 or Letter) or images, shared or saved in any folder.</li>\n<li>In English and Spanish; light and dark.</li>\n</ul>\n\n<p>No account, no cloud of its own, no limit of pages, no trackers. It uses the internet only to download the data of a language, when asked. It is free software, under the GNU General Public License, version 3 or later.</p>\n",
+          "es-ES": "<p>py-scanner convierte papel en archivos PDF con la cámara del teléfono. Hace todo el recorrido, de la foto a un PDF con el texto buscable, sin cuenta y sin mandar nada a ninguna parte.</p>\n\n<p>Lo que hace:</p>\n<ul>\n<li>El contorno de la página, en vivo, sobre la imagen de la cámara; la foto tomada sola cuando la página está quieta; varias páginas en un documento; fotos de la galería.</li>\n<li>La página encontrada por una pequeña red neuronal, con el método clásico de OpenCV cuando la red duda; las esquinas se pueden mover a mano.</li>\n<li>La página enderezada con sus proporciones reales, sin sombras, en color, gris, gris suave o blanco y negro, y un modo para pizarras; o solo enderezada, en color o en gris.</li>\n<li>El texto reconocido en el teléfono con Tesseract (inglés y español incluidos, los demás idiomas descargados cuando se pidan) y puesto en el PDF, para buscarlo y copiarlo.</li>\n<li>Las páginas se arrastran a su orden, se eligen para borrar o mover varias, se ordenan por fecha o intercalan anversos y reversos; un borrado se puede deshacer.</li>\n<li>PDF (A4 o carta) o imágenes, compartidos o guardados en cualquier carpeta.</li>\n<li>En inglés y en español; claro y oscuro.</li>\n</ul>\n\n<p>Sin cuenta, sin nube propia, sin límite de páginas, sin rastreadores. Usa internet solo para descargar los datos de un idioma, cuando se pida. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.pyscanner/en-US/icon_rgq176eY4cPLIsLlqucxYR3xqlBuRaugUPwm6IyJcpo=.png",
+            "sha256": "ae0ab5efa798e1c3cb22c2e5aae731611df1aa506e45aba050fc26e88c89729a",
+            "size": 7719
+          }
+        },
+        "preferredSigner": "58cb9fd8d6a9b846278db3eab2bdd79c445e3e0d9657c907da498074fbc82b48"
+      },
+      "versions": {
+        "6d551f96c15cab0129585030a80dac0fb97976ab2bce3d85d8e5c050b3919159": {
+          "added": 1798851554000,
+          "file": {
+            "name": "/io.github.nivaca.pyscanner_6.apk",
+            "sha256": "6d551f96c15cab0129585030a80dac0fb97976ab2bce3d85d8e5c050b3919159",
+            "size": 43076511
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a"
+            ],
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "58cb9fd8d6a9b846278db3eab2bdd79c445e3e0d9657c907da498074fbc82b48"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "io.github.nivaca.pyscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• The Zenodo deposit holds the source of the tag as a .zip (py-scanner-VERSION-source.zip, made by git archive), with its signature, a signed SHA256SUMS and the public key; before, it was a .tar.gz. tools/zenodo.py still takes a deposit with a .tar.gz, as older drafts have.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n"
+          }
+        },
+        "7817d642e9e49e3518f7143e003155f65450de7612431be7c11fb37cb3ff0c91": {
+          "added": 1797041775000,
+          "file": {
+            "name": "/io.github.nivaca.pyscanner_5.apk",
+            "sha256": "7817d642e9e49e3518f7143e003155f65450de7612431be7c11fb37cb3ff0c91",
+            "size": 43076511
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a"
+            ],
+            "versionName": "1.4",
+            "versionCode": 5,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "58cb9fd8d6a9b846278db3eab2bdd79c445e3e0d9657c907da498074fbc82b48"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "io.github.nivaca.pyscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• An About window, from the settings: the version, what the app does, its author, its licence and the address of its code; and the licences of what the APK carries from others, with the whole text of each.\n",
+            "es-ES": "• Una ventana “Acerca de”, desde los ajustes: la versión, qué hace la app, su autor, su licencia y la dirección de su código; y las licencias de lo que el APK lleva de otros, con el texto entero de cada una.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pytagger": {
+      "metadata": {
+        "added": 1796922895000,
+        "categories": [
+          "Multimedia"
+        ],
+        "changelog": "https://github.com/nivaca/py-tagger/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/py-tagger/issues",
+        "lastUpdated": 1798851718000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/py-tagger",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.pytagger/en-US/phoneScreenshots/1.png",
+                "sha256": "08994fd786616456d14c412a29085dd1b55b996bf678011f5656b315c1b3a351",
+                "size": 117377
+              },
+              {
+                "name": "/io.github.nivaca.pytagger/en-US/phoneScreenshots/2.png",
+                "sha256": "ec748ea69eb0714381ba32eca0bbb259dffab637c4f19f2fdee8d4b9312fefba",
+                "size": 129539
+              },
+              {
+                "name": "/io.github.nivaca.pytagger/en-US/phoneScreenshots/3.png",
+                "sha256": "cf5c5ed276d2d0ef23ecd2ab1e12dcfbb51369aa3b9525c7a7aea704d329c6eb",
+                "size": 137111
+              },
+              {
+                "name": "/io.github.nivaca.pytagger/en-US/phoneScreenshots/4.png",
+                "sha256": "2115946fe21e04edebfc69cba0bf1f205aee82ff65d2828e272356e09ba11acf",
+                "size": 151788
+              },
+              {
+                "name": "/io.github.nivaca.pytagger/en-US/phoneScreenshots/5.png",
+                "sha256": "169d0b87f6f9e24db6fecca9aa6c35d7af92176dfc39df00d56d787d30548ea4",
+                "size": 148180
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "py-tagger",
+          "es-ES": "py-tagger"
+        },
+        "summary": {
+          "en-US": "Edits the tags of MP3, M4A, FLAC, Ogg and Opus files, never touching the sound",
+          "es-ES": "Edita las etiquetas de MP3, M4A, FLAC, Ogg y Opus, sin tocar nunca el sonido"
+        },
+        "description": {
+          "en-US": "<p>py-tagger edits the tags of music files: MP3, M4A (AAC and ALAC), FLAC, Ogg Vorbis and Opus. It reads and writes them with its own code and never rewrites the sound: after each save it reads the file again and checks that the audio is the same, bit for bit, or puts the file back as it was.</p>\n\n<ul>\n<li>A browser of a folder chosen once, to filter and sort, and \"Open with\" or \"Share\" from other apps.</li>\n<li>Title, artist, album, album artist, date, track and disc with their totals, genre and comment; ten more fields on request; several values in a field.</li>\n<li>Covers: add one from a JPEG or PNG, embedded as it is; save it as an image; remove it.</li>\n<li>An advanced view of every raw tag of a file, under the key of its format, to edit, delete or add any; unknown tags are kept.</li>\n<li>Several files at once, or whole folders with their subfolders: edit their common fields, number their tracks (from 1 in each folder), fill their tags from their file names and folders, rename them from their tags, find and replace text in their fields, fill fields from other fields, take titles from a pasted track list, or paste the tags copied from another file, always with a preview.</li>\n<li>Folders renamed from the tags of their files, and .m3u playlists.</li>\n<li>A filter for files with missing tags or without a cover.</li>\n<li>From one file to the next of the list without leaving the editor.</li>\n<li>A list of the changes to confirm before saving, and undo of the last save or renaming.</li>\n<li>ID3v2.3 or 2.4 for MP3, as set; ID3v1 updated where a file has it, never added.</li>\n<li>In English and Spanish; light and dark.</li>\n</ul>\n\n<p>It does not use the internet. It asks for \"All files access\" only if the dates of the files are to be kept, since Android allows an app to set them only with it. It is free software, under the GNU General Public License, version 3 or later.</p>\n",
+          "es-ES": "<p>py-tagger edita las etiquetas de los archivos de música: MP3, M4A (AAC y ALAC), FLAC, Ogg Vorbis y Opus. Las lee y las escribe con código propio y nunca reescribe el sonido: tras cada guardado vuelve a leer el archivo y comprueba que el audio sea el mismo, bit a bit, o deja el archivo como estaba.</p>\n\n<ul>\n<li>Un explorador de una carpeta elegida una vez, que se puede filtrar y ordenar, y “Abrir con” o “Compartir” desde otras apps.</li>\n<li>Título, artista, álbum, artista del álbum, fecha, pista y disco con sus totales, género y comentario; diez campos más a pedido; varios valores en un campo.</li>\n<li>Portadas: añadir una desde un JPEG o PNG, incrustada tal cual; guardarla como imagen; quitarla.</li>\n<li>Una vista avanzada de todas las etiquetas en bruto de un archivo, con la clave de su formato, para editar, borrar o añadir cualquiera; las desconocidas se conservan.</li>\n<li>Varios archivos a la vez, o carpetas enteras con sus subcarpetas: editar sus campos comunes, numerar sus pistas (desde 1 en cada carpeta), llenar sus etiquetas a partir de los nombres y las carpetas, renombrarlos a partir de las etiquetas, buscar y reemplazar texto en sus campos, llenar campos con otros, tomar los títulos de una lista de pistas pegada, o pegar las etiquetas copiadas de otro archivo, siempre con una vista previa.</li>\n<li>Carpetas nombradas según las etiquetas de sus archivos, y listas de reproducción .m3u.</li>\n<li>Un filtro de los archivos con etiquetas incompletas o sin portada.</li>\n<li>De un archivo al siguiente de la lista sin salir del editor.</li>\n<li>Una lista de los cambios para confirmar antes de guardar, y deshacer el último guardado o cambio de nombre.</li>\n<li>ID3v2.3 o 2.4 para MP3, según el ajuste; ID3v1 actualizado donde el archivo lo tiene, nunca añadido.</li>\n<li>En inglés y en español; claro y oscuro.</li>\n</ul>\n\n<p>No usa internet. Pide “Acceso a todos los archivos” solo si se quieren conservar las fechas de los archivos, porque Android solo deja que una app las cambie con ese permiso. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.pytagger/en-US/icon_jdzBIHfj6o1z6eyrZSL7cCM1WSj8pgOX_YyTj6UyEs8=.png",
+            "sha256": "8ddcc12077e3ea8d73e9ecab6522fb7023355928fca60397fd8c938fa53212cf",
+            "size": 13248
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.pytagger/es-ES/icon_jdzBIHfj6o1z6eyrZSL7cCM1WSj8pgOX_YyTj6UyEs8=.png",
+            "sha256": "8ddcc12077e3ea8d73e9ecab6522fb7023355928fca60397fd8c938fa53212cf",
+            "size": 13248
+          }
+        },
+        "preferredSigner": "daf3c45e8849902e80e7fb5b0257391e8d1d7fd6ff0b7a2e4a0bec1bb8f75f9d"
+      },
+      "versions": {
+        "3023ab3ff8ca588bc34a0df1e52e02503a80713414f41d8700ac89d4e1a6aaf6": {
+          "added": 1798851718000,
+          "file": {
+            "name": "/io.github.nivaca.pytagger_3.apk",
+            "sha256": "3023ab3ff8ca588bc34a0df1e52e02503a80713414f41d8700ac89d4e1a6aaf6",
+            "size": 306378
+          },
+          "manifest": {
+            "versionName": "1.2",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "daf3c45e8849902e80e7fb5b0257391e8d1d7fd6ff0b7a2e4a0bec1bb8f75f9d"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• The Zenodo deposit holds the source of the tag as a .zip (py-tagger-VERSION-source.zip, made by git archive), with its signature, a signed SHA256SUMS and the public key; before, it was a .tar.gz. tools/zenodo.py still takes a deposit with a .tar.gz, as older drafts have.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n"
+          }
+        },
+        "04c004f6068dfca15b17cb3b4c3bdd1985200cfe7e2c6e41abb1a49a3b5c7553": {
+          "added": 1796922895000,
+          "file": {
+            "name": "/io.github.nivaca.pytagger_2.apk",
+            "sha256": "04c004f6068dfca15b17cb3b4c3bdd1985200cfe7e2c6e41abb1a49a3b5c7553",
+            "size": 306242
+          },
+          "manifest": {
+            "versionName": "1.1",
+            "versionCode": 2,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "daf3c45e8849902e80e7fb5b0257391e8d1d7fd6ff0b7a2e4a0bec1bb8f75f9d"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Folders can be selected like files: a selected folder stands for every audio file under it, in its subfolders too (up to 1,000 files at once).\n• Numbering starts again at 1 in each folder, with the total of that folder.\n• In File name → tags, each \"/\" of the pattern stands for a folder above the file, as in %artist%/%album%/%track% - %title%.\n",
+            "es-ES": "• Las carpetas se pueden seleccionar como los archivos: una carpeta elegida vale por todos los archivos de audio que tiene, también en sus subcarpetas (hasta 1000 archivos de una vez).\n• La numeración empieza en 1 en cada carpeta, con el total de esa carpeta.\n• En Nombre → etiquetas, cada “/” del patrón es una carpeta de las que hay encima del archivo, como en %artist%/%album%/%track% - %title%.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pytuner": {
+      "metadata": {
+        "added": 1796748424000,
+        "categories": [
+          "Multimedia",
+          "Science & Education"
+        ],
+        "changelog": "https://github.com/nivaca/py-tuner-android/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/py-tuner-android/issues",
+        "lastUpdated": 1798851867000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/py-tuner-android",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.pytuner/en-US/phoneScreenshots/1.png",
+                "sha256": "2ed45f88cbbcf8dfd459a7b9058a914d36a582344c52cbec9eb0af35052c2e39",
+                "size": 116972
+              },
+              {
+                "name": "/io.github.nivaca.pytuner/en-US/phoneScreenshots/2.png",
+                "sha256": "a82d76c5b20b6197985165c6ff041e2cf89f8710adc4989fe0517060efe26e63",
+                "size": 136807
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "py-tuner",
+          "es-ES": "py-tuner"
+        },
+        "summary": {
+          "en-US": "An accurate tuner for guitar, bass, double bass and violin, with a real strobe",
+          "es-ES": "Un afinador preciso para guitarra, bajo, contrabajo y violín, con estroboscopio"
+        },
+        "description": {
+          "en-US": "<p>py-tuner is an accurate tuner for guitar, bass, double bass and violin, with a chromatic mode for anything else. It is the Android version of py-tuner for the desktop, with the same analysis: on a steady string, one analysis frame is within a few hundredths of a cent of the true pitch. The fundamental is found from all the harmonics of the string, with their inharmonicity, so it works even when the phone's microphone hardly picks up the fundamental of a low string, and it tells the right note from its octave, its twelfth and the noise of a pluck.</p>\n\n<ul>\n<li>Guitar, bass, double bass and violin with their usual tunings and others (Drop D, DADGAD, open tunings, five- and six-string bass, solo tuning, scordature), a chromatic mode, and your own tunings.</li>\n<li>The nearest string, or one locked with its button.</li>\n<li>The reference A from 380 to 480 Hz, in tenths of a hertz.</li>\n<li>A needle (linear, or fine, with the last cents spread out) and a real strobe, whose bands follow the phase of the string's partials: vernier mode (one partial at three speeds) or harmonics mode (partials 1, 2 and 3).</li>\n<li>The history of the deviation, and the spectrum with its clearest peaks named.</li>\n<li>The room's noise learned and ignored; offsets for any note; transposition; a capo; a reference tone, and a tuning fork that sounds until it is stopped, at the note and octave you choose.</li>\n<li>Note names in English, Latin (Do Re Mi) or German, with sharps, flats or both.</li>\n<li>The sound taken unprocessed where the phone allows it.</li>\n<li>The same settings as py-tuner for the desktop, copied there and imported from there.</li>\n<li>In English and Spanish. It only asks for the microphone, and does not use the internet.</li>\n</ul>\n",
+          "es-ES": "<p>py-tuner es un afinador preciso para guitarra, bajo, contrabajo y violín, con un modo cromático para todo lo demás. Es la versión para Android de py-tuner para el escritorio, con el mismo análisis: con una cuerda estable, un cuadro de análisis cae a unas centésimas de cent de la altura verdadera. La fundamental sale de todos los armónicos de la cuerda, con su inarmonicidad, así que funciona aunque el micrófono del teléfono apenas recoja la fundamental de una cuerda grave, y distingue la nota de su octava, de su duodécima y del ruido de la pulsación.</p>\n\n<ul>\n<li>Guitarra, bajo, contrabajo y violín con sus afinaciones de siempre y otras (Drop D, DADGAD, las abiertas, el bajo de cinco y de seis cuerdas, la afinación solista, scordature), un modo cromático y afinaciones propias.</li>\n<li>La cuerda más cercana, o una fijada con su botón.</li>\n<li>El La de referencia de 380 a 480 Hz, en décimas de hercio.</li>\n<li>Una aguja (lineal, o fina, con los últimos cents abiertos) y un estroboscopio de verdad, cuyas bandas siguen la fase de las parciales de la cuerda: el modo vernier (una parcial a tres velocidades) o el de armónicos (las parciales 1, 2 y 3).</li>\n<li>La historia de la desviación, y el espectro con sus picos más claros nombrados.</li>\n<li>El ruido del cuarto, aprendido e ignorado; desviaciones para cualquier nota; transposición; cejilla; un tono de referencia, y un diapasón que suena hasta que se detiene, en la nota y la octava que se elijan.</li>\n<li>Los nombres de las notas en inglés, latino (Do Re Mi) o alemán, con sostenidos, bemoles o ambos.</li>\n<li>El sonido sin procesar donde el teléfono lo permite.</li>\n<li>La misma configuración que py-tuner para el escritorio, copiada a él e importada de él.</li>\n<li>En inglés y en español. Solo pide el micrófono, y no usa internet.</li>\n</ul>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.pytuner/en-US/icon_DfOs-PVdX0Rc48jTtWiG6oHZ2SDJ7NvER4evepRmzHQ=.png",
+            "sha256": "0df3acf8f55d5f445ce3c8d3b56886ea81d9d920c9ecdbc44787af7a9466cc74",
+            "size": 18107
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.pytuner/es-ES/icon_DfOs-PVdX0Rc48jTtWiG6oHZ2SDJ7NvER4evepRmzHQ=.png",
+            "sha256": "0df3acf8f55d5f445ce3c8d3b56886ea81d9d920c9ecdbc44787af7a9466cc74",
+            "size": 18107
+          }
+        },
+        "preferredSigner": "b47f1f0ba9b3ce683542e176a417b2819d94270f39c71f2f2c5938e713144120"
+      },
+      "versions": {
+        "e7b7693cb15275c74671189e53a96ccf0e4ff170c8ce03f0db2a240379c4ee43": {
+          "added": 1798851867000,
+          "file": {
+            "name": "/io.github.nivaca.pytuner_7.apk",
+            "sha256": "e7b7693cb15275c74671189e53a96ccf0e4ff170c8ce03f0db2a240379c4ee43",
+            "size": 192794
+          },
+          "manifest": {
+            "versionName": "1.6",
+            "versionCode": 7,
+            "features": [
+              {
+                "name": "android.hardware.microphone"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "b47f1f0ba9b3ce683542e176a417b2819d94270f39c71f2f2c5938e713144120"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• tools/zenodo.py collects the deposit in build/zenodo/, no longer in dist/, which keeps only the release; upload --resume finishes a draft whose upload was cut, and sends only the files that are missing.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• tools/zenodo.py reúne el depósito en build/zenodo/ y ya no en dist/, donde queda solo la versión; upload --resume termina un borrador cuya subida se cortó y sube solo los archivos que faltan.\n"
+          }
+        },
+        "923de9822b3407182ab68628a89cba7e73d237bd68ff112ea8cde7dec17e819b": {
+          "added": 1796748424000,
+          "file": {
+            "name": "/io.github.nivaca.pytuner_6.apk",
+            "sha256": "923de9822b3407182ab68628a89cba7e73d237bd68ff112ea8cde7dec17e819b",
+            "size": 192794
+          },
+          "manifest": {
+            "versionName": "1.5",
+            "versionCode": 6,
+            "features": [
+              {
+                "name": "android.hardware.microphone"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "b47f1f0ba9b3ce683542e176a417b2819d94270f39c71f2f2c5938e713144120"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• A steadier and more precise reading on real strings, the same analysis as py-tuner's. The fundamental of a real string often wavers by a few cents (its two planes of vibration beat), while its upper partials hold still; and fitted in a single frame, the pitch and the inharmonicity trade off one against the other. The app now learns, over the frames of the note sounding, the string's inharmonicity and how steady each of its partials is, and trusts the steady ones more. On real guitar…\n",
+            "es-ES": "• Una lectura más estable y más precisa en cuerdas reales, con el mismo análisis de py-tuner. La fundamental de una cuerda real suele mecerse unos cents (baten sus dos planos de vibración), mientras sus parciales altas se quedan quietas; y ajustadas en un solo cuadro, la altura y la inarmonicidad se compensan una con otra. La app aprende ahora, a lo largo de los cuadros de la nota que suena, la inarmonicidad de la cuerda y cuán estable es cada parcial, y se fía más de las estables. En…\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.pywords": {
+      "metadata": {
+        "added": 1798848488000,
+        "categories": [
+          "Science & Education",
+          "Translation & Dictionary"
+        ],
+        "changelog": "https://github.com/nivaca/py-words-android/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/py-words-android/issues",
+        "lastUpdated": 1798853155000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/py-words-android",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.pywords/en-US/phoneScreenshots/1.png",
+                "sha256": "0bfd37308247bdeb1e8304f5fd349173c8f53f2c22e23ff7fbbcad0ab69d1b3a",
+                "size": 218634
+              },
+              {
+                "name": "/io.github.nivaca.pywords/en-US/phoneScreenshots/2.png",
+                "sha256": "5ebb252592b83031fcfb17f5907710201c29401124c84b259f3e93261f84c551",
+                "size": 212688
+              },
+              {
+                "name": "/io.github.nivaca.pywords/en-US/phoneScreenshots/3.png",
+                "sha256": "70b6aca98e8583b15bfd4426f05638269d081d32f5bb0b2c136a3118bcdf911a",
+                "size": 259335
+              },
+              {
+                "name": "/io.github.nivaca.pywords/en-US/phoneScreenshots/4.png",
+                "sha256": "7a684fb49fdea310a8662ab0a1e7cc0dc69917d12b28b30a6a2ca7d68e45dabd",
+                "size": 178389
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "py-words",
+          "es-ES": "py-words"
+        },
+        "summary": {
+          "en-US": "Latin dictionary with inflectional morphology, on the phone or online",
+          "es-ES": "Diccionario latino con morfología flexiva, en el teléfono o en línea"
+        },
+        "description": {
+          "en-US": "<p>py-words is a Latin-English-Latin and Latin-Spanish-Latin dictionary with inflectional morphology: give it a Latin form, and it says what the form can be (case, number, tense, person …) and what the word means; give it an English or Spanish word, and it finds the Latin ones. It is based on William Whitaker's WORDS.</p>\n\n<p>In this app, py-words itself runs on the phone, without the Internet: the app carries the program, its data and a Python to run it. If you prefer, the settings of the app let you use the web page instead, the site py-words.uniandes.edu.co. Both show the same page, with the same searches, results and settings.</p>\n\n<ul>\n<li>From any app: select a Latin word or line and choose <i>Look up in py-words</i>, or share a text with the app.</li>\n<li>Back returns to the previous page; links to anything else open in the browser.</li>\n<li>Light and dark mode, as the system says; English and Spanish interface.</li>\n<li>Only Logeion, an online source that py-words can also search, needs the Internet on the phone.</li>\n</ul>\n\n<p>It needs a 64-bit ARM device (arm64), as nearly all Android phones and tablets are.</p>\n",
+          "es-ES": "<p>py-words es un diccionario latín-inglés-latín y latín-español-latín con morfología flexiva: se le da una forma latina y dice qué puede ser (caso, número, tiempo, persona…) y qué significa la palabra; se le da una palabra inglesa o española y encuentra las latinas. Parte de WORDS, de William Whitaker.</p>\n\n<p>En esta app, py-words mismo corre en el teléfono, sin internet: la app lleva el programa, sus datos y un Python para ejecutarlo. Quien lo prefiera puede usar en su lugar, desde los ajustes de la app, la página web, el sitio py-words.uniandes.edu.co. Las dos muestran la misma página, con las mismas búsquedas, resultados y ajustes.</p>\n\n<ul>\n<li>Desde cualquier app: se selecciona una palabra o una línea latina y se elige <i>Buscar en py-words</i>, o se comparte un texto con la app.</li>\n<li>Atrás vuelve a la página anterior; los enlaces a otros sitios se abren en el navegador.</li>\n<li>Modo claro y oscuro, según el sistema; interfaz en inglés y en español.</li>\n<li>Solo Logeion, una fuente en línea que py-words también puede consultar, necesita internet en el teléfono.</li>\n</ul>\n\n<p>Necesita un dispositivo ARM de 64 bits (arm64), como casi todos los teléfonos y tabletas con Android.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.pywords/en-US/icon_aYW7o7DtoTF3NUDsX_Ec3GjB3qZR-y1k_I5gxmo81So=.png",
+            "sha256": "6985bba3b0eda131773540ec5ff11cdc68c1dea651fb2d64fc8e60c66a3cd52a",
+            "size": 22612
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.pywords/es-ES/icon_aYW7o7DtoTF3NUDsX_Ec3GjB3qZR-y1k_I5gxmo81So=.png",
+            "sha256": "6985bba3b0eda131773540ec5ff11cdc68c1dea651fb2d64fc8e60c66a3cd52a",
+            "size": 22612
+          }
+        },
+        "preferredSigner": "34699ffead332bf21051d0304463c719bc739215e799724ff4d4accaf6829476"
+      },
+      "versions": {
+        "770662e86163b61459a87b218ff1c8762add65413134afc3d7210c575a5fed5d": {
+          "added": 1798853155000,
+          "file": {
+            "name": "/io.github.nivaca.pywords_32.apk",
+            "sha256": "770662e86163b61459a87b218ff1c8762add65413134afc3d7210c575a5fed5d",
+            "size": 29168533
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "2.30",
+            "versionCode": 32,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "34699ffead332bf21051d0304463c719bc739215e799724ff4d4accaf6829476"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• py-words 3.52, in place of 3.51 (its changes).\n",
+            "es-ES": "• py-words 3.52, en lugar de la 3.51 (sus cambios).\n"
+          }
+        },
+        "909d66124287721316ff9eb6cd85d17c06ec058f8e3b52458c32bbcfec58616f": {
+          "added": 1798848488000,
+          "file": {
+            "name": "/io.github.nivaca.pywords_31.apk",
+            "sha256": "909d66124287721316ff9eb6cd85d17c06ec058f8e3b52458c32bbcfec58616f",
+            "size": 29168533
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "2.29",
+            "versionCode": 31,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "34699ffead332bf21051d0304463c719bc739215e799724ff4d4accaf6829476"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• py-words 3.51, in place of 3.50 (its changes).\n",
+            "es-ES": "• py-words 3.51, en lugar de la 3.50 (sus cambios).\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.quietcalc": {
+      "metadata": {
+        "added": 1798675080000,
+        "categories": [
+          "Security",
+          "System"
+        ],
+        "changelog": "https://github.com/nivaca/quietcalc-android/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/quietcalc-android/issues",
+        "lastUpdated": 1798852007000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/quietcalc-android",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.quietcalc/en-US/phoneScreenshots/1.png",
+                "sha256": "00b5e48a1229ff012efe66b856058fc0b79c71b2e66f06d8d593753152406d5f",
+                "size": 143978
+              },
+              {
+                "name": "/io.github.nivaca.quietcalc/en-US/phoneScreenshots/2.png",
+                "sha256": "eda61e830ea342269b34876a3d6f8ca11530eda2ea5275d1674a09e4b95b9143",
+                "size": 140443
+              },
+              {
+                "name": "/io.github.nivaca.quietcalc/en-US/phoneScreenshots/3.png",
+                "sha256": "37daffbae6739b9784166737c46fee186d7fcb974ee89947d370e72bbf33abab",
+                "size": 140704
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "quietcalc",
+          "es-ES": "quietcalc"
+        },
+        "summary": {
+          "en-US": "A working calculator that keeps chosen apps hidden behind a PIN",
+          "es-ES": "Una calculadora que funciona y guarda apps ocultas tras un PIN"
+        },
+        "description": {
+          "en-US": "<p>quietcalc looks and works like a plain calculator. Behind it there is a vault of apps: type the PIN and press =, and it opens a list of installed apps that are kept hidden. A hidden app is gone from the launcher and from the list of apps in Settings, and it cannot run; but it stays installed in its place, with its data, its permissions and its access to the SIM, so that a bank that checks the phone number by SMS still recognises it.</p>\n\n<ul>\n<li>A working calculator that looks like the phone's own: + − × ÷ %, brackets, scientific keys, a history, copy and paste, and the result shown while typing. A wrong PIN is calculated like any other number.</li>\n<li>A PIN of 4 to 16 characters, digits and points, kept only as a salted PBKDF2 hash, and a recovery code in case it is forgotten. After five wrong PINs, nothing is checked for five minutes.</li>\n<li>The fingerprint (or the screen lock) after the PIN, if you want it, and a decoy PIN that opens the vault empty.</li>\n<li>Tap an app of the vault to open it; it is hidden again when the screen goes off, after the time you choose, when the phone starts and when the notification is touched.</li>\n<li>Add apps to the vault, take them out, or uninstall them from it.</li>\n<li>The vault does not show in screenshots or in the recent apps.</li>\n<li>The keys in the phone's own colours (Material You), or in fixed colours in the style of Material (Android 5 to 11) or Holo (Android 4), light or dark.</li>\n<li>In English and Spanish, following the phone's language or the one chosen in the menu.</li>\n</ul>\n\n<p><b>Setup:</b> the app must be made the device owner once, from a computer, with <tt>adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver</tt>, while the phone has no accounts and no other users or profiles (the accounts can be added again afterwards). The README explains it step by step. To uninstall it, first use \"Stop being device owner\" in the vault's menu.</p>\n\n<p><b>Risks:</b> read them in the README before setting it up. Without the PIN or the recovery code, only a factory reset opens the vault, and that erases the phone. A hidden app gets no notifications and its alarms do not ring. The phone shows that it is managed, and someone with a computer and USB debugging can list the hidden apps.</p>\n\n<p>It needs Android 12 or newer and does not use the internet. It is free software, under the GNU General Public License, version 3 or later.</p>\n",
+          "es-ES": "<p>quietcalc parece una calculadora corriente, y lo es. Detrás tiene una bóveda de apps: se escribe el PIN, se pulsa = y se abre una lista de apps instaladas que se mantienen ocultas. Una app oculta desaparece del lanzador y de la lista de apps de Ajustes, y no puede ejecutarse; pero sigue instalada en su sitio, con sus datos, sus permisos y su acceso a la SIM, de modo que un banco que comprueba el número de teléfono por SMS la sigue reconociendo.</p>\n\n<ul>\n<li>Una calculadora que funciona y se parece a la del teléfono: + − × ÷ %, paréntesis, teclas científicas, historial, copiar y pegar, y el resultado a la vista mientras se escribe. Un PIN equivocado se calcula como cualquier otro número.</li>\n<li>Un PIN de 4 a 16 caracteres, cifras y puntos, del que solo se guarda su resumen PBKDF2 con sal, y un código de recuperación por si se olvida. Tras cinco PIN equivocados, nada se comprueba durante cinco minutos.</li>\n<li>La huella (o el bloqueo de pantalla) después del PIN, si se quiere, y un PIN señuelo que abre la bóveda vacía.</li>\n<li>Se toca una app de la bóveda para abrirla; vuelve a ocultarse cuando se apaga la pantalla, cuando pasa el tiempo elegido, cuando arranca el teléfono y cuando se toca la notificación.</li>\n<li>Las apps se añaden a la bóveda, se sacan de ella o se desinstalan desde ella.</li>\n<li>La bóveda no sale en las capturas de pantalla ni en las apps recientes.</li>\n<li>Las teclas con los colores del teléfono (Material You), o con colores fijos al estilo de Material (Android 5 a 11) o de Holo (Android 4), en claro o en oscuro.</li>\n<li>En inglés y en español, según el idioma del teléfono o el que se elija en el menú.</li>\n</ul>\n\n<p><b>Instalación:</b> hay que nombrar la app, una vez, propietaria del dispositivo desde un computador, con <tt>adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver</tt>, mientras el teléfono no tenga cuentas ni otros usuarios o perfiles (las cuentas pueden añadirse de nuevo después). El README lo explica paso por paso. Para desinstalarla, use antes “Dejar de ser propietaria del dispositivo” en el menú de la bóveda.</p>\n\n<p><b>Riesgos:</b> léalos en el README antes de instalarla. Sin el PIN ni el código de recuperación, solo restablecer el teléfono abre la bóveda, y eso lo borra. Una app oculta no recibe notificaciones y sus alarmas no suenan. El teléfono muestra que está administrado, y alguien con un computador y la depuración por USB activa puede ver la lista de apps ocultas.</p>\n\n<p>Necesita Android 12 o posterior y no usa internet. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.quietcalc/en-US/icon_IDaE8GceJ8PhvgCSk5oZDpBf93FFxi0TF_Giv1ejAPo=.png",
+            "sha256": "203684f0671e27c3e1be0092939a190e905ff77145c62d1317f1a2bf57a300fa",
+            "size": 11983
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.quietcalc/es-ES/icon_IDaE8GceJ8PhvgCSk5oZDpBf93FFxi0TF_Giv1ejAPo=.png",
+            "sha256": "203684f0671e27c3e1be0092939a190e905ff77145c62d1317f1a2bf57a300fa",
+            "size": 11983
+          }
+        },
+        "preferredSigner": "776deb7c39fd1592a8c857c03e5a286dc8a3295f9022164f5a6d0669321936f7"
+      },
+      "versions": {
+        "af1a1d8dfc72c81cb2b3309dd216a0e06f4e0fe88e31085228bd35783154871c": {
+          "added": 1798852007000,
+          "file": {
+            "name": "/io.github.nivaca.quietcalc_12.apk",
+            "sha256": "af1a1d8dfc72c81cb2b3309dd216a0e06f4e0fe88e31085228bd35783154871c",
+            "size": 244976
+          },
+          "manifest": {
+            "versionName": "1.11",
+            "versionCode": 12,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "776deb7c39fd1592a8c857c03e5a286dc8a3295f9022164f5a6d0669321936f7"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.USE_BIOMETRIC"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The documentation was revised, in English and in Spanish: plainer wording, no contractions, and curly quotes in the Spanish.\n",
+            "es-ES": "• La documentación, revisada en español y en inglés, con comillas “ ” en español.\n"
+          }
+        },
+        "a812a6cad171b58368c67e6088089061dffbf5c585a5bab9d3b39744a2bd97fe": {
+          "added": 1798675080000,
+          "file": {
+            "name": "/io.github.nivaca.quietcalc_11.apk",
+            "sha256": "a812a6cad171b58368c67e6088089061dffbf5c585a5bab9d3b39744a2bd97fe",
+            "size": 244976
+          },
+          "manifest": {
+            "versionName": "1.10",
+            "versionCode": 11,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "776deb7c39fd1592a8c857c03e5a286dc8a3295f9022164f5a6d0669321936f7"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.USE_BIOMETRIC"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The apps opened from the vault stay open until you want. With a time chosen in \"Lock after…\", the screen going off no longer hides them: only the time does, counted from the last app opened, also while the phone sleeps. \"Only when I close it\" is new, and so is 60 minutes; \"When the screen goes off\" is still the choice at first. If you had chosen some minutes, the apps now stay open with the screen off until they pass.\n",
+            "es-ES": "• Las apps abiertas desde la bóveda siguen abiertas hasta cuando se quiera. Con un tiempo elegido en “Cerrar tras…”, apagar la pantalla ya no las oculta: solo lo hace el tiempo, contado desde la última app que se abrió, también mientras el teléfono duerme. Son nuevos “Solo cuando yo la cierre” y los 60 minutos; “Al apagar la pantalla” sigue siendo lo elegido al principio. Si había elegido unos minutos, ahora las apps siguen abiertas con la pantalla apagada hasta que pasen.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.slowdown": {
+      "metadata": {
+        "added": 1797207408000,
+        "categories": [
+          "Multimedia",
+          "Science & Education"
+        ],
+        "changelog": "https://github.com/nivaca/slowdown-android/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/slowdown-android/issues",
+        "lastUpdated": 1798852193000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/slowdown-android",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.slowdown/en-US/phoneScreenshots/1.png",
+                "sha256": "0ad2e0dc6f820af2098d36d57a864f346329aece5f3a542ab0d8deafca2745ee",
+                "size": 171372
+              },
+              {
+                "name": "/io.github.nivaca.slowdown/en-US/phoneScreenshots/2.png",
+                "sha256": "29ee7a9250f1e27793ca5973fd4e93f4331d0fb02000d5e70a29c506a461bdde",
+                "size": 160211
+              },
+              {
+                "name": "/io.github.nivaca.slowdown/en-US/phoneScreenshots/3.png",
+                "sha256": "e7a50c6cef9d70e0325a0510cbdee4d6601e6a2e1296164b9c73d65cb883bb55",
+                "size": 184476
+              },
+              {
+                "name": "/io.github.nivaca.slowdown/en-US/phoneScreenshots/4.png",
+                "sha256": "03cba092241494ad0f47e8f0b3da5abd7255e43b2912d89f3dd8e6a876ab051c",
+                "size": 241304
+              }
+            ],
+            "es-ES": [
+              {
+                "name": "/io.github.nivaca.slowdown/es-ES/phoneScreenshots/1.png",
+                "sha256": "8a6a7400713f28e451d4e419558ee15a69cd046603250cdf55c8d192f2d35c37",
+                "size": 178967
+              },
+              {
+                "name": "/io.github.nivaca.slowdown/es-ES/phoneScreenshots/2.png",
+                "sha256": "ca698d71f67838d2a4810a8576d474b2fb0d3a99ddead4740ab2c75a9e5de9a8",
+                "size": 166945
+              },
+              {
+                "name": "/io.github.nivaca.slowdown/es-ES/phoneScreenshots/3.png",
+                "sha256": "f598f78e04e338df210e04b8abda8395fc00662e2bcb328914e6f9628d7d0a7c",
+                "size": 191725
+              },
+              {
+                "name": "/io.github.nivaca.slowdown/es-ES/phoneScreenshots/4.png",
+                "sha256": "1eb7843df695304562383c9484c96bd3ffc20c045bf3d719b689c79ef28cec06",
+                "size": 245447
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "Slowdown",
+          "es-ES": "Slowdown"
+        },
+        "summary": {
+          "en-US": "Play music slower or faster without changing its pitch, to learn it by ear",
+          "es-ES": "Toque música más lenta o más rápida sin cambiar su altura, para sacarla de oído"
+        },
+        "description": {
+          "en-US": "<p>Slowdown plays audio slower or faster without changing its pitch. It is made for music: for practising a piece and learning it by ear, hearing a passage again and again at a speed one can follow. It is the Android version of py-slowdown, with the same engine and the same <i>.slx</i> files.</p>\n\n<ul>\n<li>Speed from 0.25× to 3×, changed while it plays, with the pitch kept, by the R3 engine of the Rubber Band Library. At 1× the file plays as it is, sample for sample.</li>\n<li>The pitch up or down in semitones and cents, to tune a recording to an instrument; the formants can be kept.</li>\n<li>Repeats a selection without a gap (hold a finger on the waveform and drag, or A and B), or the whole file; selections can be kept as loops with a name.</li>\n<li>Bookmarks, with names, drawn on the waveform; they can be exported as text.</li>\n<li>The note of a passage, with its cents and its spectrum; its pitch followed note by note, drawn over the waveform; and a reference tone (a note or a chord) that sounds with the recording or alone.</li>\n<li>The audio of a YouTube video from its link: share it from the YouTube app to Slowdown, and yt-dlp, which the app carries, downloads it into Music/Slowdown and opens it.</li>\n<li>The waveform, darker where it has played; a tap goes there, a pinch zooms.</li>\n<li>Knobs for the speed, the pitch and the volume, with a Boost for quiet recordings.</li>\n<li>Reads MP3, FLAC, WAV, AIFF, AAC and Opus by itself, quickly, and Vorbis and the sound of videos with Android's codecs.</li>\n<li>Remembers each file: where it was left, how it was played, its bookmarks and loops, in a <i>.slx</i> file that py-slowdown also reads.</li>\n<li>Works with a keyboard or a foot pedal that sends keys, and with the button of headphones.</li>\n<li>English and Spanish.</li>\n</ul>\n\n<p>No trackers, no ads; it goes online only to download from YouTube. Free software, under the GNU General Public License, version 3 or later. It carries the Rubber Band Library (GPL-2.0-or-later), minimp3 (CC0-1.0), dr_flac and dr_wav (Unlicense or MIT-0), the Kotlin standard library (Apache-2.0), LLVM's libc++ (Apache-2.0 with the LLVM exception), and for YouTube yt-dlp (Unlicense) with Python (PSF-2.0) and QuickJS (MIT), built by youtubedl-android (GPL-3.0); their licences are in the app, under Licences.</p>\n",
+          "es-ES": "<p>Slowdown toca audio más lento o más rápido sin cambiar su altura. Está hecho para la música: para practicar una pieza y aprenderla de oído, oyendo un pasaje una y otra vez a una velocidad que se pueda seguir. Es la versión para Android de py-slowdown, con el mismo motor y los mismos archivos <i>.slx</i>.</p>\n\n<ul>\n<li>Velocidad de 0,25× a 3×, que se cambia mientras suena, sin cambiar la altura, con el motor R3 de la biblioteca Rubber Band. A 1× el archivo suena tal cual, muestra por muestra.</li>\n<li>La altura, más aguda o más grave, en semitonos y cents, para afinar una grabación con un instrumento; los formantes se pueden conservar.</li>\n<li>Repite una selección sin hueco (mantenga un dedo sobre la onda y arrástrelo, o A y B), o el archivo entero; las selecciones se pueden guardar como bucles con un nombre.</li>\n<li>Marcadores, con nombre, dibujados sobre la onda; se pueden exportar como texto.</li>\n<li>La nota de un pasaje, con sus cents y su espectro; su altura seguida nota a nota, dibujada sobre la onda; y un tono de referencia (una nota o un acorde) que suena con la grabación o solo.</li>\n<li>El audio de un video de YouTube desde su enlace: compártalo desde la app de YouTube con Slowdown, y yt-dlp, que la aplicación lleva, lo descarga en Music/Slowdown y lo abre.</li>\n<li>La onda, más oscura donde ya sonó; un toque lleva allí, pellizcar acerca.</li>\n<li>Perillas para la velocidad, la altura y el volumen, con un Refuerzo para las grabaciones bajas.</li>\n<li>Lee por sí misma, y deprisa, MP3, FLAC, WAV, AIFF, AAC y Opus, y Vorbis y el sonido de los videos con los códecs de Android.</li>\n<li>Recuerda cada archivo: dónde se dejó, cómo se tocó, sus marcadores y bucles, en un archivo <i>.slx</i> que py-slowdown también lee.</li>\n<li>Funciona con un teclado o un pedal que mande teclas, y con el botón de los auriculares.</li>\n<li>En inglés y en español.</li>\n</ul>\n\n<p>Sin rastreadores, sin publicidad; solo se conecta a internet para descargar de YouTube. Software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior. Lleva la biblioteca Rubber Band (GPL-2.0-or-later), minimp3 (CC0-1.0), dr_flac y dr_wav (Unlicense o MIT-0), la biblioteca estándar de Kotlin (Apache-2.0), la libc++ de LLVM (Apache-2.0 con la excepción de LLVM) y, para YouTube, yt-dlp (Unlicense) con Python (PSF-2.0) y QuickJS (MIT), compilados por youtubedl-android (GPL-3.0); sus licencias están en la aplicación, en Licencias.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.slowdown/en-US/icon_IuMUqEQexGOUWFn0hiTTWDwrmvHmAmZ0GLy-na6X3lA=.png",
+            "sha256": "22e314a8441ec463945859f48624d3583c2b9af1e602667418bcbe9dae97de50",
+            "size": 14737
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.slowdown/es-ES/icon_IuMUqEQexGOUWFn0hiTTWDwrmvHmAmZ0GLy-na6X3lA=.png",
+            "sha256": "22e314a8441ec463945859f48624d3583c2b9af1e602667418bcbe9dae97de50",
+            "size": 14737
+          }
+        },
+        "preferredSigner": "59f28011299559e2bc46ed38931327db41bad0b8c75a948689193c704e4e25c1"
+      },
+      "versions": {
+        "cd3565e722c3c90b3b18d528677caa8d180d5e54fc72af36fc194f5af8950e07": {
+          "added": 1798852193000,
+          "file": {
+            "name": "/io.github.nivaca.slowdown_16.apk",
+            "sha256": "cd3565e722c3c90b3b18d528677caa8d180d5e54fc72af36fc194f5af8950e07",
+            "size": 18734537
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "2.4",
+            "versionCode": 16,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "59f28011299559e2bc46ed38931327db41bad0b8c75a948689193c704e4e25c1"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• tools/zenodo.py collects the deposit in build/zenodo/, no longer in dist/, which keeps only the release; upload --resume finishes a draft whose upload was cut, and sends only the files that are missing.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• tools/zenodo.py reúne el depósito en build/zenodo/ y ya no en dist/, donde queda solo la versión; upload --resume termina un borrador cuya subida se cortó y sube solo los archivos que faltan.\n• La documentación, revisada en español y en inglés, con comillas “ ” en español.\n"
+          }
+        },
+        "3005a78ad1a81e333b6afd5df20a73e2657a4a91bf54b566cb80cda52c59f2d6": {
+          "added": 1797207408000,
+          "file": {
+            "name": "/io.github.nivaca.slowdown_15.apk",
+            "sha256": "3005a78ad1a81e333b6afd5df20a73e2657a4a91bf54b566cb80cda52c59f2d6",
+            "size": 18734541
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "2.3",
+            "versionCode": 15,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "59f28011299559e2bc46ed38931327db41bad0b8c75a948689193c704e4e25c1"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Equalizer > Presets > Rename a preset, as in py-slowdown: one of your own presets under a new name, with the old one proposed. If another of your presets has that name already, it asks before replacing it. The presets of py-slowdown keep their names.\n",
+            "es-ES": "• Ecualizador > Ajustes > Cambiar el nombre de un ajuste, como en py-slowdown: uno de los ajustes propios con un nombre nuevo, con el viejo propuesto. Si ya hay otro ajuste propio con ese nombre, pregunta antes de reemplazarlo. Los ajustes de py-slowdown conservan sus nombres.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.soundsource": {
+      "metadata": {
+        "added": 1798500542000,
+        "categories": [
+          "Multimedia"
+        ],
+        "changelog": "https://github.com/nivaca/soundsource/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/soundsource/issues",
+        "lastUpdated": 1798500542000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/soundsource",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.soundsource/en-US/phoneScreenshots/1.png",
+                "sha256": "8ea334e7fb7ac37d4a81de4877c895ced73ed468a85fdfbfff5a510d1799929c",
+                "size": 124506
+              },
+              {
+                "name": "/io.github.nivaca.soundsource/en-US/phoneScreenshots/2.png",
+                "sha256": "746aec2251d14079dcb7fe718153402e0cb1f7f2912e1cb87c51d61135b45945",
+                "size": 122941
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "soundsource",
+          "es-ES": "soundsource"
+        },
+        "summary": {
+          "en-US": "WhatsApp calls with the phone's microphone and the sound in Bluetooth earbuds",
+          "es-ES": "Llamadas de WhatsApp con el micrófono del teléfono y audífonos Bluetooth"
+        },
+        "description": {
+          "en-US": "<p>soundsource chooses the microphone and the output of WhatsApp calls separately. The usual case: you hear the call in your Bluetooth earbuds, and the phone's own microphone takes your voice, because the one in the earbuds is poor or does not work. Android offers no setting for this.</p>\n\n<ul>\n<li>The input: the phone's microphone, or a wired or USB one.</li>\n<li>The output: your Bluetooth earbuds, through their media link.</li>\n<li>It can turn on by itself when the earbuds connect, and turns off when they leave.</li>\n<li>A button in Quick Settings, and a notification while it is on.</li>\n<li>It changes only the calls of WhatsApp, and puts everything back when it is turned off.</li>\n<li>In English and Spanish, light and dark.</li>\n</ul>\n\n<p><b>It needs Shizuku</b>, a free app that lends it the permissions of adb shell, without root. Shizuku has to be started again after each restart of the phone.</p>\n\n<p>While it is on, normal phone calls do not go through the earbuds. It was tried on a Pixel 7a with Android 17 and one pair of earbuds; it uses internal functions of Android, so on other phones, or after an update, it may not work.</p>\n\n<p>It records nothing and does not use the internet. It is free software, under the GNU General Public License, version 3 or later.</p>\n",
+          "es-ES": "<p>soundsource elige por separado el micrófono y la salida de las llamadas de WhatsApp. El caso típico: la llamada se oye en los audífonos Bluetooth y la voz la toma el micrófono del teléfono, porque el de los audífonos es malo o no funciona. Android no tiene un ajuste para eso.</p>\n\n<ul>\n<li>La entrada: el micrófono del teléfono, o uno con cable o USB.</li>\n<li>La salida: los audífonos Bluetooth, por su enlace de música.</li>\n<li>Puede encenderse sola al conectar los audífonos, y se apaga cuando se van.</li>\n<li>Un botón en los ajustes rápidos y una notificación mientras está encendida.</li>\n<li>Cambia solo las llamadas de WhatsApp, y al apagarla lo deja todo como estaba.</li>\n<li>En inglés y en español, clara y oscura.</li>\n</ul>\n\n<p><b>Necesita Shizuku</b>, una app libre que le presta los permisos de adb shell, sin root. Shizuku hay que iniciarlo de nuevo cada vez que se reinicia el teléfono.</p>\n\n<p>Mientras está encendida, las llamadas normales no pasan por los audífonos. Se probó en un Pixel 7a con Android 17 y unos solos audífonos; usa funciones internas de Android, así que en otros teléfonos, o tras una actualización, puede no funcionar.</p>\n\n<p>No graba nada ni usa internet. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.soundsource/en-US/icon_zidAXaovOMJgefFimStsKXQGbwD0MK6e18YyhCt-yNg=.png",
+            "sha256": "ce27405daa2f38c26079f162992b6c2974066f00f430ae9ed7c632842b7ec8d8",
+            "size": 15756
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.soundsource/es-ES/icon_zidAXaovOMJgefFimStsKXQGbwD0MK6e18YyhCt-yNg=.png",
+            "sha256": "ce27405daa2f38c26079f162992b6c2974066f00f430ae9ed7c632842b7ec8d8",
+            "size": 15756
+          }
+        },
+        "preferredSigner": "cd0968e55ac68d164f61c5e26605e42d1ef9984fd1f7102cca6a318c978a0c2f"
+      },
+      "versions": {
+        "c2aeda4dbef0ae149b6911739e1d2895866356ecfc23aa08e0a5ac6bdd210439": {
+          "added": 1798500542000,
+          "file": {
+            "name": "/io.github.nivaca.soundsource_2.apk",
+            "sha256": "c2aeda4dbef0ae149b6911739e1d2895866356ecfc23aa08e0a5ac6bdd210439",
+            "size": 106034
+          },
+          "manifest": {
+            "versionName": "0.2",
+            "versionCode": 2,
+            "usesSdk": {
+              "minSdkVersion": 36,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "cd0968e55ac68d164f61c5e26605e42d1ef9984fd1f7102cca6a318c978a0c2f"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• It can turn on by itself when the chosen earbuds connect, with the switch “Turn on when these earbuds connect” (off at first). If it cannot, because Shizuku is not running for example, a notification says so.\n• The notification goes away when the app turns off because the earbuds disconnected; before, it stayed until the app was opened.\n• The microphone is given back even if the privileged process had died.\n",
+            "es-ES": "• Puede encenderse sola al conectar los audífonos elegidos, con el interruptor “Encender al conectar estos audífonos” (apagado al principio). Si no puede, por ejemplo porque Shizuku no está en marcha, lo avisa una notificación.\n• La notificación se quita cuando la app se apaga porque los audífonos se desconectaron; antes se quedaba hasta abrir la app.\n• El micrófono se devuelve aunque el proceso con privilegios haya muerto.\n"
+          }
+        }
+      }
+    },
+    "io.github.nivaca.wk": {
+      "metadata": {
+        "added": 1798423855000,
+        "categories": [
+          "Reading",
+          "Translation & Dictionary"
+        ],
+        "changelog": "https://github.com/nivaca/wk-android/blob/HEAD/CHANGELOG.md",
+        "issueTracker": "https://github.com/nivaca/wk-android/issues",
+        "lastUpdated": 1798852345000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/nivaca/wk-android",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.nivaca.wk/en-US/phoneScreenshots/1.png",
+                "sha256": "a9b0d4301bcb1c0033c62226940811a41349c46d451b85ad6cc879bac4b093ed",
+                "size": 1586671
+              },
+              {
+                "name": "/io.github.nivaca.wk/en-US/phoneScreenshots/2.png",
+                "sha256": "ee175659c783bea241c0a1c123c00d1f8483778086ccc0b4b6b949ac7eb1c581",
+                "size": 140276
+              },
+              {
+                "name": "/io.github.nivaca.wk/en-US/phoneScreenshots/3.png",
+                "sha256": "c6ece26f15005dd7e03806999ff547c66fd0ab5aa03a8f9865030581a268fa49",
+                "size": 266365
+              },
+              {
+                "name": "/io.github.nivaca.wk/en-US/phoneScreenshots/4.png",
+                "sha256": "f10acc80e5cbddb68283e6b97cb0923ff90ef49b51273e2c0caf7e37bf692fc4",
+                "size": 270944
+              }
+            ]
+          }
+        },
+        "authorEmail": "nicolasvaughan@proton.me",
+        "authorName": "Nicolas Vaughan",
+        "name": {
+          "en-US": "Wiktionary Reader",
+          "es-ES": "Wiktionary Reader"
+        },
+        "summary": {
+          "en-US": "Read the English Wiktionary: whole entries, tables, any language",
+          "es-ES": "Lea el Wiktionary en inglés: entradas completas, tablas, cualquier lengua"
+        },
+        "description": {
+          "en-US": "<p>Wiktionary Reader is a small app for reading the English Wiktionary. Type a word, in any language, and it shows the whole entry: etymology, pronunciation, definitions with their quotations, inflection tables, derived terms, translations and the rest.</p>\n\n<ul>\n<li>Suggestions from Wiktionary as you type, and your recent words.</li>\n<li>A bar at the bottom with Back, Forward, Home, Contents (the languages and sections of the page) and Find in page.</li>\n<li>Quotations and inflection tables can be switched off from the menu; select any text in an entry to look it up.</li>\n<li>A bar with the languages of the page. Give the ones you want first (codes or names: <i>la, es, Ancient Greek</i>), and hide the others if you like.</li>\n<li>Section titles open and close when you touch them; wide tables scroll sideways in their own box.</li>\n<li>Links to other entries open in the app, at the right language; Back returns to the previous word, where you left it.</li>\n<li>Light and dark mode, with Wiktionary's own colours for the inflection tables.</li>\n<li>From any app: select a word and choose <i>Look up in Wiktionary</i>, or share a text with the app.</li>\n<li>Pages are kept for a week, so a word seen again opens at once.</li>\n</ul>\n\n<p>The app uses only the Android framework, with no trackers and no other libraries. The content of the entries comes from Wiktionary and its contributors, under the CC BY-SA 4.0 licence.</p>\n\n<p><b>Not an official app.</b> The author has no association whatsoever with Wiktionary, Wikipedia or the Wikimedia Foundation, which runs them. This app is not made, approved or endorsed by any of them. Wiktionary and Wikipedia are trademarks of the Wikimedia Foundation.</p>\n",
+          "es-ES": "<p>Wiktionary Reader es una pequeña app para leer el Wiktionary en inglés. Se escribe una palabra, de cualquier lengua, y muestra la entrada entera: etimología, pronunciación, definiciones con sus citas, tablas de flexión, términos derivados, traducciones y lo demás.</p>\n\n<ul>\n<li>Sugerencias del Wiktionary mientras se escribe, y las palabras recientes.</li>\n<li>Una barra abajo con Atrás, Adelante, Inicio, Índice (las lenguas y secciones de la página) y Buscar en la página.</li>\n<li>Las citas y las tablas de flexión se apagan desde el menú; cualquier texto seleccionado en una entrada se puede buscar.</li>\n<li>Una barra con las lenguas de la página. Se indican las que se quieren primero (códigos o nombres en inglés: <i>la, es, Ancient Greek</i>) y, si se quiere, se ocultan las demás.</li>\n<li>Los títulos de las secciones se abren y se cierran al tocarlos; las tablas anchas se desplazan de lado dentro de su caja.</li>\n<li>Los enlaces a otras entradas se abren en la app, en la lengua indicada; Atrás vuelve a la palabra anterior, al punto donde se la dejó.</li>\n<li>Modo claro y oscuro, con los colores del propio Wiktionary para las tablas de flexión.</li>\n<li>Desde cualquier app: se selecciona una palabra y se elige <i>Buscar en Wiktionary</i>, o se comparte un texto con la app.</li>\n<li>Las páginas se guardan una semana, así que una palabra ya vista se abre al instante.</li>\n</ul>\n\n<p>La app usa solo el framework de Android, sin rastreadores ni otras bibliotecas. El contenido de las entradas viene del Wiktionary y de sus colaboradores, bajo la licencia CC BY-SA 4.0.</p>\n\n<p><b>No es una app oficial.</b> El autor no tiene relación alguna con Wiktionary, Wikipedia ni la Fundación Wikimedia, que los mantiene. Esta app no está hecha, aprobada ni respaldada por ninguno de ellos. Wiktionary y Wikipedia son marcas registradas de la Fundación Wikimedia.</p>\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.nivaca.wk/en-US/icon_SjxNEXAR8Ty0diFQM65gow5T0STX-q6pJjEedrl2008=.png",
+            "sha256": "4a3c4d117011f13cb476215033ae60a30e53d124d7faaea926311e76b976d34f",
+            "size": 20271
+          },
+          "es-ES": {
+            "name": "/io.github.nivaca.wk/es-ES/icon_SjxNEXAR8Ty0diFQM65gow5T0STX-q6pJjEedrl2008=.png",
+            "sha256": "4a3c4d117011f13cb476215033ae60a30e53d124d7faaea926311e76b976d34f",
+            "size": 20271
+          }
+        },
+        "preferredSigner": "4f4bd72456f162f72aeec33a29d7a8487b8622eb81490dc54629ac3588661c51"
+      },
+      "versions": {
+        "f84c3421d5dc95e8b32156460affea74dfde75aef1493026e07aa7856bb1396b": {
+          "added": 1798852345000,
+          "file": {
+            "name": "/io.github.nivaca.wk_8.apk",
+            "sha256": "f84c3421d5dc95e8b32156460affea74dfde75aef1493026e07aa7856bb1396b",
+            "size": 113063
+          },
+          "manifest": {
+            "versionName": "1.7",
+            "versionCode": 8,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "4f4bd72456f162f72aeec33a29d7a8487b8622eb81490dc54629ac3588661c51"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.\n• The READMEs give the DOI of the app on Zenodo, 10.5281/zenodo.24737757, which always leads to the newest version.\n",
+            "es-ES": "• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.\n• Los README dan el DOI de la app en Zenodo, 10.5281/zenodo.24737757, que lleva siempre a la versión más nueva.\n"
+          }
+        },
+        "80d54beff34c272df880c07a0e0e4741626bdbdbf23faed8cd767a3e319d5043": {
+          "added": 1798423855000,
+          "file": {
+            "name": "/io.github.nivaca.wk_7.apk",
+            "sha256": "80d54beff34c272df880c07a0e0e4741626bdbdbf23faed8cd767a3e319d5043",
+            "size": 113063
+          },
+          "manifest": {
+            "versionName": "1.6",
+            "versionCode": 7,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "4f4bd72456f162f72aeec33a29d7a8487b8622eb81490dc54629ac3588661c51"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• A Home button in the bar at the bottom, between Forward and Contents: it returns to the first page, with the search box empty and the recent words. Back returns to the word that was open.\n• The progress bar no longer stays on when another word, already saved, is opened before a download ends.\n• The Spanish texts of the app use “ ” as quotation marks.\n",
+            "es-ES": "• Un botón de inicio en la barra de abajo, entre Adelante e Índice: vuelve a la primera página, con la casilla de búsqueda vacía y las palabras recientes. Atrás regresa a la palabra que estaba abierta.\n• La barra de progreso ya no se queda encendida cuando se abre otra palabra, ya guardada, antes de que termine una descarga.\n• Los textos de la app en español llevan comillas “ ”.\n"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger, py-scanner and soundsource</title>
+<link rel="icon" href="repo/icons/repo-icon.png">
+<style>
+  :root { --text: #222; --bg: #fafaf7; --muted: #666; --link: #1f4e79; --box: #eeece6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #ddd; --bg: #1e1e1e; --muted: #aaa; --link: #8cb4ff; --box: #2a2a2a; }
+  }
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 42em; margin: 2em auto;
+         padding: 0 16px; color: var(--text); background: var(--bg); }
+  a { color: var(--link); }
+  h1 { display: flex; align-items: center; gap: .5em; font-size: 1.6em; }
+  h1 img { width: 2em; height: 2em; }
+  code { word-break: break-all; background: var(--box); padding: .1em .3em; border-radius: 4px; }
+  .add { display: inline-block; margin: .5em 0; padding: .5em 1em; border-radius: 6px;
+          background: var(--link); color: var(--bg); text-decoration: none; font-weight: 600; }
+  .qr { float: right; margin: 0 0 1em 1em; width: 160px; height: 160px; background: #fff; padding: 6px; }
+  .lang { color: var(--muted); }
+  hr { border: 0; border-top: 1px solid var(--box); margin: 2em 0; clear: both; }
+  @media (max-width: 600px) { .qr { display: none; } }   /* (on the phone, the button) */
+</style>
+</head>
+<body>
+<h1><img src="repo/icons/repo-icon.png" alt="">py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger, py-scanner and soundsource</h1>
+<p>The Android apps of Nicolas Vaughan: py-words, a Latin dictionary with inflectional morphology that works without the Internet; Wiktionary Reader, for reading the English Wiktionary; Slowdown, which plays music slower or faster without changing its pitch; py-tuner, an accurate tuner for guitar, bass, double bass and violin; py-metronome, a metronome with accents, subdivisions and tap tempo; quietcalc, a calculator that keeps chosen apps hidden until its PIN is typed; py-record, which records music from the microphone with no effects; py-tagger, which edits the tags of music files without touching their sound; py-scanner, which scans documents into PDFs with their text recognised; and soundsource, which plays WhatsApp calls in Bluetooth earbuds with the phone&#x27;s own microphone.</p>
+
+<img class="qr" src="repo/index.png" alt="QR code of the repository, with its fingerprint">
+<h2>Adding the repository</h2>
+<p>On the phone, with <a href="https://f-droid.org">F-Droid</a> (or Droid-ify, Neo Store)
+installed, touch this button:</p>
+<p><a class="add" href="fdroidrepos://nicolasvaughan.org/fdroid/repo?fingerprint=E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46">Add to F-Droid</a></p>
+<p>Or, on a computer, scan the code with the phone. Or add it by hand: in F-Droid, open
+<em>Settings</em> → <em>Repositories</em>, touch <em>+</em>, and give the address</p>
+<p><code>https://nicolasvaughan.org/fdroid/repo</code></p>
+<p>F-Droid then shows the fingerprint of the repository's key; check that it is</p>
+<p><code>E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46</code></p>
+<p>The apps then appear in F-Droid, and each new version arrives as an update. The APKs are
+the same signed ones as in the releases of each app on GitHub, so an app
+installed from there, or with Obtainium, is updated from here too, and the other way round.</p>
+
+<h2>The apps</h2>
+<ul>
+<li><a href="https://github.com/nivaca/py-words-android">py-words</a>: a Latin dictionary
+with inflectional morphology (Latin–English–Latin and Latin–Spanish–Latin), which works
+without the Internet. Android 10 or newer, on a 64-bit ARM device.</li>
+<li><a href="https://github.com/nivaca/wk-android">Wiktionary Reader</a>: the English
+Wiktionary, adapted to the phone. Android 10 or newer. Not an official app of Wiktionary
+or the Wikimedia Foundation.</li>
+<li><a href="https://github.com/nivaca/slowdown-android">Slowdown</a>: plays music slower
+or faster without changing its pitch, for learning it by ear; the Android version of
+py-slowdown. Android 12 or newer, on a 64-bit ARM device.</li>
+<li><a href="https://github.com/nivaca/py-tuner-android">py-tuner</a>: an accurate tuner for
+guitar, bass, double bass and violin, with a real strobe; the Android version of py-tuner.
+Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/py-metronome-android">py-metronome</a>: a metronome
+with accents, subdivisions, tap tempo and an animated pendulum; the Android version of
+py-metronome. Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/quietcalc-android">quietcalc</a>: a working
+calculator that keeps chosen apps hidden in their place, with their data, until its PIN is
+typed. Android 12 or newer; it must be made device owner once, with adb (see its README).</li>
+<li><a href="https://github.com/nivaca/py-record">py-record</a>: records music from the
+phone's microphone, or from one plugged in, in WAV or lossless FLAC, with no effects, no
+automatic gain and no compression. Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/py-tagger">py-tagger</a>: edits the tags of MP3, M4A,
+FLAC, Ogg Vorbis and Opus files, one or many at once, covers too, and checks after each save
+that the sound was not touched. Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/py-scanner">py-scanner</a>: scans documents with the
+camera: finds the page, straightens and cleans it, recognises its text in English, Spanish or
+any of 124 other languages, and makes a PDF; it uses the Internet only to download those
+languages. Android 10 or newer.</li>
+<li><a href="https://github.com/nivaca/soundsource">soundsource</a>: plays WhatsApp calls in
+Bluetooth earbuds while the phone's own microphone takes the voice. Android 16 or newer; it
+needs Shizuku, and was tried on a Pixel 7a only.</li>
+</ul>
+
+<hr>
+<div lang="es">
+<h2>Añadir el repositorio <span class="lang">(en español)</span></h2>
+<p>En el teléfono, con F-Droid (o Droid-ify, Neo Store) instalado, toque el botón
+<a href="fdroidrepos://nicolasvaughan.org/fdroid/repo?fingerprint=E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46">Add to F-Droid</a>; en un computador, escanee el código con el teléfono. O
+añádalo a mano: en F-Droid, abra <em>Ajustes</em> → <em>Repositorios</em>, toque <em>+</em> y
+dé la dirección <code>https://nicolasvaughan.org/fdroid/repo</code>; luego compruebe que la huella de la clave sea
+<code>E930B855E234BD2DE4F083D454DA0195549005D91A89309F9A3E5510D71E2E46</code>. Las apps aparecen entonces en F-Droid, y cada versión nueva
+llega como actualización. Los APK son los mismos firmados de las versiones publicadas de
+cada app en GitHub, así que una app instalada desde allí, o con Obtainium, se
+actualiza también desde aquí, y al revés.</p>
+</div>
+
+<hr>
+<p class="lang">By Nicolas Vaughan (<a href="mailto:nicolasvaughan@proton.me">nicolasvaughan@proton.me</a>).
+The apps and this repository are free software, under the GNU General Public License,
+version 3 or later; the source of the repository is
+<a href="https://github.com/nivaca/fdroid">nivaca/fdroid</a> on GitHub.</p>
+</body>
+</html>

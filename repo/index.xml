@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fdroid>
+	<repo icon="repo-icon.png" name="py-words, Wiktionary Reader, Slowdown, py-tuner, py-metronome, quietcalc, py-record, py-tagger, py-scanner and soundsource" pubkey="308204f6308202dea003020102020900eb33c3111d7701ee300d06092a864886f70d01010b050030283110300e060355040b1307462d44726f6964311430120603550403130b6e69766163612d7265706f3020170d3236313132343134353734305a180f32303534303431313134353734305a30283110300e060355040b1307462d44726f6964311430120603550403130b6e69766163612d7265706f30820222300d06092a864886f70d01010105000382020f003082020a0282020100c02d29d9fe259eb6e6549b4f59d777b1cc4dd43973aa0e6a6273d4b5e38250a90f5bb5a1f4ab472bb9397dce74e594fc450c29d51f8382e14fd4b7148a1a5b2f11c0f6878cef96a2f68b5fc74862fbb267ef9c7268499a7103aac9081a767dfaa259f3136ab90ed11182d45683eeb830ebc136bdd2b870e88adb73ba938513c24d115f20bdb7aa2d48da58d2ce8d20a8b3ea7b3ab53724e664f3f43d9d204018266d20fea695a24aeb9ef78176994a4baa833ff79e1d2dcf6cd0192fbfda688c9b2f5b7be1399a249d7f7efe4ecdec68382c2c47fe45e2f53e18c4bb98292c0b101ceb407af4c392d92df11103575b2ef82d1fc6d7a9c87f4100a7523137d2de3a4b80f3211a36d0257bbe161cd7f7a5e700b1e90693c87f13dc840c6a3f0145cbf3b481f2bc4a4836c1a2ebc9b652c651bb90234d92654a1fe66e63acca5bac26fbf60543d9f6bc8161228667ab398bc81e0d734828ac3c935cec517698bc93f903a07f34221f14d8534918e1dff6652ad76ea0f5b42715956f878ecfae6f217d499269c774e4f974a99c09ffa6a1a700033d1ed7f9b11aa1b657496e7be697a4c43a6fa6e3df085a699d12a12f00836aa240829e43b11fe301013b28364d3624ccd6f3806da968604ec9715634f27d860b6033d90e2481da8a66e6752ddd1593f0c249dd1866be3f4b1ed125d2903331dd4988c7d0683681b37cda2467eea90203010001a321301f301d0603551d0e04160414ec99356e81d0bd6d6294d02515e5d52e837a21a1300d06092a864886f70d01010b050003820201001ae8120fdc291b46206ed9ed61a7c1e0e8c2cd435cd3cfa77263ccd69457118165e21b726e58cf803b1ecbba819ccbab81fb7c9fa3c960dcb0222b6f9b52a5b1f51f5a2fcc1b4f0a2070dc4d24feb9f07bbdfd0013ac0efb3371b9dfb3737fe565a94ffe526df3c817e746e5a3bb30990d0430166b3a83d47d1c9c5d67349621a3ee39409c158e70fb9962d1f42678722d62a61992d899c86fc41990f0a09571cb22de497140d08ed8fc7390f57e276d9e7b6b3f23430be30d0a887b5176f213c64b4f8236c33f03a41a8b45c7fd40abc9643404074b81917f694e07f00f31726f60d3c9b5f0603baec1513cf335ec1a4c812838a4ad60db5900dd4560f3d0025cba9114d336836c86685b82d2683b9a269d576bfe5ad8ba5dede204d825fa4387328668e346dbcde52d0aa4af61b99511743507af5b284536181770ef0b36fe1808f313490fada5e7d5573d4dd53aae8ef06c68611a3d98a8c28409a504d7a38c492db34351121e9b22efcf186a4dce9e05f107eebd4afd1fa36a4d1896f52109f7be7f863ce5ba45fda4cf1f2cd0976d6eacabae8380a118a9d4c8a143084eec4070a4767bd09cf0f50af05fd676bccef92314709fbab1caefbf6e9359d0b468a18eb416e2b1a52a94c077f1485d417005f62e24ea988eb42ab13bef8858529b7a35e5324e0f914672d0c6880797da7ab305351f9e7322545d207a581e9347" timestamp="1798853161" url="https://nicolasvaughan.org/fdroid/repo" version="20002">
+		<description>The Android apps of Nicolas Vaughan: py-words, a Latin dictionary with inflectional morphology that works without the Internet; Wiktionary Reader, for reading the English Wiktionary; Slowdown, which plays music slower or faster without changing its pitch; py-tuner, an accurate tuner for guitar, bass, double bass and violin; py-metronome, a metronome with accents, subdivisions and tap tempo; quietcalc, a calculator that keeps chosen apps hidden until its PIN is typed; py-record, which records music from the microphone with no effects; py-tagger, which edits the tags of music files without touching their sound; py-scanner, which scans documents into PDFs with their text recognised; and soundsource, which plays WhatsApp calls in Bluetooth earbuds with the phone's own microphone. The APKs are the signed ones of each release on GitHub.</description>
+	</repo>
+	<application id="io.github.nivaca.pymetronome">
+		<id>io.github.nivaca.pymetronome</id>
+		<added>2026-12-02</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>py-metronome</name>
+		<summary>A metronome with accents, subdivisions, tap tempo and an animated pendulum</summary>
+		<desc>&lt;p&gt;py-metronome is a metronome with accents, subdivisions and tap tempo. It is the Android version of py-metronome for the desktop, with the same clicks: each one is placed at its exact sample in the sound that goes to the speaker, so the tempo does not drift at any speed, and the drawings show the beat that is heard at that moment, also through Bluetooth headphones.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;The tempo from 20 to 300 BPM, with its Italian marking; − and + by 1 (held, by 10), a bar, or the number typed in.&lt;/li&gt;
+&lt;li&gt;Tap tempo: the median of the last taps, so that one uneven tap does not move it.&lt;/li&gt;
+&lt;li&gt;From 1 to 16 beats in a bar, the first one accented or not, and the beat in eighths, triplets or sixteenths.&lt;/li&gt;
+&lt;li&gt;Seven sounds: wood, woodblock, cowbell, claves, hi-hat, beep and click.&lt;/li&gt;
+&lt;li&gt;The volume, and a boost of ×1.2 to ×3 for a noisy room.&lt;/li&gt;
+&lt;li&gt;The beats of the bar lit in turn, and an animation: the pendulum of a mechanical metronome, a bouncing ball, a sweep, the bar's progress, a flash, or a conductor's pattern.&lt;/li&gt;
+&lt;li&gt;It plays on with the screen off or the app left, with a notification to stop it.&lt;/li&gt;
+&lt;li&gt;A faint noise that keeps Bluetooth headphones awake between the clicks.&lt;/li&gt;
+&lt;li&gt;The keys of the desktop with a keyboard: Space, the arrows, Page Up and Page Down, T, P, V and D.&lt;/li&gt;
+&lt;li&gt;The settings of py-metronome, copied to it and imported from it.&lt;/li&gt;
+&lt;li&gt;In English and Spanish; portrait and landscape, light and dark.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;The only permission it asks for is to show that notification, and it does not use the internet. It is free software, under the GNU General Public License, version 3 or later.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Multimedia,Science &amp; Education</categories>
+		<category>Multimedia</category>
+		<web></web>
+		<source>https://github.com/nivaca/py-metronome-android</source>
+		<tracker>https://github.com/nivaca/py-metronome-android/issues</tracker>
+		<changelog>https://github.com/nivaca/py-metronome-android/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>1.4</marketversion>
+		<marketvercode>5</marketvercode>
+		<package>
+			<version>1.4</version>
+			<versioncode>5</versioncode>
+			<apkname>io.github.nivaca.pymetronome_5.apk</apkname>
+			<hash type="sha256">b15634a8d3488f80db8c83f861f5a7f7163ef1db6ea3f308457fb77e3a544cb2</hash>
+			<size>139322</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>c1137d729dd0d30e91d62017cd4c9f05</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,POST_NOTIFICATIONS,WAKE_LOCK</permissions>
+		</package>
+		<package>
+			<version>1.3</version>
+			<versioncode>4</versioncode>
+			<apkname>io.github.nivaca.pymetronome_4.apk</apkname>
+			<hash type="sha256">a2a2fab65f12c39f6d91d1574567a1e165bc47d7c74a5e3718f9f062bdcb5b99</hash>
+			<size>139322</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-02</added>
+			<sig>c1137d729dd0d30e91d62017cd4c9f05</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,POST_NOTIFICATIONS,WAKE_LOCK</permissions>
+		</package>
+	</application>
+	<application id="io.github.nivaca.pyrecord">
+		<id>io.github.nivaca.pyrecord</id>
+		<added>2026-12-14</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>py-record</name>
+		<summary>Records music from the microphone as it comes: no effects, gain or compression</summary>
+		<desc>&lt;p&gt;py-record records music from the phone's microphone, or from one plugged in, as it comes. Phones are made for calls, and most recording apps take what a call gets: a gain that rides the level, noise suppression, a limiter. py-record asks Android for the unprocessed input, turns off whatever effect the phone may still have put on, and writes the samples to the file without touching them.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;WAV (16-bit, 24-bit or 32-bit float; RF64 past 4 GB) or lossless FLAC (16 or 24 bits), from its own encoder.&lt;/li&gt;
+&lt;li&gt;The phone's microphone, a USB microphone or audio interface, a headset microphone or a line input; only the sample rates and channels the input takes are offered.&lt;/li&gt;
+&lt;li&gt;Five presets, from HQ music to LQ voice, all lossless.&lt;/li&gt;
+&lt;li&gt;No digital gain, no normalising, no limiter, no compression.&lt;/li&gt;
+&lt;li&gt;Level meters in dBFS, with peak hold and a clip warning that stays until it is seen.&lt;/li&gt;
+&lt;li&gt;What Android really does: the input's own format, a sample rate converted, an effect still on, an input silenced by a call.&lt;/li&gt;
+&lt;li&gt;A clear mark while recording or paused; if chosen, stopping asks to hold the button, so a stray touch does not end a take.&lt;/li&gt;
+&lt;li&gt;Pause and resume in the same file; recording with the screen off, with a notification.&lt;/li&gt;
+&lt;li&gt;Files in Music/py-record, named by date and time, mended after a crash.&lt;/li&gt;
+&lt;li&gt;A list of the recordings to play, rename, share and delete them, one or several at a time.&lt;/li&gt;
+&lt;li&gt;In English and Spanish; portrait and landscape, light and dark.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;It asks for the microphone, to show its notification, and to read audio (only to list recordings made before it was installed again). It does not use the internet. It is free software, under the GNU General Public License, version 3 or later.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Multimedia</categories>
+		<category>Multimedia</category>
+		<web></web>
+		<source>https://github.com/nivaca/py-record</source>
+		<tracker>https://github.com/nivaca/py-record/issues</tracker>
+		<changelog>https://github.com/nivaca/py-record/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>1.2</marketversion>
+		<marketvercode>3</marketvercode>
+		<package>
+			<version>1.2</version>
+			<versioncode>3</versioncode>
+			<apkname>io.github.nivaca.pyrecord_3.apk</apkname>
+			<hash type="sha256">b36f0a46ab4fd23301d619251db2011cacec0d2a37365256af1707b73d085580</hash>
+			<size>198670</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>0390cbbd5bedfc289fc010cad0349ff4</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_MICROPHONE,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,READ_MEDIA_AUDIO,RECORD_AUDIO,WAKE_LOCK</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<features>android.hardware.microphone</features>
+		</package>
+		<package>
+			<version>1.1</version>
+			<versioncode>2</versioncode>
+			<apkname>io.github.nivaca.pyrecord_2.apk</apkname>
+			<hash type="sha256">1140a438666093c16a3aebdb6b766a116b9ab6d168f37d7d815b91709142f8c7</hash>
+			<size>198666</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-14</added>
+			<sig>0390cbbd5bedfc289fc010cad0349ff4</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_MICROPHONE,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,READ_MEDIA_AUDIO,RECORD_AUDIO,WAKE_LOCK</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<features>android.hardware.microphone</features>
+		</package>
+	</application>
+	<application id="io.github.nivaca.pyscanner">
+		<id>io.github.nivaca.pyscanner</id>
+		<added>2026-12-12</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>py-scanner</name>
+		<summary>Turns pages into PDF files with the camera, on the phone, without an account</summary>
+		<desc>&lt;p&gt;py-scanner turns paper into PDF files with the phone's camera. It goes the whole way, from the photo to a PDF with searchable text, without an account and without sending anything anywhere.&lt;/p&gt;
+
+&lt;p&gt;What it does:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The outline of the page, live over the camera image; the picture taken by itself when the page is still; several pages in one document; pictures from the gallery.&lt;/li&gt;
+&lt;li&gt;The page found by a small neural network, with OpenCV's classic method when the network is not sure; the corners can be moved by hand.&lt;/li&gt;
+&lt;li&gt;The page straightened with its real proportions, without shadows, in colour, grey, soft grey or black and white, and a mode for whiteboards; or only straightened, in colour or in grey.&lt;/li&gt;
+&lt;li&gt;The text recognised on the phone with Tesseract (English and Spanish included, other languages downloaded when wanted) and put into the PDF, to search and copy it.&lt;/li&gt;
+&lt;li&gt;Pages dragged into their order, selected to delete or move several, sorted by date, or with fronts and backs put together; a deletion can be undone.&lt;/li&gt;
+&lt;li&gt;PDF (A4 or Letter) or images, shared or saved in any folder.&lt;/li&gt;
+&lt;li&gt;In English and Spanish; light and dark.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;No account, no cloud of its own, no limit of pages, no trackers. It uses the internet only to download the data of a language, when asked. It is free software, under the GNU General Public License, version 3 or later.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Office</categories>
+		<category>Office</category>
+		<web></web>
+		<source>https://github.com/nivaca/py-scanner</source>
+		<tracker>https://github.com/nivaca/py-scanner/issues</tracker>
+		<changelog>https://github.com/nivaca/py-scanner/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>1.5</marketversion>
+		<marketvercode>6</marketvercode>
+		<package>
+			<version>1.5</version>
+			<versioncode>6</versioncode>
+			<apkname>io.github.nivaca.pyscanner_6.apk</apkname>
+			<hash type="sha256">6d551f96c15cab0129585030a80dac0fb97976ab2bce3d85d8e5c050b3919159</hash>
+			<size>43076511</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>cbf9310c3f1a22f0d4963852fc3a49f9</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,INTERNET,io.github.nivaca.pyscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a</nativecode>
+		</package>
+		<package>
+			<version>1.4</version>
+			<versioncode>5</versioncode>
+			<apkname>io.github.nivaca.pyscanner_5.apk</apkname>
+			<hash type="sha256">7817d642e9e49e3518f7143e003155f65450de7612431be7c11fb37cb3ff0c91</hash>
+			<size>43076511</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-12</added>
+			<sig>cbf9310c3f1a22f0d4963852fc3a49f9</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,INTERNET,io.github.nivaca.pyscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a</nativecode>
+		</package>
+	</application>
+	<application id="io.github.nivaca.pytagger">
+		<id>io.github.nivaca.pytagger</id>
+		<added>2026-12-10</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>py-tagger</name>
+		<summary>Edits the tags of MP3, M4A, FLAC, Ogg and Opus files, never touching the sound</summary>
+		<desc>&lt;p&gt;py-tagger edits the tags of music files: MP3, M4A (AAC and ALAC), FLAC, Ogg Vorbis and Opus. It reads and writes them with its own code and never rewrites the sound: after each save it reads the file again and checks that the audio is the same, bit for bit, or puts the file back as it was.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;A browser of a folder chosen once, to filter and sort, and &quot;Open with&quot; or &quot;Share&quot; from other apps.&lt;/li&gt;
+&lt;li&gt;Title, artist, album, album artist, date, track and disc with their totals, genre and comment; ten more fields on request; several values in a field.&lt;/li&gt;
+&lt;li&gt;Covers: add one from a JPEG or PNG, embedded as it is; save it as an image; remove it.&lt;/li&gt;
+&lt;li&gt;An advanced view of every raw tag of a file, under the key of its format, to edit, delete or add any; unknown tags are kept.&lt;/li&gt;
+&lt;li&gt;Several files at once, or whole folders with their subfolders: edit their common fields, number their tracks (from 1 in each folder), fill their tags from their file names and folders, rename them from their tags, find and replace text in their fields, fill fields from other fields, take titles from a pasted track list, or paste the tags copied from another file, always with a preview.&lt;/li&gt;
+&lt;li&gt;Folders renamed from the tags of their files, and .m3u playlists.&lt;/li&gt;
+&lt;li&gt;A filter for files with missing tags or without a cover.&lt;/li&gt;
+&lt;li&gt;From one file to the next of the list without leaving the editor.&lt;/li&gt;
+&lt;li&gt;A list of the changes to confirm before saving, and undo of the last save or renaming.&lt;/li&gt;
+&lt;li&gt;ID3v2.3 or 2.4 for MP3, as set; ID3v1 updated where a file has it, never added.&lt;/li&gt;
+&lt;li&gt;In English and Spanish; light and dark.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;It does not use the internet. It asks for &quot;All files access&quot; only if the dates of the files are to be kept, since Android allows an app to set them only with it. It is free software, under the GNU General Public License, version 3 or later.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Multimedia</categories>
+		<category>Multimedia</category>
+		<web></web>
+		<source>https://github.com/nivaca/py-tagger</source>
+		<tracker>https://github.com/nivaca/py-tagger/issues</tracker>
+		<changelog>https://github.com/nivaca/py-tagger/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>1.2</marketversion>
+		<marketvercode>3</marketvercode>
+		<package>
+			<version>1.2</version>
+			<versioncode>3</versioncode>
+			<apkname>io.github.nivaca.pytagger_3.apk</apkname>
+			<hash type="sha256">3023ab3ff8ca588bc34a0df1e52e02503a80713414f41d8700ac89d4e1a6aaf6</hash>
+			<size>306378</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>f479ca317f78d4cc7ee3ea0c6748809b</sig>
+			<permissions>MANAGE_EXTERNAL_STORAGE</permissions>
+		</package>
+		<package>
+			<version>1.1</version>
+			<versioncode>2</versioncode>
+			<apkname>io.github.nivaca.pytagger_2.apk</apkname>
+			<hash type="sha256">04c004f6068dfca15b17cb3b4c3bdd1985200cfe7e2c6e41abb1a49a3b5c7553</hash>
+			<size>306242</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-10</added>
+			<sig>f479ca317f78d4cc7ee3ea0c6748809b</sig>
+			<permissions>MANAGE_EXTERNAL_STORAGE</permissions>
+		</package>
+	</application>
+	<application id="io.github.nivaca.pytuner">
+		<id>io.github.nivaca.pytuner</id>
+		<added>2026-12-08</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>py-tuner</name>
+		<summary>An accurate tuner for guitar, bass, double bass and violin, with a real strobe</summary>
+		<desc>&lt;p&gt;py-tuner is an accurate tuner for guitar, bass, double bass and violin, with a chromatic mode for anything else. It is the Android version of py-tuner for the desktop, with the same analysis: on a steady string, one analysis frame is within a few hundredths of a cent of the true pitch. The fundamental is found from all the harmonics of the string, with their inharmonicity, so it works even when the phone's microphone hardly picks up the fundamental of a low string, and it tells the right note from its octave, its twelfth and the noise of a pluck.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Guitar, bass, double bass and violin with their usual tunings and others (Drop D, DADGAD, open tunings, five- and six-string bass, solo tuning, scordature), a chromatic mode, and your own tunings.&lt;/li&gt;
+&lt;li&gt;The nearest string, or one locked with its button.&lt;/li&gt;
+&lt;li&gt;The reference A from 380 to 480 Hz, in tenths of a hertz.&lt;/li&gt;
+&lt;li&gt;A needle (linear, or fine, with the last cents spread out) and a real strobe, whose bands follow the phase of the string's partials: vernier mode (one partial at three speeds) or harmonics mode (partials 1, 2 and 3).&lt;/li&gt;
+&lt;li&gt;The history of the deviation, and the spectrum with its clearest peaks named.&lt;/li&gt;
+&lt;li&gt;The room's noise learned and ignored; offsets for any note; transposition; a capo; a reference tone, and a tuning fork that sounds until it is stopped, at the note and octave you choose.&lt;/li&gt;
+&lt;li&gt;Note names in English, Latin (Do Re Mi) or German, with sharps, flats or both.&lt;/li&gt;
+&lt;li&gt;The sound taken unprocessed where the phone allows it.&lt;/li&gt;
+&lt;li&gt;The same settings as py-tuner for the desktop, copied there and imported from there.&lt;/li&gt;
+&lt;li&gt;In English and Spanish. It only asks for the microphone, and does not use the internet.&lt;/li&gt;
+&lt;/ul&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Multimedia,Science &amp; Education</categories>
+		<category>Multimedia</category>
+		<web></web>
+		<source>https://github.com/nivaca/py-tuner-android</source>
+		<tracker>https://github.com/nivaca/py-tuner-android/issues</tracker>
+		<changelog>https://github.com/nivaca/py-tuner-android/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>1.6</marketversion>
+		<marketvercode>7</marketvercode>
+		<package>
+			<version>1.6</version>
+			<versioncode>7</versioncode>
+			<apkname>io.github.nivaca.pytuner_7.apk</apkname>
+			<hash type="sha256">e7b7693cb15275c74671189e53a96ccf0e4ff170c8ce03f0db2a240379c4ee43</hash>
+			<size>192794</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>2a6f758d5f5b697bf81b22a62cf510c9</sig>
+			<permissions>RECORD_AUDIO</permissions>
+			<features>android.hardware.microphone</features>
+		</package>
+		<package>
+			<version>1.5</version>
+			<versioncode>6</versioncode>
+			<apkname>io.github.nivaca.pytuner_6.apk</apkname>
+			<hash type="sha256">923de9822b3407182ab68628a89cba7e73d237bd68ff112ea8cde7dec17e819b</hash>
+			<size>192794</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-08</added>
+			<sig>2a6f758d5f5b697bf81b22a62cf510c9</sig>
+			<permissions>RECORD_AUDIO</permissions>
+			<features>android.hardware.microphone</features>
+		</package>
+	</application>
+	<application id="io.github.nivaca.pywords">
+		<id>io.github.nivaca.pywords</id>
+		<added>2027-01-02</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>py-words</name>
+		<summary>Latin dictionary with inflectional morphology, on the phone or online</summary>
+		<desc>&lt;p&gt;py-words is a Latin-English-Latin and Latin-Spanish-Latin dictionary with inflectional morphology: give it a Latin form, and it says what the form can be (case, number, tense, person …) and what the word means; give it an English or Spanish word, and it finds the Latin ones. It is based on William Whitaker's WORDS.&lt;/p&gt;
+
+&lt;p&gt;In this app, py-words itself runs on the phone, without the Internet: the app carries the program, its data and a Python to run it. If you prefer, the settings of the app let you use the web page instead, the site py-words.uniandes.edu.co. Both show the same page, with the same searches, results and settings.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;From any app: select a Latin word or line and choose &lt;i&gt;Look up in py-words&lt;/i&gt;, or share a text with the app.&lt;/li&gt;
+&lt;li&gt;Back returns to the previous page; links to anything else open in the browser.&lt;/li&gt;
+&lt;li&gt;Light and dark mode, as the system says; English and Spanish interface.&lt;/li&gt;
+&lt;li&gt;Only Logeion, an online source that py-words can also search, needs the Internet on the phone.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;It needs a 64-bit ARM device (arm64), as nearly all Android phones and tablets are.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Science &amp; Education,Translation &amp; Dictionary</categories>
+		<category>Science &amp; Education</category>
+		<web></web>
+		<source>https://github.com/nivaca/py-words-android</source>
+		<tracker>https://github.com/nivaca/py-words-android/issues</tracker>
+		<changelog>https://github.com/nivaca/py-words-android/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>2.30</marketversion>
+		<marketvercode>32</marketvercode>
+		<package>
+			<version>2.30</version>
+			<versioncode>32</versioncode>
+			<apkname>io.github.nivaca.pywords_32.apk</apkname>
+			<hash type="sha256">770662e86163b61459a87b218ff1c8762add65413134afc3d7210c575a5fed5d</hash>
+			<size>29168533</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>a394081c5e4579b8244119c0c31358a3</sig>
+			<permissions>INTERNET</permissions>
+			<nativecode>arm64-v8a</nativecode>
+		</package>
+		<package>
+			<version>2.29</version>
+			<versioncode>31</versioncode>
+			<apkname>io.github.nivaca.pywords_31.apk</apkname>
+			<hash type="sha256">909d66124287721316ff9eb6cd85d17c06ec058f8e3b52458c32bbcfec58616f</hash>
+			<size>29168533</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>a394081c5e4579b8244119c0c31358a3</sig>
+			<permissions>INTERNET</permissions>
+			<nativecode>arm64-v8a</nativecode>
+		</package>
+	</application>
+	<application id="io.github.nivaca.quietcalc">
+		<id>io.github.nivaca.quietcalc</id>
+		<added>2026-12-30</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>quietcalc</name>
+		<summary>A working calculator that keeps chosen apps hidden behind a PIN</summary>
+		<desc>&lt;p&gt;quietcalc looks and works like a plain calculator. Behind it there is a vault of apps: type the PIN and press =, and it opens a list of installed apps that are kept hidden. A hidden app is gone from the launcher and from the list of apps in Settings, and it cannot run; but it stays installed in its place, with its data, its permissions and its access to the SIM, so that a bank that checks the phone number by SMS still recognises it.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;A working calculator that looks like the phone's own: + − × ÷ %, brackets, scientific keys, a history, copy and paste, and the result shown while typing. A wrong PIN is calculated like any other number.&lt;/li&gt;
+&lt;li&gt;A PIN of 4 to 16 characters, digits and points, kept only as a salted PBKDF2 hash, and a recovery code in case it is forgotten. After five wrong PINs, nothing is checked for five minutes.&lt;/li&gt;
+&lt;li&gt;The fingerprint (or the screen lock) after the PIN, if you want it, and a decoy PIN that opens the vault empty.&lt;/li&gt;
+&lt;li&gt;Tap an app of the vault to open it; it is hidden again when the screen goes off, after the time you choose, when the phone starts and when the notification is touched.&lt;/li&gt;
+&lt;li&gt;Add apps to the vault, take them out, or uninstall them from it.&lt;/li&gt;
+&lt;li&gt;The vault does not show in screenshots or in the recent apps.&lt;/li&gt;
+&lt;li&gt;The keys in the phone's own colours (Material You), or in fixed colours in the style of Material (Android 5 to 11) or Holo (Android 4), light or dark.&lt;/li&gt;
+&lt;li&gt;In English and Spanish, following the phone's language or the one chosen in the menu.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;b&gt;Setup:&lt;/b&gt; the app must be made the device owner once, from a computer, with &lt;tt&gt;adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver&lt;/tt&gt;, while the phone has no accounts and no other users or profiles (the accounts can be added again afterwards). The README explains it step by step. To uninstall it, first use &quot;Stop being device owner&quot; in the vault's menu.&lt;/p&gt;
+
+&lt;p&gt;&lt;b&gt;Risks:&lt;/b&gt; read them in the README before setting it up. Without the PIN or the recovery code, only a factory reset opens the vault, and that erases the phone. A hidden app gets no notifications and its alarms do not ring. The phone shows that it is managed, and someone with a computer and USB debugging can list the hidden apps.&lt;/p&gt;
+
+&lt;p&gt;It needs Android 12 or newer and does not use the internet. It is free software, under the GNU General Public License, version 3 or later.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Security,System</categories>
+		<category>Security</category>
+		<web></web>
+		<source>https://github.com/nivaca/quietcalc-android</source>
+		<tracker>https://github.com/nivaca/quietcalc-android/issues</tracker>
+		<changelog>https://github.com/nivaca/quietcalc-android/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>1.11</marketversion>
+		<marketvercode>12</marketvercode>
+		<package>
+			<version>1.11</version>
+			<versioncode>12</versioncode>
+			<apkname>io.github.nivaca.quietcalc_12.apk</apkname>
+			<hash type="sha256">af1a1d8dfc72c81cb2b3309dd216a0e06f4e0fe88e31085228bd35783154871c</hash>
+			<size>244976</size>
+			<sdkver>31</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>903b70a069a4b9074dae440c1201c48e</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_SPECIAL_USE,POST_NOTIFICATIONS,QUERY_ALL_PACKAGES,RECEIVE_BOOT_COMPLETED,REQUEST_DELETE_PACKAGES,USE_BIOMETRIC</permissions>
+		</package>
+		<package>
+			<version>1.10</version>
+			<versioncode>11</versioncode>
+			<apkname>io.github.nivaca.quietcalc_11.apk</apkname>
+			<hash type="sha256">a812a6cad171b58368c67e6088089061dffbf5c585a5bab9d3b39744a2bd97fe</hash>
+			<size>244976</size>
+			<sdkver>31</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-30</added>
+			<sig>903b70a069a4b9074dae440c1201c48e</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_SPECIAL_USE,POST_NOTIFICATIONS,QUERY_ALL_PACKAGES,RECEIVE_BOOT_COMPLETED,REQUEST_DELETE_PACKAGES,USE_BIOMETRIC</permissions>
+		</package>
+	</application>
+	<application id="io.github.nivaca.slowdown">
+		<id>io.github.nivaca.slowdown</id>
+		<added>2026-12-14</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>Slowdown</name>
+		<summary>Play music slower or faster without changing its pitch, to learn it by ear</summary>
+		<desc>&lt;p&gt;Slowdown plays audio slower or faster without changing its pitch. It is made for music: for practising a piece and learning it by ear, hearing a passage again and again at a speed one can follow. It is the Android version of py-slowdown, with the same engine and the same &lt;i&gt;.slx&lt;/i&gt; files.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Speed from 0.25× to 3×, changed while it plays, with the pitch kept, by the R3 engine of the Rubber Band Library. At 1× the file plays as it is, sample for sample.&lt;/li&gt;
+&lt;li&gt;The pitch up or down in semitones and cents, to tune a recording to an instrument; the formants can be kept.&lt;/li&gt;
+&lt;li&gt;Repeats a selection without a gap (hold a finger on the waveform and drag, or A and B), or the whole file; selections can be kept as loops with a name.&lt;/li&gt;
+&lt;li&gt;Bookmarks, with names, drawn on the waveform; they can be exported as text.&lt;/li&gt;
+&lt;li&gt;The note of a passage, with its cents and its spectrum; its pitch followed note by note, drawn over the waveform; and a reference tone (a note or a chord) that sounds with the recording or alone.&lt;/li&gt;
+&lt;li&gt;The audio of a YouTube video from its link: share it from the YouTube app to Slowdown, and yt-dlp, which the app carries, downloads it into Music/Slowdown and opens it.&lt;/li&gt;
+&lt;li&gt;The waveform, darker where it has played; a tap goes there, a pinch zooms.&lt;/li&gt;
+&lt;li&gt;Knobs for the speed, the pitch and the volume, with a Boost for quiet recordings.&lt;/li&gt;
+&lt;li&gt;Reads MP3, FLAC, WAV, AIFF, AAC and Opus by itself, quickly, and Vorbis and the sound of videos with Android's codecs.&lt;/li&gt;
+&lt;li&gt;Remembers each file: where it was left, how it was played, its bookmarks and loops, in a &lt;i&gt;.slx&lt;/i&gt; file that py-slowdown also reads.&lt;/li&gt;
+&lt;li&gt;Works with a keyboard or a foot pedal that sends keys, and with the button of headphones.&lt;/li&gt;
+&lt;li&gt;English and Spanish.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;No trackers, no ads; it goes online only to download from YouTube. Free software, under the GNU General Public License, version 3 or later. It carries the Rubber Band Library (GPL-2.0-or-later), minimp3 (CC0-1.0), dr_flac and dr_wav (Unlicense or MIT-0), the Kotlin standard library (Apache-2.0), LLVM's libc++ (Apache-2.0 with the LLVM exception), and for YouTube yt-dlp (Unlicense) with Python (PSF-2.0) and QuickJS (MIT), built by youtubedl-android (GPL-3.0); their licences are in the app, under Licences.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Multimedia,Science &amp; Education</categories>
+		<category>Multimedia</category>
+		<web></web>
+		<source>https://github.com/nivaca/slowdown-android</source>
+		<tracker>https://github.com/nivaca/slowdown-android/issues</tracker>
+		<changelog>https://github.com/nivaca/slowdown-android/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>2.4</marketversion>
+		<marketvercode>16</marketvercode>
+		<package>
+			<version>2.4</version>
+			<versioncode>16</versioncode>
+			<apkname>io.github.nivaca.slowdown_16.apk</apkname>
+			<hash type="sha256">cd3565e722c3c90b3b18d528677caa8d180d5e54fc72af36fc194f5af8950e07</hash>
+			<size>18734537</size>
+			<sdkver>31</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>0bca881b6b43c571392cf24e09fa59eb</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_MEDIA_PLAYBACK,INTERNET</permissions>
+			<nativecode>arm64-v8a</nativecode>
+		</package>
+		<package>
+			<version>2.3</version>
+			<versioncode>15</versioncode>
+			<apkname>io.github.nivaca.slowdown_15.apk</apkname>
+			<hash type="sha256">3005a78ad1a81e333b6afd5df20a73e2657a4a91bf54b566cb80cda52c59f2d6</hash>
+			<size>18734541</size>
+			<sdkver>31</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-14</added>
+			<sig>0bca881b6b43c571392cf24e09fa59eb</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_MEDIA_PLAYBACK,INTERNET</permissions>
+			<nativecode>arm64-v8a</nativecode>
+		</package>
+	</application>
+	<application id="io.github.nivaca.soundsource">
+		<id>io.github.nivaca.soundsource</id>
+		<added>2026-12-28</added>
+		<lastupdated>2026-12-28</lastupdated>
+		<name>soundsource</name>
+		<summary>WhatsApp calls with the phone's microphone and the sound in Bluetooth earbuds</summary>
+		<desc>&lt;p&gt;soundsource chooses the microphone and the output of WhatsApp calls separately. The usual case: you hear the call in your Bluetooth earbuds, and the phone's own microphone takes your voice, because the one in the earbuds is poor or does not work. Android offers no setting for this.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;The input: the phone's microphone, or a wired or USB one.&lt;/li&gt;
+&lt;li&gt;The output: your Bluetooth earbuds, through their media link.&lt;/li&gt;
+&lt;li&gt;It can turn on by itself when the earbuds connect, and turns off when they leave.&lt;/li&gt;
+&lt;li&gt;A button in Quick Settings, and a notification while it is on.&lt;/li&gt;
+&lt;li&gt;It changes only the calls of WhatsApp, and puts everything back when it is turned off.&lt;/li&gt;
+&lt;li&gt;In English and Spanish, light and dark.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;b&gt;It needs Shizuku&lt;/b&gt;, a free app that lends it the permissions of adb shell, without root. Shizuku has to be started again after each restart of the phone.&lt;/p&gt;
+
+&lt;p&gt;While it is on, normal phone calls do not go through the earbuds. It was tried on a Pixel 7a with Android 17 and one pair of earbuds; it uses internal functions of Android, so on other phones, or after an update, it may not work.&lt;/p&gt;
+
+&lt;p&gt;It records nothing and does not use the internet. It is free software, under the GNU General Public License, version 3 or later.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Multimedia</categories>
+		<category>Multimedia</category>
+		<web></web>
+		<source>https://github.com/nivaca/soundsource</source>
+		<tracker>https://github.com/nivaca/soundsource/issues</tracker>
+		<changelog>https://github.com/nivaca/soundsource/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>0.2</marketversion>
+		<marketvercode>2</marketvercode>
+		<package>
+			<version>0.2</version>
+			<versioncode>2</versioncode>
+			<apkname>io.github.nivaca.soundsource_2.apk</apkname>
+			<hash type="sha256">c2aeda4dbef0ae149b6911739e1d2895866356ecfc23aa08e0a5ac6bdd210439</hash>
+			<size>106034</size>
+			<sdkver>36</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-28</added>
+			<sig>dff793888ea630aa4a09f2d1a8a0fbd1</sig>
+			<permissions>BLUETOOTH_CONNECT,POST_NOTIFICATIONS,moe.shizuku.manager.permission.API_V23</permissions>
+		</package>
+	</application>
+	<application id="io.github.nivaca.wk">
+		<id>io.github.nivaca.wk</id>
+		<added>2026-12-28</added>
+		<lastupdated>2027-01-02</lastupdated>
+		<name>Wiktionary Reader</name>
+		<summary>Read the English Wiktionary: whole entries, tables, any language</summary>
+		<desc>&lt;p&gt;Wiktionary Reader is a small app for reading the English Wiktionary. Type a word, in any language, and it shows the whole entry: etymology, pronunciation, definitions with their quotations, inflection tables, derived terms, translations and the rest.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Suggestions from Wiktionary as you type, and your recent words.&lt;/li&gt;
+&lt;li&gt;A bar at the bottom with Back, Forward, Home, Contents (the languages and sections of the page) and Find in page.&lt;/li&gt;
+&lt;li&gt;Quotations and inflection tables can be switched off from the menu; select any text in an entry to look it up.&lt;/li&gt;
+&lt;li&gt;A bar with the languages of the page. Give the ones you want first (codes or names: &lt;i&gt;la, es, Ancient Greek&lt;/i&gt;), and hide the others if you like.&lt;/li&gt;
+&lt;li&gt;Section titles open and close when you touch them; wide tables scroll sideways in their own box.&lt;/li&gt;
+&lt;li&gt;Links to other entries open in the app, at the right language; Back returns to the previous word, where you left it.&lt;/li&gt;
+&lt;li&gt;Light and dark mode, with Wiktionary's own colours for the inflection tables.&lt;/li&gt;
+&lt;li&gt;From any app: select a word and choose &lt;i&gt;Look up in Wiktionary&lt;/i&gt;, or share a text with the app.&lt;/li&gt;
+&lt;li&gt;Pages are kept for a week, so a word seen again opens at once.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;The app uses only the Android framework, with no trackers and no other libraries. The content of the entries comes from Wiktionary and its contributors, under the CC BY-SA 4.0 licence.&lt;/p&gt;
+
+&lt;p&gt;&lt;b&gt;Not an official app.&lt;/b&gt; The author has no association whatsoever with Wiktionary, Wikipedia or the Wikimedia Foundation, which runs them. This app is not made, approved or endorsed by any of them. Wiktionary and Wikipedia are trademarks of the Wikimedia Foundation.&lt;/p&gt;
+</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Reading,Translation &amp; Dictionary</categories>
+		<category>Reading</category>
+		<web></web>
+		<source>https://github.com/nivaca/wk-android</source>
+		<tracker>https://github.com/nivaca/wk-android/issues</tracker>
+		<changelog>https://github.com/nivaca/wk-android/blob/HEAD/CHANGELOG.md</changelog>
+		<author>Nicolas Vaughan</author>
+		<email>nicolasvaughan@proton.me</email>
+		<marketversion>1.7</marketversion>
+		<marketvercode>8</marketvercode>
+		<package>
+			<version>1.7</version>
+			<versioncode>8</versioncode>
+			<apkname>io.github.nivaca.wk_8.apk</apkname>
+			<hash type="sha256">f84c3421d5dc95e8b32156460affea74dfde75aef1493026e07aa7856bb1396b</hash>
+			<size>113063</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2027-01-02</added>
+			<sig>78c8d4adf7f1f3adebf64fb4e36e1ed3</sig>
+			<permissions>INTERNET</permissions>
+		</package>
+		<package>
+			<version>1.6</version>
+			<versioncode>7</versioncode>
+			<apkname>io.github.nivaca.wk_7.apk</apkname>
+			<hash type="sha256">80d54beff34c272df880c07a0e0e4741626bdbdbf23faed8cd767a3e319d5043</hash>
+			<size>113063</size>
+			<sdkver>29</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-28</added>
+			<sig>78c8d4adf7f1f3adebf64fb4e36e1ed3</sig>
+			<permissions>INTERNET</permissions>
+		</package>
+	</application>
+</fdroid>

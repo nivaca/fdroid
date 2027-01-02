@@ -1,0 +1,47 @@
+{
+  "/etc/issue.net": "\\S\nKernel \\r on \\m (\\l)",
+  "antiFeatures": {},
+  "apksigner": "/home/nivaca/Android/Sdk/build-tools/36.1.0/apksigner",
+  "archivePolicy0": [],
+  "commandLine": [
+    "/home/nivaca/.local/share/fdroidserver-venv/bin/fdroid update",
+    "--pretty",
+    "--delete-unknown"
+  ],
+  "disabled": [],
+  "endTimestamp": 1798853163654,
+  "failedBuilds": {},
+  "fdroiddata": {
+    "commitId": "3acc17f1fa0e214c7b13b0e2c869ca04cfcbdab1",
+    "isDirty": false,
+    "modifiedFiles": [],
+    "untrackedFiles": []
+  },
+  "jarsigner": "/usr/lib/jvm/java-25-openjdk/bin/jarsigner",
+  "keytool": "/usr/lib/jvm/java-25-openjdk/bin/keytool",
+  "needsUpdate": [],
+  "noPackages": [],
+  "noUpdateCheck": [
+    "io.github.nivaca.pymetronome",
+    "io.github.nivaca.pyrecord",
+    "io.github.nivaca.pyscanner",
+    "io.github.nivaca.pytagger",
+    "io.github.nivaca.pytuner",
+    "io.github.nivaca.pywords",
+    "io.github.nivaca.quietcalc",
+    "io.github.nivaca.slowdown",
+    "io.github.nivaca.soundsource",
+    "io.github.nivaca.wk"
+  ],
+  "stages": {
+    "delete_disabled_builds": 1798853152536,
+    "index.make repo": 1798853161517,
+    "prepare_apps repo": 1798853155331,
+    "process_apks": 1798853152536,
+    "read_added_date_from_all_apks": 1798853155331,
+    "remove_apks": 1798853155329,
+    "scan_repo_files": 1798853155329
+  },
+  "startTimestamp": 1798871152000,
+  "subcommand": "update"
+}

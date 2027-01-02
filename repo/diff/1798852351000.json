@@ -1,0 +1,49 @@
+{
+  "repo": {
+    "timestamp": 1798853161000
+  },
+  "packages": {
+    "io.github.nivaca.pywords": {
+      "metadata": {
+        "added": 1798848488000,
+        "lastUpdated": 1798853155000
+      },
+      "versions": {
+        "40846d3b719c5c0d86b07e5dcfd8aa5e33f2db7bdf5da0bf7bf02ad7cd6aee77": null,
+        "770662e86163b61459a87b218ff1c8762add65413134afc3d7210c575a5fed5d": {
+          "added": 1798853155000,
+          "file": {
+            "name": "/io.github.nivaca.pywords_32.apk",
+            "sha256": "770662e86163b61459a87b218ff1c8762add65413134afc3d7210c575a5fed5d",
+            "size": 29168533
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "2.30",
+            "versionCode": 32,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "34699ffead332bf21051d0304463c719bc739215e799724ff4d4accaf6829476"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• py-words 3.52, in place of 3.51 (its changes).\n",
+            "es-ES": "• py-words 3.52, en lugar de la 3.51 (sus cambios).\n"
+          }
+        }
+      }
+    }
+  }
+}
